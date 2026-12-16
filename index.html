@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中文微學習</title>
+<meta name="claude:search" content="A mobile-first daily Chinese micro-lesson site for workplace and daily-life Chinese, one lesson per day reached by a day link. Each lesson has key words, a chat-style dialogue with audio, sticky-note sentence patterns and self-check questions with mascot reactions, with toggles for pinyin, Indonesian, Vietnamese, Thai and English, and ends with a link to a daily feedback form. The home list lets a teacher open a ready-to-copy LINE message for each day in chosen languages. Warm hand-drawn look on cream paper with soft orange, the association logo and a one-eyed orange mascot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500&family=Noto+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf6ec,#1d1712);--paper:light-dark(#fffbf5,#28201a);--ink:light-dark(#3a2516,#f6ead9);--ink2:light-dark(#5b3d28,#d9c3ad);--mute:light-dark(#8a6c57,#bfa894);--line:light-dark(#ecdcc8,#43362b);--or:#ee774f;--orD:light-dark(#c9562f,#ff9f7a);--orS:light-dark(#fbe3d3,#45291d);--note:light-dark(#fff0c2,#4a3d1c);--chat:light-dark(#f3e7d7,#2a2119);--me:light-dark(#ffd9c4,#5b3322);--ok:light-dark(#3d8b4d,#7fd492);--okS:light-dark(#e6f4e3,#1f3424);--bad:light-dark(#c4513a,#ff9a85);--badS:light-dark(#fdebe4,#3d1f18);--hand:"LXGW WenKai TC","Noto Sans TC",serif;--sk:255px 18px 225px 18px/18px 225px 18px 255px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(var(--line) 1px,transparent 1.2px) 0 0/20px 20px;color:var(--ink);font:17px/1.6 "Noto Sans TC","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+main{max-width:680px;margin:0 auto;padding:4px 16px 64px}
+.py{display:block;font:14px/1.45 "Noto Sans",sans-serif;color:var(--mute)}
+.tr{display:block;font-size:14px;line-height:1.45;color:var(--mute)}.tr.th{font-family:"Noto Sans Thai",sans-serif}
+body:not(.s-py) .py,body:not(.s-id) .tr.id,body:not(.s-vi) .tr.vi,body:not(.s-th) .tr.th,body:not(.s-en) .tr.en{display:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="s-py">
+
+<style>
+header{background:var(--orS)}
+.hd{max-width:680px;margin:0 auto;padding:18px 16px 8px;display:grid;grid-template-columns:minmax(0,1fr) 136px;gap:12px;align-items:center}
+.hd.home{grid-template-columns:minmax(0,1fr) 150px}
+.logo{display:inline-flex;background:#fff;border-radius:var(--sk);padding:5px 12px;border:2px solid #f3cdb8}
+.logo img{display:block;height:32px;width:auto}
+.back{display:inline-block;margin:12px 0 6px;color:var(--ink2);font-size:14px;text-decoration:none}
+.back:hover{color:var(--orD)}
+.day{display:inline-block;font:700 15px var(--hand);background:var(--or);color:#2b1a0e;padding:2px 12px;border-radius:var(--sk);transform:rotate(-2deg)}
+h1{font:700 36px/1.15 var(--hand);margin:8px 0 2px;color:var(--ink)}
+.goal{margin-top:14px;background:var(--paper);border:2px dashed var(--or);border-radius:16px;padding:12px 14px 12px;font-size:16px;line-height:1.55;position:relative}
+.goal b{font-family:var(--hand);color:var(--orD)}
+.lp{font:13px "Noto Sans",sans-serif;color:var(--mute)}body:not(.s-py) .lp{display:none}
+.intro{margin:10px 0 0;font-size:16px}
+.mas{width:100%;height:auto;animation:bob 3.2s ease-in-out infinite;transform-origin:50% 90%}
+.badge{width:100%;height:auto;display:block;animation:bob 3.6s ease-in-out infinite}
+.wave{display:block;width:100%;height:22px;fill:var(--orS)}
+@media(max-width:420px){.hd{grid-template-columns:minmax(0,1fr) 96px}.hd.home{grid-template-columns:minmax(0,1fr) 110px}h1{font-size:30px}}
+</style>
+<header><div class="hd" id="hd"></div></header>
+<svg class="wave" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V8C370 18 345 6 316 12S262 20 232 11 178 4 150 13 92 20 64 11 20 6 0 14Z"/></svg>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(6px);border-bottom:2px dashed var(--line)}
+.bar div{max-width:680px;margin:0 auto;padding:8px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{min-height:40px;padding:0 14px;border-radius:var(--sk);border:2px solid var(--line);background:var(--paper);font-size:15px}
+.chip small{font:12px "Noto Sans",sans-serif;opacity:.8}
+.chip[aria-pressed=true]{background:var(--or);color:#2b1a0e;border-color:var(--or)}
+</style>
+<nav class="bar" aria-label="顯示設定"><div>
+ <button class="chip" data-t="s-py" aria-pressed="true">拼音 <small>pīnyīn</small></button>
+ <button class="chip" data-t="s-id" aria-pressed="false">Indonesia</button>
+ <button class="chip" data-t="s-vi" aria-pressed="false">Tiếng Việt</button>
+ <button class="chip" data-t="s-th" aria-pressed="false">ไทย</button>
+ <button class="chip" data-t="s-en" aria-pressed="false">English</button>
+ <button class="chip" id="slow" aria-pressed="true">慢速語音 <small>mànsù yǔyīn</small></button>
+</div></nav>
+
+<style>
+h2.sec{position:relative;font:700 26px/1.2 var(--hand);margin:40px 0 16px;padding-bottom:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M2 6c10-5 18 4 28 0s18-5 28 0 18 4 28 0 18-5 32 0' fill='none' stroke='%23ee774f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") 0 100%/120px 10px no-repeat}
+h2.sec .py{display:inline;font-size:14px;margin-inline-start:4px}
+h2.sec .h2t{font:400 14px/1.4 "Noto Sans","Noto Sans Thai",sans-serif}
+h2.sec.hasp{padding-inline-end:76px}
+.peek{position:absolute;inset-inline-end:0;bottom:-8px;width:70px;transform:rotate(6deg);animation:bob 2.8s ease-in-out infinite}
+.say{min-height:44px;min-width:44px;border:0;background:transparent;border-radius:50%;display:inline-grid;place-items:center;color:var(--orD);vertical-align:middle}
+.say svg{width:22px;height:22px}
+.vocab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.vocab div{background:var(--paper);border:2px solid var(--ink2);border-radius:var(--sk);padding:14px 10px 6px;text-align:center;box-shadow:3px 4px 0 var(--orS)}
+.vocab div:nth-child(odd){transform:rotate(-1.2deg)}.vocab div:nth-child(even){transform:rotate(1deg)}
+.vocab b{display:block;font:700 30px/1.2 var(--hand)}
+.vocab .py{font-size:15px;margin:2px 0 4px}
+@media(max-width:420px){.vocab{grid-template-columns:minmax(0,1fr)}.vocab div{text-align:start;position:relative;padding:10px 52px 10px 16px}.vocab b{display:inline;margin-inline-end:8px;font-size:26px}.vocab .py{display:inline;margin:0}.vocab .say{position:absolute;inset-inline-end:4px;top:50%;transform:translateY(-50%)}}
+.notice{position:relative;background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);border:2px solid var(--ink2);border-radius:6px 14px 8px 16px;padding:22px 16px 10px;box-shadow:3px 4px 0 var(--orS)}
+.notice::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#e5484d;border:2px solid var(--ink)}
+.notice h3{margin:0 0 6px;font:700 20px var(--hand);text-align:center}
+.notice h3 .py{display:block}
+.notice ol{margin:0;padding-inline-start:24px}
+.notice li{padding:6px 0}
+</style>
+
+<style>
+.chat{background:var(--chat);border-radius:22px;padding:16px 12px;display:grid;gap:12px;border:2px solid var(--line)}
+.ln{display:flex;gap:8px;align-items:flex-start}
+.ln.m{flex-direction:row-reverse}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 16px var(--hand);background:#fff;color:#3a2516;border:2px solid var(--ink2)}
+.ln.m .av{background:var(--or);border-color:var(--or)}
+.bw{max-width:78%;display:grid;gap:2px}
+.ln.m .bw{justify-items:end}
+.nm{font-size:12px;color:var(--mute);padding:0 6px}
+.bub{position:relative;padding:10px 14px;border-radius:18px;font-size:18px;line-height:1.5;background:var(--paper);box-shadow:0 2px 0 var(--line)}
+.ln.b .bub{border-start-start-radius:4px}
+.ln.m .bub{background:var(--me);border-start-end-radius:4px;text-align:start}
+.ln.on .bub{outline:3px solid var(--or)}
+.ln .say{align-self:center;min-width:40px;min-height:40px}
+.playall{margin:14px 0 0;min-height:46px;padding:4px 20px;border-radius:var(--sk);border:2px solid var(--ink);background:var(--paper);font-weight:700}
+.playall span{font:13px "Noto Sans",sans-serif;color:var(--mute);margin-inline-start:6px}
+.pats{display:grid;gap:18px}
+.pat{position:relative;background:var(--note);padding:18px 16px 14px;border-radius:4px 4px 18px 4px;box-shadow:2px 4px 0 rgba(90,60,30,.15);transform:rotate(-.8deg)}
+.pat:nth-child(even){transform:rotate(.8deg)}
+.pat::before{content:"";position:absolute;top:-10px;left:50%;width:80px;height:20px;margin-left:-40px;background:color-mix(in srgb,var(--or) 35%,transparent);transform:rotate(-3deg)}
+.pat small{display:block;font:700 15px var(--hand);color:var(--orD)}
+.pat b{font:700 22px/1.4 var(--hand)}
+</style>
+
+<style>
+.q{background:var(--paper);border:2px solid var(--ink2);border-radius:22px 10px 26px 12px/12px 26px 10px 22px;box-shadow:3px 4px 0 var(--orS);padding:16px;margin-bottom:18px}
+.qh{display:inline-block;font:700 14px var(--hand);background:var(--orS);color:var(--orD);padding:1px 10px;border-radius:99px}
+.qt{font-weight:700;font-size:18px;margin:8px 0 10px}
+.qt .tr,.qt .py{font-weight:400}
+.opt{display:block;width:100%;text-align:start;min-height:50px;padding:10px 14px;margin:9px 0;border-radius:16px;border:2px solid var(--line);background:var(--bg);font-size:17px;transition:transform .15s}
+.opt:not(:disabled):hover{border-color:var(--or);transform:translateX(3px)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okS)}
+.opt.no{border-color:var(--bad);background:var(--badS)}
+.fb{display:none;margin-top:10px;padding:12px;border-radius:16px;background:var(--bg);font-size:16px;gap:12px;align-items:start;grid-template-columns:64px minmax(0,1fr)}
+.fb.show{display:grid;animation:pop .35s ease-out}
+.fb svg{width:64px;height:auto}
+textarea{width:100%;min-height:96px;font-family:inherit;font-size:16px;line-height:32px;padding:0 12px;border-radius:12px;border:2px solid var(--line);color:var(--ink);margin-top:10px;background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-attachment:local}
+.btn2{min-height:44px;padding:4px 16px;border-radius:var(--sk);border:2px solid var(--ink);background:transparent;margin-top:8px}
+.btn2 span{font:13px "Noto Sans",sans-serif;color:var(--mute);margin-inline-start:6px}
+.ref{display:none;margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--note)}
+.ref.show{display:block;animation:pop .35s ease-out}
+.end{margin-top:44px;background:var(--orS);border-radius:28px 28px 28px 8px;padding:20px 18px;display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center;border:2px dashed var(--or)}
+.end h2{margin:0;font:700 24px var(--hand)}
+.end p{margin:8px 0 0}
+.go{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;border-radius:var(--sk);background:var(--or);color:#2b1a0e;font:700 20px var(--hand);text-decoration:none;padding:8px;border:2px solid var(--ink)}
+.go span{font:14px "Noto Sans",sans-serif}
+.end svg{width:110px;height:auto}
+</style>
+
+<style>
+.list{display:grid;gap:12px}
+.card{position:relative}
+.list a{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr);padding-inline-end:76px!important;gap:12px;align-items:center;padding:12px 14px;background:var(--paper);border:2px solid var(--ink2);border-radius:var(--sk);color:var(--ink);text-decoration:none;box-shadow:3px 4px 0 var(--orS);transition:transform .15s}
+.list a:hover{transform:translateY(-2px) rotate(-.5deg)}
+.list .no{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--orS);border:2px dashed var(--or);font:700 12px/1 "Noto Sans",sans-serif;color:var(--orD);text-align:center}
+.list .no b{display:block;font:700 24px/1 var(--hand);color:var(--ink)}
+.list .tt{font:700 19px/1.35 var(--hand)}
+.list .py{font-weight:400}
+.share{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);width:60px;min-height:60px;border:2px dashed var(--or);border-radius:16px;background:var(--orS);display:grid;justify-items:center;align-content:center;gap:1px;padding:4px 0}
+.share:hover{background:var(--or)}
+.share svg{width:38px;height:38px;background:#fdf6ec;border-radius:50%;padding:3px}
+.share small{font:700 10px "Noto Sans",sans-serif;color:var(--orD)}.share:hover small{color:#2b1a0e}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(40,25,15,.45);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.panel{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--paper);border:2px solid var(--ink2);border-radius:22px 12px 26px 14px;padding:18px;animation:pop .25s ease-out;box-shadow:6px 8px 0 var(--orS)}
+.panel h3{margin:0 0 4px;font:700 22px var(--hand)}
+.panel label{display:block;font-size:14px;color:var(--ink2);margin:12px 0 4px;font-weight:700}
+.panel input{width:100%;font:15px "Noto Sans",sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.url{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.url code{flex:1 1 220px;font:14px "Noto Sans",monospace;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;overflow-wrap:anywhere}
+.url .cl{min-height:44px;padding:0 14px;border-radius:var(--sk);border:2px solid var(--line);background:transparent}
+.panel .hint{font-size:12px;color:var(--mute);margin-top:4px}
+.mls{display:flex;flex-wrap:wrap;gap:8px}
+.mls button{min-height:40px;padding:0 12px;border-radius:var(--sk);border:2px solid var(--line);background:var(--bg);font-size:14px}
+.mls button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#2b1a0e}
+.panel textarea{min-height:240px;font:15px/1.6 "Noto Sans TC","Noto Sans Thai",sans-serif;padding:10px 12px;background:var(--bg);margin-top:0}
+.acts{display:flex;gap:10px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.acts .copy{min-height:48px;padding:0 22px;border-radius:var(--sk);border:2px solid var(--ink);background:var(--or);color:#2b1a0e;font:700 18px var(--hand)}
+.acts .cl{min-height:48px;padding:0 18px;border-radius:var(--sk);border:2px solid var(--line);background:transparent}
+.acts output{font-weight:700;color:var(--ok)}
+</style>
+<main id="main"></main>
+<div class="modal" id="modal" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+ <h3 id="mtitle"></h3><div class="hint">複製後貼到 LINE 官方帳號或群組。所有中文都附拼音。</div>
+ <label>要附上的語言（可複選）</label><div class="mls" id="mls">
+  <button data-ml="id" aria-pressed="false">Indonesia</button><button data-ml="vi" aria-pressed="false">Tiếng Việt</button><button data-ml="th" aria-pressed="false">ไทย</button><button data-ml="en" aria-pressed="false">English</button><button id="mdl" aria-pressed="true">加上 23:59 截止提醒</button></div>
+ <label>這一天的網址</label><div class="url"><code id="murl"></code><button class="cl" id="mcopyurl">複製網址</button></div>
+ <label for="mtext">訊息預覽</label><textarea id="mtext" readonly></textarea>
+ <div class="acts"><button class="copy" id="mcopy">複製訊息</button><button class="cl" id="mclose">關閉</button><output id="mstat"></output></div>
+</div></div>
+
+<script>
+{
+const FORM='https://forms.gle/FA44iBWfFmcVo9ZD8';
+const DAYS={
+ day01:{n:'01',title:'確認工作順序與細節',tpy:'quèrèn gōngzuò shùnxù yǔ xìjié',
+  goal:{zh:'主管一次交代好幾件事時，能確認順序，並問清楚數量和地點。',py:'Zhǔguǎn yī cì jiāodài hǎo jǐ jiàn shì shí, néng quèrèn shùnxù, bìng wèn qīngchǔ shùliàng hé dìdiǎn.',id:'Saat supervisor memberi beberapa tugas sekaligus, bisa memastikan urutannya dan menanyakan jumlah serta tempatnya.',vi:'Khi quản lý giao nhiều việc cùng lúc, có thể xác nhận thứ tự và hỏi rõ số lượng, địa điểm.',th:'เมื่อหัวหน้าสั่งงานหลายอย่างพร้อมกัน สามารถยืนยันลำดับและถามจำนวนกับสถานที่ให้ชัดเจนได้',en:'When your supervisor gives several tasks at once, confirm the order and ask about quantity and place.'},
+  art:'<svg viewBox="0 0 120 150" role="img" aria-label="手繪的工作清單"><rect x="18" y="20" width="84" height="122" rx="8" fill="#fff8e6" stroke="#1c1a17" stroke-width="3.5"/><rect x="42" y="10" width="36" height="18" rx="5" fill="#ffd84a" stroke="#1c1a17" stroke-width="3"/><g fill="none" stroke="#1c1a17" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 50l6 6 10-12"/><path d="M30 82l6 6 10-12"/><rect x="30" y="106" width="14" height="14" rx="3"/><path d="M54 52q18-3 36 0M54 84q18 3 36 0M54 114q16-3 34 1"/></g><g font-family="Noto Sans,sans-serif" font-weight="700" font-size="11" fill="#c4500c"><text x="92" y="44">1</text><text x="92" y="76">2</text><text x="92" y="106">3</text></g></svg>',
+  vocab:[
+   {zh:'交代',py:'jiāodài',id:'memberi instruksi',vi:'dặn dò, giao việc',th:'มอบหมายงาน',en:'give instructions'},
+   {zh:'細節',py:'xìjié',id:'rincian',vi:'chi tiết',th:'รายละเอียด',en:'detail'},
+   {zh:'確認',py:'quèrèn',id:'memastikan',vi:'xác nhận',th:'ยืนยัน',en:'confirm'}],
+  dlgTitle:{zh:'情境對話：開店前的準備',py:'qíngjìng duìhuà: kāi diàn qián de zhǔnbèi'},
+  dialog:[
+   {r:'b',zh:'等一下要開店了。你先把餐具擺好，再去倉庫拿飲料，最後把門口的菜單換掉。',py:'Děng yīxià yào kāi diàn le. Nǐ xiān bǎ cānjù bǎi hǎo, zài qù cāngkù ná yǐnliào, zuìhòu bǎ ménkǒu de càidān huàn diào.',id:'Sebentar lagi buka. Pertama tata peralatan makan, lalu ambil minuman dari gudang, terakhir ganti menu di depan pintu.',vi:'Sắp mở cửa rồi. Em bày bát đũa trước, rồi ra kho lấy nước uống, cuối cùng thay thực đơn ở cửa.',th:'อีกเดี๋ยวจะเปิดร้านแล้ว จัดช้อนส้อมจานชามก่อน แล้วไปเอาเครื่องดื่มที่ห้องเก็บของ สุดท้ายเปลี่ยนเมนูหน้าร้าน',en:'We open soon. First set the tableware, then get drinks from the storeroom, and finally change the menu at the entrance.'},
+   {r:'m',zh:'好的，我確認一下：先擺餐具，再拿飲料，最後換菜單，對嗎？',py:'Hǎo de, wǒ quèrèn yīxià: xiān bǎi cānjù, zài ná yǐnliào, zuìhòu huàn càidān, duì ma?',id:'Baik, saya pastikan: tata peralatan makan dulu, lalu ambil minuman, terakhir ganti menu, betul?',vi:'Dạ, em xác nhận lại: bày bát đũa trước, rồi lấy nước, cuối cùng thay thực đơn, đúng không ạ?',th:'ได้ครับ/ค่ะ ขอยืนยันนะครับ/คะ: จัดช้อนส้อมก่อน แล้วเอาเครื่องดื่ม สุดท้ายเปลี่ยนเมนู ใช่ไหม',en:'OK, let me confirm: tableware first, then drinks, and the menu last, right?'},
+   {r:'b',zh:'對。',py:'Duì.',id:'Betul.',vi:'Đúng.',th:'ใช่',en:'Right.'},
+   {r:'m',zh:'請問飲料要拿幾箱？放在哪裡？',py:'Qǐngwèn yǐnliào yào ná jǐ xiāng? Fàng zài nǎlǐ?',id:'Minumannya ambil berapa dus? Ditaruh di mana?',vi:'Cho em hỏi, lấy mấy thùng nước? Để ở đâu ạ?',th:'ขอถามหน่อย เครื่องดื่มต้องเอากี่ลัง วางไว้ที่ไหน',en:'How many cases of drinks should I get? Where do they go?'},
+   {r:'b',zh:'拿兩箱可樂，放在吧台下面的冰箱。',py:'Ná liǎng xiāng kělè, fàng zài bātái xiàmiàn de bīngxiāng.',id:'Ambil dua dus cola, taruh di kulkas di bawah meja bar.',vi:'Lấy hai thùng cola, để vào tủ lạnh dưới quầy bar.',th:'เอาโคล่าสองลัง วางไว้ในตู้เย็นใต้เคาน์เตอร์บาร์',en:'Get two cases of cola and put them in the fridge under the bar counter.'},
+   {r:'m',zh:'好，兩箱可樂，放吧台下面的冰箱。我馬上去。',py:'Hǎo, liǎng xiāng kělè, fàng bātái xiàmiàn de bīngxiāng. Wǒ mǎshàng qù.',id:'Baik, dua dus cola, di kulkas bawah meja bar. Saya segera ambil.',vi:'Dạ, hai thùng cola, để tủ lạnh dưới quầy bar. Em đi ngay.',th:'ได้ครับ/ค่ะ โคล่าสองลัง วางในตู้เย็นใต้บาร์ จะไปเดี๋ยวนี้เลย',en:'OK, two cases of cola, in the fridge under the bar. I\'ll go now.'}],
+  patterns:[
+   {label:'確認順序',lpy:'quèrèn shùnxù',zh:'先＿＿，再＿＿，最後＿＿，對嗎？',py:'Xiān __, zài __, zuìhòu __, duì ma?',id:'Pertama __, lalu __, terakhir __, betul?',vi:'Trước __, rồi __, cuối cùng __, đúng không?',th:'ก่อนอื่น __ แล้ว __ สุดท้าย __ ใช่ไหม',en:'First __, then __, finally __, right?'},
+   {label:'追問細節',lpy:'zhuīwèn xìjié',zh:'請問＿＿要幾＿＿？放在哪裡？',py:'Qǐngwèn __ yào jǐ __? Fàng zài nǎlǐ?',id:'__ berapa? Ditaruh di mana?',vi:'__ lấy bao nhiêu? Để ở đâu?',th:'__ ต้องเอากี่__ วางไว้ที่ไหน',en:'How many __? Where should it go?'}],
+  questions:[
+   {t:{zh:'主管要「我」最後做什麼？',py:'Zhǔguǎn yào "wǒ" zuìhòu zuò shénme?',id:'Apa yang harus "saya" lakukan terakhir?',vi:'Quản lý muốn "em" làm gì cuối cùng?',th:'หัวหน้าให้ "ฉัน" ทำอะไรเป็นอย่างสุดท้าย',en:'What does the supervisor want "me" to do last?'},
+    o:[['換菜單','huàn càidān'],['擺餐具','bǎi cānjù'],['拿飲料','ná yǐnliào'],['擦桌子','cā zhuōzi']],a:0,
+    e:{zh:'主管說「最後把門口的菜單換掉」。聽到「先、再、最後」，就知道順序。',py:'Zhǔguǎn shuō "zuìhòu bǎ ménkǒu de càidān huàn diào". Tīng dào "xiān, zài, zuìhòu", jiù zhīdào shùnxù.'}},
+   {t:{zh:'主管說：「你去倉庫拿一些杯子。」你還不清楚數量和地點，最適合說哪一句？',py:'Zhǔguǎn shuō: "Nǐ qù cāngkù ná yīxiē bēizi." Nǐ hái bù qīngchǔ shùliàng hé dìdiǎn, zuì shìhé shuō nǎ yī jù?',id:'Supervisor berkata: "Ambil beberapa gelas di gudang." Kamu belum tahu jumlah dan tempatnya. Kalimat mana yang paling tepat?',vi:'Quản lý nói: "Em ra kho lấy một ít ly." Em chưa rõ số lượng và chỗ để. Nói câu nào phù hợp nhất?',th:'หัวหน้าบอกว่า "ไปเอาแก้วที่ห้องเก็บของมาหน่อย" คุณยังไม่รู้จำนวนและที่วาง ควรพูดประโยคไหนดีที่สุด',en:'The supervisor says: "Go get some cups from the storeroom." You don\'t know how many or where they go. What is best to say?'},
+    o:[['好，我知道了。','Hǎo, wǒ zhīdào le.'],['倉庫在哪裡？','Cāngkù zài nǎlǐ?'],['請問要拿幾個？拿來放在哪裡？','Qǐngwèn yào ná jǐ ge? Ná lái fàng zài nǎlǐ?'],['可以再說一次嗎？','Kěyǐ zài shuō yī cì ma?']],a:2,
+    e:{zh:'主管只說「一些」，沒說幾個，也沒說放哪裡。這句一次問清楚數量和地點。「可以再說一次嗎？」是沒聽清楚時用的。',py:'Zhǔguǎn zhǐ shuō "yīxiē", méi shuō jǐ ge, yě méi shuō fàng nǎlǐ. Zhè jù yī cì wèn qīngchǔ shùliàng hé dìdiǎn. "Kěyǐ zài shuō yī cì ma?" shì méi tīng qīngchǔ shí yòng de.'}}],
+  writing:{
+   t:{zh:'用今天的句型，確認工作順序。',py:'Yòng jīntiān de jùxíng, quèrèn gōngzuò shùnxù.',id:'Pastikan urutan kerja dengan pola kalimat hari ini.',vi:'Dùng mẫu câu hôm nay để xác nhận thứ tự công việc.',th:'ใช้รูปประโยควันนี้ ยืนยันลำดับงาน',en:'Use today\'s pattern to confirm the order of tasks.'},
+   scene:{zh:'情境：主管說「先洗菜，再切洋蔥，最後把湯煮好」。',py:'Qíngjìng: Zhǔguǎn shuō "xiān xǐ cài, zài qiē yángcōng, zuìhòu bǎ tāng zhǔ hǎo".',id:'Situasi: Supervisor berkata "Cuci sayur dulu, lalu potong bawang bombay, terakhir masak sup."',vi:'Tình huống: Quản lý nói "Rửa rau trước, rồi cắt hành tây, cuối cùng nấu canh."',th:'สถานการณ์: หัวหน้าบอกว่า "ล้างผักก่อน แล้วหั่นหอมใหญ่ สุดท้ายต้มซุป"',en:'Situation: The supervisor says "Wash the vegetables first, then cut the onions, and finally cook the soup."'},
+   ref:{zh:'我確認一下：先洗菜，再切洋蔥，最後煮湯，對嗎？',py:'Wǒ quèrèn yīxià: xiān xǐ cài, zài qiē yángcōng, zuìhòu zhǔ tāng, duì ma?'}}
+ },
+ day02:{n:'02',title:'回報進度與問題',tpy:'huíbào jìndù yǔ wèntí',
+  goal:{zh:'工作做不完時，能說明目前進度，並請主管決定先做哪一件。',py:'Gōngzuò zuò bù wán shí, néng shuōmíng mùqián jìndù, bìng qǐng zhǔguǎn juédìng xiān zuò nǎ yī jiàn.',id:'Saat pekerjaan tidak sempat selesai, bisa menjelaskan progres saat ini dan meminta supervisor memutuskan mana yang dikerjakan dulu.',vi:'Khi làm không kịp, có thể nói tiến độ hiện tại và nhờ quản lý quyết định làm việc nào trước.',th:'เมื่อทำงานไม่ทัน สามารถบอกความคืบหน้าตอนนี้ และขอให้หัวหน้าตัดสินใจว่าจะทำอะไรก่อน',en:"When you can't finish in time, explain your progress and ask the supervisor which task comes first."},
+  vocab:[
+   {zh:'回報',py:'huíbào',id:'melapor',vi:'báo cáo',th:'รายงาน',en:'report'},
+   {zh:'進度',py:'jìndù',id:'progres',vi:'tiến độ',th:'ความคืบหน้า',en:'progress'},
+   {zh:'來不及',py:'láibùjí',id:'tidak sempat',vi:'không kịp',th:'ไม่ทัน',en:'not enough time'}],
+  dlgTitle:{zh:'情境對話：午餐尖峰前',py:'qíngjìng duìhuà: wǔcān jiānfēng qián'},
+  dialog:[
+   {r:'m',zh:'主管，我想回報一下進度。',py:'Zhǔguǎn, wǒ xiǎng huíbào yīxià jìndù.',id:'Pak, saya mau melapor progres.',vi:'Quản lý ơi, em muốn báo cáo tiến độ một chút.',th:'หัวหน้าครับ/คะ ขอรายงานความคืบหน้าหน่อย',en:"Boss, I'd like to report my progress."},
+   {r:'b',zh:'好，你說。',py:'Hǎo, nǐ shuō.',id:'Ya, silakan.',vi:'Ừ, em nói đi.',th:'ได้ ว่ามา',en:'OK, go ahead.'},
+   {r:'m',zh:'青菜已經洗好了，洋蔥切了一半。可是十一點以前，碗盤可能來不及洗完。請問要先做哪一個？',py:'Qīngcài yǐjīng xǐ hǎo le, yángcōng qiē le yībàn. Kěshì shíyī diǎn yǐqián, wǎnpán kěnéng láibùjí xǐ wán. Qǐngwèn yào xiān zuò nǎ yī ge?',id:'Sayur sudah dicuci, bawang baru dipotong setengah. Tapi sebelum jam sebelas, piring mungkin tidak sempat dicuci semua. Mana yang harus dikerjakan dulu?',vi:'Rau đã rửa xong, hành tây cắt được một nửa. Nhưng trước 11 giờ, chén bát có thể rửa không kịp. Cho em hỏi nên làm việc nào trước?',th:'ผักล้างเสร็จแล้ว หอมใหญ่หั่นไปครึ่งหนึ่ง แต่ก่อนสิบเอ็ดโมงอาจล้างจานชามไม่ทัน ควรทำอันไหนก่อน',en:'The vegetables are washed and half the onions are cut. But I may not finish the dishes before 11. Which should I do first?'},
+   {r:'b',zh:'先把洋蔥切完，碗盤我請阿美幫忙。',py:'Xiān bǎ yángcōng qiē wán, wǎnpán wǒ qǐng Āměi bāngmáng.',id:'Selesaikan potong bawang dulu, piringnya saya minta Amei bantu.',vi:'Cắt xong hành tây trước, chén bát tôi nhờ A Mỹ giúp.',th:'หั่นหอมใหญ่ให้เสร็จก่อน ส่วนจานชามจะให้อาเหม่ยช่วย',en:"Finish the onions first. I'll ask A-Mei to help with the dishes."},
+   {r:'m',zh:'好，我先切洋蔥。',py:'Hǎo, wǒ xiān qiē yángcōng.',id:'Baik, saya potong bawang dulu.',vi:'Dạ, em cắt hành tây trước.',th:'ได้ครับ/ค่ะ จะหั่นหอมใหญ่ก่อน',en:'OK, onions first.'}],
+  patterns:[
+   {label:'回報進度',lpy:'huíbào jìndù',zh:'＿＿已經＿＿了，＿＿還沒＿＿。',py:'__ yǐjīng __ le, __ hái méi __.',id:'__ sudah __, __ belum __.',vi:'__ đã __ rồi, __ vẫn chưa __.',th:'__ ทำ__แล้ว __ ยังไม่ได้__',en:"__ is already done, __ isn't done yet."},
+   {label:'請主管決定',lpy:'qǐng zhǔguǎn juédìng',zh:'＿＿可能來不及，請問要先做哪一個？',py:'__ kěnéng láibùjí, qǐngwèn yào xiān zuò nǎ yī ge?',id:'__ mungkin tidak sempat, mana yang dikerjakan dulu?',vi:'__ có thể không kịp, nên làm việc nào trước?',th:'__ อาจไม่ทัน ควรทำอันไหนก่อน',en:'__ may not be done in time. Which should I do first?'}],
+  questions:[
+   {t:{zh:'「我」現在的進度是什麼？',py:'"Wǒ" xiànzài de jìndù shì shénme?',id:'Bagaimana progres "saya" sekarang?',vi:'Tiến độ hiện tại của "em" là gì?',th:'ความคืบหน้าตอนนี้ของ "ฉัน" เป็นอย่างไร',en:'What is "my" progress now?'},
+    o:[['青菜和洋蔥都弄好了','Qīngcài hé yángcōng dōu nòng hǎo le'],['青菜洗好了，洋蔥切了一半','Qīngcài xǐ hǎo le, yángcōng qiē le yībàn'],['碗盤已經洗完了','Wǎnpán yǐjīng xǐ wán le'],['還沒開始工作','Hái méi kāishǐ gōngzuò']],a:1,
+    e:{zh:'「我」說「青菜已經洗好了，洋蔥切了一半」，碗盤還沒洗。',py:'"Wǒ" shuō "qīngcài yǐjīng xǐ hǎo le, yángcōng qiē le yībàn", wǎnpán hái méi xǐ.'}},
+   {t:{zh:'你在擦桌子，主管又叫你去搬貨，兩件事你一個人做不完。最適合說哪一句？',py:'Nǐ zài cā zhuōzi, zhǔguǎn yòu jiào nǐ qù bān huò, liǎng jiàn shì nǐ yī ge rén zuò bù wán. Zuì shìhé shuō nǎ yī jù?',id:'Kamu sedang mengelap meja, lalu supervisor menyuruhmu mengangkat barang. Dua pekerjaan itu tidak bisa kamu selesaikan sendiri. Kalimat mana yang paling tepat?',vi:'Em đang lau bàn, quản lý lại bảo em đi chuyển hàng, một mình em làm không xong hai việc. Nói câu nào phù hợp nhất?',th:'คุณกำลังเช็ดโต๊ะ หัวหน้าก็ให้ไปขนของอีก ทำคนเดียวสองอย่างไม่ทัน ควรพูดประโยคไหนดีที่สุด',en:"You're wiping tables and the supervisor also asks you to move stock. You can't do both alone. What is best to say?"},
+    o:[['桌子還有三張沒擦，搬貨可能來不及。請問要先做哪一個？','Zhuōzi hái yǒu sān zhāng méi cā, bān huò kěnéng láibùjí. Qǐngwèn yào xiān zuò nǎ yī ge?'],['我做不完。','Wǒ zuò bù wán.'],['好，我馬上去。','Hǎo, wǒ mǎshàng qù.'],['可以再說一次嗎？','Kěyǐ zài shuō yī cì ma?']],a:0,
+    e:{zh:'這句先說進度（還有三張桌子），再說哪裡來不及，最後請主管決定。只說「我做不完」，主管還不知道情況。',py:'Zhè jù xiān shuō jìndù (hái yǒu sān zhāng zhuōzi), zài shuō nǎlǐ láibùjí, zuìhòu qǐng zhǔguǎn juédìng. Zhǐ shuō "wǒ zuò bù wán", zhǔguǎn hái bù zhīdào qíngkuàng.'}}],
+  writing:{
+   t:{zh:'用今天的句型回報進度，並請主管決定。',py:'Yòng jīntiān de jùxíng huíbào jìndù, bìng qǐng zhǔguǎn juédìng.',id:'Laporkan progres dengan pola kalimat hari ini dan minta supervisor memutuskan.',vi:'Dùng mẫu câu hôm nay để báo cáo tiến độ và nhờ quản lý quyết định.',th:'ใช้รูปประโยควันนี้รายงานความคืบหน้า และขอให้หัวหน้าตัดสินใจ',en:"Use today's patterns to report progress and ask the supervisor to decide."},
+   scene:{zh:'情境：你已經擺好餐具，還要補飲料、擦門口的玻璃，客人五分鐘後就到了。',py:'Qíngjìng: nǐ yǐjīng bǎi hǎo cānjù, hái yào bǔ yǐnliào, cā ménkǒu de bōlí, kèrén wǔ fēnzhōng hòu jiù dào le.',id:'Situasi: Kamu sudah menata peralatan makan, masih harus mengisi minuman dan mengelap kaca di pintu depan, tamu datang lima menit lagi.',vi:'Tình huống: Em đã bày xong bát đũa, còn phải bổ sung nước uống và lau kính ở cửa, năm phút nữa khách sẽ đến.',th:'สถานการณ์: คุณจัดช้อนส้อมเสร็จแล้ว ยังต้องเติมเครื่องดื่มและเช็ดกระจกหน้าร้าน อีกห้านาทีลูกค้าจะมา',en:"Situation: You've set the tableware, but still need to restock drinks and wipe the front glass. Guests arrive in five minutes."},
+   ref:{zh:'主管，餐具已經擺好了，飲料和玻璃還沒弄，可能來不及。請問要先做哪一個？',py:'Zhǔguǎn, cānjù yǐjīng bǎi hǎo le, yǐnliào hé bōlí hái méi nòng, kěnéng láibùjí. Qǐngwèn yào xiān zuò nǎ yī ge?'}}
+ },
+ day03:{n:'03',title:'調班與代班',tpy:'tiáobān yǔ dàibān',
+  goal:{zh:'看懂班表異動的訊息；需要換班時，能說明原因並請求調班。',py:'Kàn dǒng bānbiǎo yìdòng de xùnxí; xūyào huàn bān shí, néng shuōmíng yuányīn bìng qǐngqiú tiáobān.',id:'Bisa memahami pesan perubahan jadwal kerja; saat perlu tukar shift, bisa menjelaskan alasan dan meminta tukar shift.',vi:'Hiểu tin nhắn thay đổi lịch làm; khi cần đổi ca, có thể nói lý do và xin đổi ca.',th:'อ่านข้อความเปลี่ยนตารางกะเข้าใจ และเมื่อต้องเปลี่ยนกะ สามารถบอกเหตุผลและขอสลับกะได้',en:'Understand a shift-change message; when you need to swap, give a reason and ask to swap shifts.'},
+  vocab:[
+   {zh:'調班',py:'tiáobān',id:'tukar shift',vi:'đổi ca',th:'สลับกะ',en:'swap shifts'},
+   {zh:'代班',py:'dàibān',id:'menggantikan shift',vi:'làm thay ca',th:'ทำกะแทน',en:'cover a shift'},
+   {zh:'輪班',py:'lúnbān',id:'shift bergilir',vi:'làm ca luân phiên',th:'ทำงานเป็นกะ',en:'rotating shifts'}],
+  notice:{h:{zh:'看懂訊息',py:'kàn dǒng xùnxí'},title:{zh:'主管的 LINE 訊息',py:'zhǔguǎn de LINE xùnxí'},items:[
+   {zh:'下週開始輪班，班表已經更新。',py:'Xià zhōu kāishǐ lúnbān, bānbiǎo yǐjīng gēngxīn.',id:'Mulai minggu depan kerja bergilir, jadwal sudah diperbarui.',vi:'Từ tuần sau bắt đầu làm ca luân phiên, lịch đã cập nhật.',th:'เริ่มสัปดาห์หน้าจะทำงานเป็นกะ ตารางอัปเดตแล้ว',en:'Rotating shifts start next week; the schedule is updated.'},
+   {zh:'週六早班改成晚班（17:00–22:00）。',py:'Zhōuliù zǎobān gǎi chéng wǎnbān (17:00–22:00).',id:'Shift pagi hari Sabtu diganti jadi shift malam (17.00–22.00).',vi:'Ca sáng thứ Bảy đổi thành ca tối (17:00–22:00).',th:'กะเช้าวันเสาร์เปลี่ยนเป็นกะเย็น (17:00–22:00)',en:'The Saturday morning shift changes to the evening shift (17:00–22:00).'},
+   {zh:'要調班的人，請在週三前告訴我。',py:'Yào tiáobān de rén, qǐng zài zhōusān qián gàosù wǒ.',id:'Yang mau tukar shift, beri tahu saya sebelum Rabu.',vi:'Ai muốn đổi ca, hãy báo tôi trước thứ Tư.',th:'ใครจะสลับกะ กรุณาบอกก่อนวันพุธ',en:'If you want to swap, tell me by Wednesday.'}]},
+  dlgTitle:{zh:'情境對話：週六晚上有事',py:'qíngjìng duìhuà: zhōuliù wǎnshàng yǒu shì'},
+  dialog:[
+   {r:'m',zh:'主管，不好意思，週六晚上學校有活動，我一定要參加。我可以調班嗎？',py:'Zhǔguǎn, bù hǎoyìsi, zhōuliù wǎnshàng xuéxiào yǒu huódòng, wǒ yīdìng yào cānjiā. Wǒ kěyǐ tiáobān ma?',id:'Pak, maaf, Sabtu malam ada kegiatan sekolah yang wajib saya ikuti. Boleh saya tukar shift?',vi:'Quản lý ơi, xin lỗi, tối thứ Bảy trường em có hoạt động, em bắt buộc phải tham gia. Em đổi ca được không ạ?',th:'หัวหน้าครับ/คะ ขอโทษนะครับ/คะ เย็นวันเสาร์โรงเรียนมีกิจกรรมที่ต้องไป ขอสลับกะได้ไหม',en:"Sorry, there's a school event Saturday evening that I must attend. Can I swap shifts?"},
+   {r:'b',zh:'可以。你想換哪一天？',py:'Kěyǐ. Nǐ xiǎng huàn nǎ yī tiān?',id:'Boleh. Mau tukar ke hari apa?',vi:'Được. Em muốn đổi sang ngày nào?',th:'ได้ อยากเปลี่ยนเป็นวันไหน',en:'Sure. Which day do you want instead?'},
+   {r:'m',zh:'我可以改上週日晚班。阿明說他週六可以幫我代班。',py:'Wǒ kěyǐ gǎi shàng zhōurì wǎnbān. Āmíng shuō tā zhōuliù kěyǐ bāng wǒ dàibān.',id:'Saya bisa ganti masuk shift malam hari Minggu. Aming bilang dia bisa menggantikan saya hari Sabtu.',vi:'Em có thể đổi sang ca tối Chủ nhật. A Minh nói thứ Bảy anh ấy có thể làm thay ca cho em.',th:'เปลี่ยนไปทำกะเย็นวันอาทิตย์ได้ อาหมิงบอกว่าวันเสาร์เขาทำกะแทนให้ได้',en:'I can work Sunday evening instead. A-Ming says he can cover my Saturday shift.'},
+   {r:'b',zh:'好，我來改班表。下次也請提早說。',py:'Hǎo, wǒ lái gǎi bānbiǎo. Xià cì yě qǐng tízǎo shuō.',id:'Baik, saya ubah jadwalnya. Lain kali juga tolong bilang lebih awal.',vi:'Được, để tôi sửa lịch. Lần sau cũng nhớ báo sớm nhé.',th:'ได้ เดี๋ยวแก้ตารางให้ ครั้งหน้าก็บอกล่วงหน้านะ',en:"OK, I'll update the schedule. Please tell me early next time too."},
+   {r:'m',zh:'好的，謝謝主管！',py:'Hǎo de, xièxie zhǔguǎn!',id:'Baik, terima kasih!',vi:'Dạ, cảm ơn quản lý!',th:'ขอบคุณครับ/ค่ะ',en:'OK, thank you!'}],
+  patterns:[
+   {label:'說明原因',lpy:'shuōmíng yuányīn',zh:'不好意思，＿＿（時間）＿＿（原因），我可以調班嗎？',py:'Bù hǎoyìsi, __ (shíjiān) __ (yuányīn), wǒ kěyǐ tiáobān ma?',id:'Maaf, __ (waktu) __ (alasan), boleh saya tukar shift?',vi:'Xin lỗi, __ (thời gian) __ (lý do), em đổi ca được không?',th:'ขอโทษ __ (เวลา) __ (เหตุผล) ขอสลับกะได้ไหม',en:'Sorry, __ (time) __ (reason). Can I swap shifts?'},
+   {label:'提出辦法',lpy:'tíchū bànfǎ',zh:'我可以改上＿＿，＿＿可以幫我代班。',py:'Wǒ kěyǐ gǎi shàng __, __ kěyǐ bāng wǒ dàibān.',id:'Saya bisa ganti masuk __, __ bisa menggantikan saya.',vi:'Em có thể đổi sang __, __ có thể làm thay ca cho em.',th:'เปลี่ยนไปทำ __ ได้ __ ทำกะแทนให้ได้',en:'I can work __ instead; __ can cover for me.'}],
+  questions:[
+   {t:{zh:'依照主管的訊息，想調班要在什麼時候以前說？',py:'Yīzhào zhǔguǎn de xùnxí, xiǎng tiáobān yào zài shénme shíhòu yǐqián shuō?',id:'Menurut pesan supervisor, kapan batas waktu memberi tahu kalau mau tukar shift?',vi:'Theo tin nhắn của quản lý, muốn đổi ca phải báo trước khi nào?',th:'ตามข้อความของหัวหน้า ถ้าจะสลับกะต้องบอกก่อนเมื่อไร',en:'According to the message, by when must you ask to swap?'},
+    o:[['週六','zhōuliù'],['週三','zhōusān'],['下週','xià zhōu'],['晚上十點','wǎnshàng shí diǎn']],a:1,
+    e:{zh:'訊息第 3 點說「請在週三前告訴我」。',py:'Xùnxí dì sān diǎn shuō "qǐng zài zhōusān qián gàosù wǒ".'}},
+   {t:{zh:'下面哪一句調班請求最清楚？',py:'Xiàmiàn nǎ yī jù tiáobān qǐngqiú zuì qīngchǔ?',id:'Permintaan tukar shift mana yang paling jelas?',vi:'Câu xin đổi ca nào rõ ràng nhất?',th:'คำขอสลับกะประโยคไหนชัดเจนที่สุด',en:'Which shift-swap request is clearest?'},
+    o:[['我週五不能來。','Wǒ zhōuwǔ bù néng lái.'],['主管，我想調班。','Zhǔguǎn, wǒ xiǎng tiáobān.'],['主管，週五我要去醫院複診，可以改上週四嗎？小美可以幫我代班。','Zhǔguǎn, zhōuwǔ wǒ yào qù yīyuàn fùzhěn, kěyǐ gǎi shàng zhōusì ma? Xiǎoměi kěyǐ bāng wǒ dàibān.'],['週五可以請別人做嗎？','Zhōuwǔ kěyǐ qǐng biérén zuò ma?']],a:2,
+    e:{zh:'這句說了哪一天、什麼原因、可以改哪一天，也找好代班的人，主管很快就能決定。',py:'Zhè jù shuō le nǎ yī tiān, shénme yuányīn, kěyǐ gǎi nǎ yī tiān, yě zhǎo hǎo dàibān de rén, zhǔguǎn hěn kuài jiù néng juédìng.'}}],
+  writing:{
+   t:{zh:'用今天的句型，寫一則調班訊息。',py:'Yòng jīntiān de jùxíng, xiě yī zé tiáobān xùnxí.',id:'Tulis pesan tukar shift dengan pola kalimat hari ini.',vi:'Dùng mẫu câu hôm nay để viết tin nhắn xin đổi ca.',th:'ใช้รูปประโยควันนี้ เขียนข้อความขอสลับกะ',en:"Use today's patterns to write a shift-swap message."},
+   scene:{zh:'情境：你下週二是早班，但那天要回學校補考。你可以改上週四早班。',py:'Qíngjìng: nǐ xià zhōu\'èr shì zǎobān, dàn nà tiān yào huí xuéxiào bǔkǎo. Nǐ kěyǐ gǎi shàng zhōusì zǎobān.',id:'Situasi: Selasa depan kamu shift pagi, tapi hari itu harus ke sekolah untuk ujian susulan. Kamu bisa ganti masuk shift pagi hari Kamis.',vi:'Tình huống: Thứ Ba tuần sau em làm ca sáng, nhưng hôm đó phải về trường thi lại. Em có thể đổi sang ca sáng thứ Năm.',th:'สถานการณ์: วันอังคารหน้าคุณมีกะเช้า แต่วันนั้นต้องไปสอบซ่อมที่โรงเรียน คุณเปลี่ยนไปทำกะเช้าวันพฤหัสได้',en:"Situation: You're on the morning shift next Tuesday, but you have a make-up exam at school. You can work Thursday morning instead."},
+   ref:{zh:'主管，不好意思，下週二我要回學校補考，可以改上週四早班嗎？',py:'Zhǔguǎn, bù hǎoyìsi, xià zhōu\'èr wǒ yào huí xuéxiào bǔkǎo, kěyǐ gǎi shàng zhōusì zǎobān ma?'}}
+ },
+ day04:{n:'04',title:'請假與交接',tpy:'qǐngjià yǔ jiāojiē',
+  goal:{zh:'能傳一則請假訊息，寫清楚假別、日期、原因和工作交接。',py:'Néng chuán yī zé qǐngjià xùnxí, xiě qīngchǔ jiàbié, rìqí, yuányīn hé gōngzuò jiāojiē.',id:'Bisa mengirim pesan izin yang jelas berisi jenis izin, tanggal, alasan, dan serah terima pekerjaan.',vi:'Có thể gửi tin nhắn xin nghỉ, ghi rõ loại nghỉ, ngày, lý do và bàn giao công việc.',th:'สามารถส่งข้อความลางาน เขียนประเภทการลา วันที่ เหตุผล และการส่งต่องานให้ชัดเจน',en:'Send a leave request that clearly states the type of leave, date, reason and handover.'},
+  vocab:[
+   {zh:'事假',py:'shìjià',id:'izin pribadi',vi:'nghỉ việc riêng',th:'ลากิจ',en:'personal leave'},
+   {zh:'病假',py:'bìngjià',id:'izin sakit',vi:'nghỉ ốm',th:'ลาป่วย',en:'sick leave'},
+   {zh:'交接',py:'jiāojiē',id:'serah terima',vi:'bàn giao',th:'ส่งต่องาน',en:'hand over'}],
+  notice:{h:{zh:'看懂請假訊息',py:'kàn dǒng qǐngjià xùnxí'},title:{zh:'我傳給主管的請假訊息',py:'wǒ chuán gěi zhǔguǎn de qǐngjià xùnxí'},items:[
+   {zh:'主管您好，我想請下週五的事假。',py:'Zhǔguǎn nín hǎo, wǒ xiǎng qǐng xià zhōuwǔ de shìjià.',id:'Halo Pak/Bu, saya mau izin pribadi hari Jumat depan.',vi:'Chào quản lý, em muốn xin nghỉ việc riêng vào thứ Sáu tuần sau.',th:'สวัสดีครับ/ค่ะหัวหน้า ขอลากิจวันศุกร์หน้า',en:"Hello, I'd like personal leave next Friday."},
+   {zh:'原因：學校要辦理文件，一定要本人去。',py:'Yuányīn: xuéxiào yào bànlǐ wénjiàn, yīdìng yào běnrén qù.',id:'Alasan: ada urusan dokumen di sekolah, harus datang sendiri.',vi:'Lý do: phải làm giấy tờ ở trường, bắt buộc đích thân đi.',th:'เหตุผล: ต้องไปทำเอกสารที่โรงเรียน ต้องไปด้วยตัวเอง',en:'Reason: I have paperwork at school that I must do in person.'},
+   {zh:'交接：備料我已經請阿明幫忙，清單放在冰箱門上。',py:'Jiāojiē: bèiliào wǒ yǐjīng qǐng Āmíng bāngmáng, qīngdān fàng zài bīngxiāng mén shàng.',id:'Serah terima: persiapan bahan sudah saya minta Aming bantu, daftarnya ditempel di pintu kulkas.',vi:'Bàn giao: phần sơ chế em đã nhờ A Minh giúp, danh sách dán trên cửa tủ lạnh.',th:'ส่งต่องาน: งานเตรียมวัตถุดิบขอให้อาหมิงช่วยแล้ว รายการติดไว้ที่ประตูตู้เย็น',en:'Handover: A-Ming will do the prep; the list is on the fridge door.'},
+   {zh:'謝謝主管！',py:'Xièxie zhǔguǎn!',id:'Terima kasih!',vi:'Cảm ơn quản lý!',th:'ขอบคุณครับ/ค่ะ',en:'Thank you!'}]},
+  dlgTitle:{zh:'情境對話：主管看完訊息',py:'qíngjìng duìhuà: zhǔguǎn kàn wán xùnxí'},
+  dialog:[
+   {r:'b',zh:'你的請假訊息我看到了。下週五請事假，對嗎？',py:'Nǐ de qǐngjià xùnxí wǒ kàn dào le. Xià zhōuwǔ qǐng shìjià, duì ma?',id:'Pesan izinmu sudah saya baca. Izin pribadi Jumat depan, betul?',vi:'Tôi đọc tin nhắn xin nghỉ của em rồi. Thứ Sáu tuần sau nghỉ việc riêng, đúng không?',th:'เห็นข้อความลางานแล้ว ลากิจวันศุกร์หน้า ใช่ไหม',en:'I saw your message. Personal leave next Friday, right?'},
+   {r:'m',zh:'對，整天都要請假。',py:'Duì, zhěng tiān dōu yào qǐngjià.',id:'Betul, izin seharian.',vi:'Dạ đúng, em xin nghỉ cả ngày.',th:'ใช่ครับ/ค่ะ ลาทั้งวัน',en:'Yes, the whole day.'},
+   {r:'b',zh:'備料交給阿明，那晚上的打烊清潔呢？',py:'Bèiliào jiāo gěi Āmíng, nà wǎnshàng de dǎyàng qīngjié ne?',id:'Persiapan bahan diserahkan ke Aming, lalu bersih-bersih tutup toko malam hari bagaimana?',vi:'Sơ chế giao cho A Minh, còn dọn dẹp đóng cửa buổi tối thì sao?',th:'งานเตรียมวัตถุดิบให้อาหมิง แล้วงานทำความสะอาดตอนปิดร้านล่ะ',en:'A-Ming does the prep. What about the closing clean-up?'},
+   {r:'m',zh:'我已經跟小華說好了，他會幫我做。',py:'Wǒ yǐjīng gēn Xiǎohuá shuō hǎo le, tā huì bāng wǒ zuò.',id:'Sudah saya bicarakan dengan Xiaohua, dia akan bantu.',vi:'Em đã nói với Tiểu Hoa rồi, bạn ấy sẽ làm giúp em.',th:'คุยกับเสี่ยวหัวไว้แล้ว เขาจะช่วยทำให้',en:"I've arranged it with Xiao-Hua; he'll do it for me."},
+   {r:'b',zh:'好，我准假。',py:'Hǎo, wǒ zhǔn jià.',id:'Baik, izin saya setujui.',vi:'Được, tôi duyệt nghỉ.',th:'ได้ อนุมัติการลา',en:'OK, leave approved.'}],
+  patterns:[
+   {label:'請假訊息四件事',lpy:'qǐngjià xùnxí sì jiàn shì',zh:'我想請＿＿（日期）的＿＿（假別）。原因：＿＿。交接：＿＿。',py:'Wǒ xiǎng qǐng __ (rìqí) de __ (jiàbié). Yuányīn: __. Jiāojiē: __.',id:'Saya mau izin __ (jenis) pada __ (tanggal). Alasan: __. Serah terima: __.',vi:'Em muốn xin nghỉ __ (loại) vào __ (ngày). Lý do: __. Bàn giao: __.',th:'ขอลา__ (ประเภท) วันที่ __ เหตุผล: __ ส่งต่องาน: __',en:"I'd like __ (type of leave) on __ (date). Reason: __. Handover: __."}],
+  questions:[
+   {t:{zh:'晚上的打烊清潔，誰會幫忙做？',py:'Wǎnshàng de dǎyàng qīngjié, shéi huì bāngmáng zuò?',id:'Siapa yang akan bantu bersih-bersih tutup toko?',vi:'Ai sẽ giúp dọn dẹp đóng cửa buổi tối?',th:'ใครจะช่วยทำความสะอาดตอนปิดร้าน',en:'Who will do the closing clean-up?'},
+    o:[['阿明','Āmíng'],['小華','Xiǎohuá'],['主管','zhǔguǎn'],['沒有人','méiyǒu rén']],a:1,
+    e:{zh:'「我」說「已經跟小華說好了」。阿明負責的是備料。請假訊息裡最好把每一件工作的交接都寫清楚。',py:'"Wǒ" shuō "yǐjīng gēn Xiǎohuá shuō hǎo le". Āmíng fùzé de shì bèiliào. Qǐngjià xùnxí lǐ zuì hǎo bǎ měi yī jiàn gōngzuò de jiāojiē dōu xiě qīngchǔ.'}},
+   {t:{zh:'下面哪一則請假訊息最完整？',py:'Xiàmiàn nǎ yī zé qǐngjià xùnxí zuì wánzhěng?',id:'Pesan izin mana yang paling lengkap?',vi:'Tin nhắn xin nghỉ nào đầy đủ nhất?',th:'ข้อความลางานไหนครบถ้วนที่สุด',en:'Which leave message is most complete?'},
+    o:[['主管，我明天不能來。','Zhǔguǎn, wǒ míngtiān bù néng lái.'],['主管，我發燒了，想請明天的病假。洗碗的工作我請阿美幫忙了。','Zhǔguǎn, wǒ fāshāo le, xiǎng qǐng míngtiān de bìngjià. Xǐ wǎn de gōngzuò wǒ qǐng Āměi bāngmáng le.'],['主管，我發燒了，想請明天的病假。','Zhǔguǎn, wǒ fāshāo le, xiǎng qǐng míngtiān de bìngjià.'],['主管，我想請假，可以嗎？','Zhǔguǎn, wǒ xiǎng qǐngjià, kěyǐ ma?']],a:1,
+    e:{zh:'這則有原因（發燒）、日期（明天）、假別（病假），也說了交接。另一則只寫到「想請明天的病假」，少了交接。',py:'Zhè zé yǒu yuányīn (fāshāo), rìqí (míngtiān), jiàbié (bìngjià), yě shuō le jiāojiē. Lìng yī zé zhǐ xiě dào "xiǎng qǐng míngtiān de bìngjià", shǎo le jiāojiē.'}}],
+  writing:{
+   t:{zh:'用今天的句型，寫一則請假訊息。',py:'Yòng jīntiān de jùxíng, xiě yī zé qǐngjià xùnxí.',id:'Tulis pesan izin dengan pola kalimat hari ini.',vi:'Dùng mẫu câu hôm nay để viết tin nhắn xin nghỉ.',th:'ใช้รูปประโยควันนี้ เขียนข้อความลางาน',en:"Use today's pattern to write a leave message."},
+   scene:{zh:'情境：你後天要去看牙醫，想請半天病假。你負責的補貨工作，小美可以幫忙。',py:'Qíngjìng: nǐ hòutiān yào qù kàn yáyī, xiǎng qǐng bàntiān bìngjià. Nǐ fùzé de bǔhuò gōngzuò, Xiǎoměi kěyǐ bāngmáng.',id:'Situasi: Lusa kamu harus ke dokter gigi, mau izin sakit setengah hari. Tugas mengisi stok yang kamu pegang bisa dibantu Xiaomei.',vi:'Tình huống: Ngày mốt em phải đi khám răng, muốn xin nghỉ ốm nửa ngày. Việc bổ sung hàng em phụ trách, Tiểu Mỹ có thể giúp.',th:'สถานการณ์: มะรืนนี้คุณต้องไปหาหมอฟัน อยากลาป่วยครึ่งวัน งานเติมสินค้าที่คุณรับผิดชอบ เสี่ยวเหม่ยช่วยได้',en:'Situation: You have a dentist appointment the day after tomorrow and want half a day of sick leave. Xiao-Mei can cover your restocking.'},
+   ref:{zh:'主管您好，我想請後天半天的病假。原因：要去看牙醫。交接：補貨的工作我已經請小美幫忙。',py:'Zhǔguǎn nín hǎo, wǒ xiǎng qǐng hòutiān bàntiān de bìngjià. Yuányīn: yào qù kàn yáyī. Jiāojiē: bǔhuò de gōngzuò wǒ yǐjīng qǐng Xiǎoměi bāngmáng.'}}
+ },
+ day05:{n:'05',title:'安全規定與意外回報',tpy:'ānquán guīdìng yǔ yìwài huíbào',
+  goal:{zh:'有人受傷時，能立刻說清楚誰、在哪裡、發生什麼事。',py:'Yǒu rén shòushāng shí, néng lìkè shuō qīngchǔ shéi, zài nǎlǐ, fāshēng shénme shì.',id:'Saat ada yang terluka, bisa segera menjelaskan siapa, di mana, dan apa yang terjadi.',vi:'Khi có người bị thương, có thể nói ngay ai, ở đâu, chuyện gì đã xảy ra.',th:'เมื่อมีคนบาดเจ็บ สามารถบอกได้ทันทีว่าใคร อยู่ที่ไหน เกิดอะไรขึ้น',en:'When someone gets hurt, say right away who, where and what happened.'},
+  art:'<svg viewBox="0 0 120 150" role="img" aria-label="手繪的小心地滑警示牌"><g fill="none" stroke="#1c1a17" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 140 L58 14 Q60 8 63 14 L92 140"/><path d="M22 142 Q60 146 100 141"/></g><path d="M60 22 L88 132 L32 132 Z" fill="#ffd84a" stroke="#1c1a17" stroke-width="3" stroke-linejoin="round"/><g fill="none" stroke="#1c1a17" stroke-width="3" stroke-linecap="round"><circle cx="58" cy="62" r="5" fill="#1c1a17"/><path d="M58 68 L62 90 M60 76 L70 70 M60 76 L49 84 M62 90 L72 104 M62 90 L50 100"/><path d="M42 116 Q50 110 58 116 Q66 122 76 115"/></g></svg>',
+  vocab:[
+   {zh:'規定',py:'guīdìng',id:'peraturan',vi:'quy định',th:'กฎ',en:'rule'},
+   {zh:'受傷',py:'shòushāng',id:'terluka',vi:'bị thương',th:'บาดเจ็บ',en:'get hurt'},
+   {zh:'立刻',py:'lìkè',id:'segera',vi:'ngay lập tức',th:'ทันที',en:'immediately'}],
+  notice:{h:{zh:'看懂公告',py:'kàn dǒng gōnggào'},title:{zh:'廚房安全規定',py:'chúfáng ānquán guīdìng'},items:[
+   {zh:'進廚房要穿防滑鞋。',py:'Jìn chúfáng yào chuān fánghuá xié.',id:'Masuk dapur wajib memakai sepatu antiselip.',vi:'Vào bếp phải mang giày chống trơn trượt.',th:'เข้าครัวต้องใส่รองเท้ากันลื่น',en:'Wear non-slip shoes in the kitchen.'},
+   {zh:'地板濕了，要立刻擦乾。',py:'Dìbǎn shī le, yào lìkè cā gān.',id:'Jika lantai basah, segera keringkan.',vi:'Sàn bị ướt thì phải lau khô ngay.',th:'พื้นเปียกต้องเช็ดให้แห้งทันที',en:'If the floor is wet, wipe it dry immediately.'},
+   {zh:'有人受傷，馬上告訴主管。',py:'Yǒu rén shòushāng, mǎshàng gàosù zhǔguǎn.',id:'Jika ada yang terluka, segera beri tahu supervisor.',vi:'Có người bị thương thì báo ngay cho quản lý.',th:'มีคนบาดเจ็บ ให้บอกหัวหน้าทันที',en:'If someone gets hurt, tell the supervisor right away.'}]},
+  dlgTitle:{zh:'情境對話：廚房裡有人受傷',py:'qíngjìng duìhuà: chúfáng lǐ yǒu rén shòushāng'},
+  dialog:[
+   {r:'m',zh:'主管，阿明受傷了！',py:'Zhǔguǎn, Āmíng shòushāng le!',id:'Pak, Aming terluka!',vi:'Quản lý ơi, A Minh bị thương rồi!',th:'หัวหน้าครับ/คะ อาหมิงบาดเจ็บ!',en:'Boss, A-Ming got hurt!'},
+   {r:'b',zh:'怎麼了？他在哪裡？',py:'Zěnme le? Tā zài nǎlǐ?',id:'Kenapa? Dia di mana?',vi:'Sao vậy? Cậu ấy ở đâu?',th:'เกิดอะไรขึ้น เขาอยู่ที่ไหน',en:'What happened? Where is he?'},
+   {r:'m',zh:'他在洗碗區滑倒了，手被刀割到。',py:'Tā zài xǐwǎn qū huádǎo le, shǒu bèi dāo gē dào.',id:'Dia terpeleset di area cuci piring, tangannya tergores pisau.',vi:'Cậu ấy bị trượt ngã ở khu rửa chén, tay bị dao cắt.',th:'เขาลื่นล้มที่บริเวณล้างจาน มือโดนมีดบาด',en:'He slipped in the dishwashing area and cut his hand on a knife.'},
+   {r:'b',zh:'流很多血嗎？',py:'Liú hěn duō xiě ma?',id:'Darahnya banyak?',vi:'Chảy nhiều máu không?',th:'เลือดออกเยอะไหม',en:'Is he bleeding a lot?'},
+   {r:'m',zh:'有一點。我已經拿急救箱了。',py:'Yǒu yīdiǎn. Wǒ yǐjīng ná jíjiù xiāng le.',id:'Sedikit. Saya sudah mengambil kotak P3K.',vi:'Một chút ạ. Em đã lấy hộp sơ cứu rồi.',th:'นิดหน่อย หยิบกล่องปฐมพยาบาลมาแล้ว',en:'A little. I already got the first-aid kit.'},
+   {r:'b',zh:'好，我立刻過去。你先在地上放警告牌。',py:'Hǎo, wǒ lìkè guòqù. Nǐ xiān zài dìshàng fàng jǐnggào pái.',id:'Baik, saya segera ke sana. Pasang dulu papan peringatan di lantai.',vi:'Được, tôi qua ngay. Em đặt biển cảnh báo trên sàn trước đi.',th:'ได้ จะไปเดี๋ยวนี้ วางป้ายเตือนบนพื้นก่อนนะ',en:"OK, I'm coming right away. Put a warning sign on the floor first."}],
+  patterns:[
+   {label:'回報句型',lpy:'huíbào jùxíng',zh:'（誰）在（哪裡）＋（發生什麼事）了。',py:'(shéi) zài (nǎlǐ) + (fāshēng shénme shì) le.',id:'(Siapa) di (mana) + (apa yang terjadi).',vi:'(Ai) ở (đâu) + (chuyện gì đã xảy ra).',th:'(ใคร) ที่ (ไหน) + (เกิดอะไรขึ้น)',en:'(Who) at (where) + (what happened).'}],
+  questions:[
+   {t:{zh:'阿明在哪裡受傷？',py:'Āmíng zài nǎlǐ shòushāng?',id:'Di mana Aming terluka?',vi:'A Minh bị thương ở đâu?',th:'อาหมิงบาดเจ็บที่ไหน',en:'Where did A-Ming get hurt?'},
+    o:[['冰箱旁邊','bīngxiāng pángbiān'],['洗碗區','xǐwǎn qū'],['餐廳門口','cāntīng ménkǒu'],['倉庫','cāngkù']],a:1,
+    e:{zh:'對話中說「他在洗碗區滑倒了」。回報時說出地點，主管才知道要去哪裡。',py:'Duìhuà zhōng shuō "tā zài xǐwǎn qū huádǎo le". Huíbào shí shuō chū dìdiǎn, zhǔguǎn cái zhīdào yào qù nǎlǐ.'}},
+   {t:{zh:'小華在冷凍庫門口跌倒，扭到腳。你要跟主管說哪一句？',py:'Xiǎohuá zài lěngdòng kù ménkǒu diēdǎo, niǔ dào jiǎo. Nǐ yào gēn zhǔguǎn shuō nǎ yī jù?',id:'Xiaohua jatuh di depan pintu ruang pembeku dan kakinya terkilir. Kalimat mana yang kamu katakan ke supervisor?',vi:'Tiểu Hoa bị ngã ở cửa kho đông lạnh, trẹo chân. Em sẽ nói câu nào với quản lý?',th:'เสี่ยวหัวล้มที่หน้าห้องแช่แข็ง ข้อเท้าพลิก คุณจะบอกหัวหน้าว่าอะไร',en:'Xiao-Hua fell at the freezer door and twisted an ankle. What do you tell the supervisor?'},
+    o:[['主管，小華受傷了。','Zhǔguǎn, Xiǎohuá shòushāng le.'],['主管，冷凍庫要整理。','Zhǔguǎn, lěngdòng kù yào zhěnglǐ.'],['主管，小華在冷凍庫門口跌倒了，腳扭到了。','Zhǔguǎn, Xiǎohuá zài lěngdòng kù ménkǒu diēdǎo le, jiǎo niǔ dào le.'],['主管，我等一下再說。','Zhǔguǎn, wǒ děng yīxià zài shuō.']],a:2,
+    e:{zh:'這句說清楚誰（小華）、在哪裡（冷凍庫門口）、發生什麼事（跌倒、扭到腳）。只說「小華受傷了」，主管還要再問。',py:'Zhè jù shuō qīngchǔ shéi (Xiǎohuá), zài nǎlǐ (lěngdòng kù ménkǒu), fāshēng shénme shì (diēdǎo, niǔ dào jiǎo). Zhǐ shuō "Xiǎohuá shòushāng le", zhǔguǎn hái yào zài wèn.'}}],
+  writing:{
+   t:{zh:'用今天的句型，寫一句回報。',py:'Yòng jīntiān de jùxíng, xiě yī jù huíbào.',id:'Tulis satu kalimat laporan dengan pola hari ini.',vi:'Dùng mẫu câu hôm nay để viết một câu báo cáo.',th:'ใช้รูปประโยควันนี้ เขียนประโยครายงานหนึ่งประโยค',en:"Write one report sentence using today's pattern."},
+   scene:{zh:'情境：同事在出餐口被熱湯燙到手。',py:'Qíngjìng: tóngshì zài chūcān kǒu bèi rè tāng tàng dào shǒu.',id:'Situasi: Tangan rekan kerja tersiram sup panas di tempat penyajian.',vi:'Tình huống: Đồng nghiệp bị canh nóng làm bỏng tay ở quầy ra món.',th:'สถานการณ์: เพื่อนร่วมงานโดนซุปร้อนลวกมือที่ช่องส่งอาหาร',en:'Situation: A coworker burned a hand with hot soup at the pass.'},
+   ref:{zh:'主管，阿明在出餐口被熱湯燙到手了！',py:'Zhǔguǎn, Āmíng zài chūcān kǒu bèi rè tāng tàng dào shǒu le!'}}
+ },
+ day06:{n:'06',title:'餐點弄錯時怎麼說',tpy:'cāndiǎn nòngcuò shí zěnme shuō',
+  goal:{zh:'餐點弄錯時，能禮貌說明哪裡不對，並請店員重做或更換。',py:'Cāndiǎn nòngcuò shí, néng lǐmào shuōmíng nǎlǐ bù duì, bìng qǐng diànyuán chóngzuò huò gēnghuàn.',id:'Saat pesanan salah, bisa menjelaskan dengan sopan apa yang salah dan meminta pegawai membuat ulang atau menggantinya.',vi:'Khi món bị làm sai, có thể lịch sự nói chỗ nào không đúng và nhờ nhân viên làm lại hoặc đổi món.',th:'เมื่ออาหารผิด สามารถบอกอย่างสุภาพว่าผิดตรงไหน และขอให้พนักงานทำใหม่หรือเปลี่ยนให้',en:"When an order is wrong, politely say what's wrong and ask staff to remake or replace it."},
+  vocab:[
+   {zh:'弄錯',py:'nòngcuò',id:'salah (membuat)',vi:'làm nhầm',th:'ทำผิด',en:'get wrong'},
+   {zh:'重做',py:'chóngzuò',id:'membuat ulang',vi:'làm lại',th:'ทำใหม่',en:'remake'},
+   {zh:'收據',py:'shōujù',id:'struk',vi:'hóa đơn',th:'ใบเสร็จ',en:'receipt'}],
+  dlgTitle:{zh:'情境對話：飲料店',py:'qíngjìng duìhuà: yǐnliào diàn'},
+  dialog:[
+   {r:'m',zh:'不好意思，我的飲料好像弄錯了。',py:'Bù hǎoyìsi, wǒ de yǐnliào hǎoxiàng nòngcuò le.',id:'Permisi, minuman saya sepertinya salah.',vi:'Xin lỗi, đồ uống của tôi hình như bị làm nhầm.',th:'ขอโทษครับ/ค่ะ เครื่องดื่มนี้น่าจะทำผิด',en:'Excuse me, I think my drink is wrong.'},
+   {r:'b',w:'店員',zh:'請問哪裡不對呢？',py:'Qǐngwèn nǎlǐ bù duì ne?',id:'Apa yang salah?',vi:'Xin hỏi chỗ nào không đúng ạ?',th:'ผิดตรงไหนคะ/ครับ',en:"What's wrong with it?"},
+   {r:'m',zh:'我點的是綠茶，不是紅茶。這是收據。',py:'Wǒ diǎn de shì lǜchá, bù shì hóngchá. Zhè shì shōujù.',id:'Saya pesan teh hijau, bukan teh hitam. Ini struknya.',vi:'Tôi gọi trà xanh, không phải hồng trà. Đây là hóa đơn.',th:'ที่สั่งคือชาเขียว ไม่ใช่ชาแดง นี่ใบเสร็จครับ/ค่ะ',en:"I ordered green tea, not black tea. Here's the receipt."},
+   {r:'b',w:'店員',zh:'真的很抱歉，我馬上幫您重做。',py:'Zhēn de hěn bàoqiàn, wǒ mǎshàng bāng nín chóngzuò.',id:'Mohon maaf sekali, segera saya buatkan ulang.',vi:'Thật xin lỗi, tôi làm lại cho bạn ngay.',th:'ขอโทษจริงๆ จะทำใหม่ให้เดี๋ยวนี้เลย',en:"I'm very sorry. I'll remake it right away."},
+   {r:'m',zh:'好，謝謝。',py:'Hǎo, xièxie.',id:'Baik, terima kasih.',vi:'Vâng, cảm ơn.',th:'ได้ ขอบคุณครับ/ค่ะ',en:'OK, thanks.'}],
+  patterns:[
+   {label:'說明哪裡不對',lpy:'shuōmíng nǎlǐ bù duì',zh:'我點的是＿＿，不是＿＿。',py:'Wǒ diǎn de shì __, bù shì __.',id:'Saya pesan __, bukan __.',vi:'Tôi gọi __, không phải __.',th:'ที่สั่งคือ __ ไม่ใช่ __',en:'I ordered __, not __.'},
+   {label:'提出要求',lpy:'tíchū yāoqiú',zh:'可以幫我重做／換成＿＿嗎？',py:'Kěyǐ bāng wǒ chóngzuò / huàn chéng __ ma?',id:'Bisa dibuatkan ulang / diganti jadi __?',vi:'Có thể làm lại / đổi thành __ giúp tôi không?',th:'ช่วยทำใหม่ / เปลี่ยนเป็น __ ได้ไหม',en:'Could you remake it / change it to __?'}],
+  questions:[
+   {t:{zh:'「我」為什麼拿出收據？',py:'"Wǒ" wèishénme ná chū shōujù?',id:'Kenapa "saya" menunjukkan struk?',vi:'Tại sao "tôi" đưa hóa đơn ra?',th:'ทำไม "ฉัน" ถึงหยิบใบเสร็จออกมา',en:'Why do "I" show the receipt?'},
+    o:[['要退錢','yào tuì qián'],['證明點的是綠茶','zhèngmíng diǎn de shì lǜchá'],['要再點一杯','yào zài diǎn yī bēi'],['要寫意見','yào xiě yìjiàn']],a:1,
+    e:{zh:'收據上有點餐內容，可以讓店員看到你點的是綠茶，比較不會有誤會。',py:'Shōujù shàng yǒu diǎncān nèiróng, kěyǐ ràng diànyuán kàn dào nǐ diǎn de shì lǜchá, bǐjiào bù huì yǒu wùhuì.'}},
+   {t:{zh:'你點了雞腿便當，卻拿到魚排便當。最適合說哪一句？',py:'Nǐ diǎn le jītuǐ biàndāng, què ná dào yúpái biàndāng. Zuì shìhé shuō nǎ yī jù?',id:'Kamu pesan nasi kotak paha ayam, tapi dapat nasi kotak ikan fillet. Kalimat mana yang paling tepat?',vi:'Em gọi cơm hộp đùi gà nhưng lại nhận cơm hộp cá phi lê. Nói câu nào phù hợp nhất?',th:'คุณสั่งข้าวกล่องน่องไก่ แต่ได้ข้าวกล่องปลาทอด ควรพูดประโยคไหนดีที่สุด',en:'You ordered a chicken leg bento but got a fish fillet bento. What is best to say?'},
+    o:[['這個不好吃。','Zhège bù hǎochī.'],['你們做錯了！','Nǐmen zuò cuò le!'],['沒關係，我吃這個就好。','Méi guānxi, wǒ chī zhège jiù hǎo.'],['不好意思，我點的是雞腿便當，不是魚排便當，可以幫我換嗎？','Bù hǎoyìsi, wǒ diǎn de shì jītuǐ biàndāng, bù shì yúpái biàndāng, kěyǐ bāng wǒ huàn ma?']],a:3,
+    e:{zh:'這句先說「不好意思」，再說清楚點了什麼、拿到什麼，最後提出要求。「你們做錯了！」意思對，但語氣比較衝。',py:'Zhè jù xiān shuō "bù hǎoyìsi", zài shuō qīngchǔ diǎn le shénme, ná dào shénme, zuìhòu tíchū yāoqiú. "Nǐmen zuò cuò le!" yìsi duì, dàn yǔqì bǐjiào chòng.'}}],
+  writing:{
+   t:{zh:'用今天的句型，跟店員反映。',py:'Yòng jīntiān de jùxíng, gēn diànyuán fǎnyìng.',id:'Sampaikan ke pegawai dengan pola hari ini.',vi:'Dùng mẫu câu hôm nay để phản ánh với nhân viên.',th:'ใช้รูปประโยควันนี้ แจ้งพนักงาน',en:"Tell the staff using today's patterns."},
+   scene:{zh:'情境：你點了熱拿鐵，拿到的是冰拿鐵。',py:'Qíngjìng: nǐ diǎn le rè nátiě, ná dào de shì bīng nátiě.',id:'Situasi: Kamu pesan latte panas, tapi dapat latte dingin.',vi:'Tình huống: Em gọi latte nóng nhưng nhận latte đá.',th:'สถานการณ์: คุณสั่งลาเต้ร้อน แต่ได้ลาเต้เย็น',en:'Situation: You ordered a hot latte but got an iced one.'},
+   ref:{zh:'不好意思，我點的是熱拿鐵，不是冰的。可以幫我重做嗎？',py:'Bù hǎoyìsi, wǒ diǎn de shì rè nátiě, bù shì bīng de. Kěyǐ bāng wǒ chóngzuò ma?'}}
+ },
+ day07:{n:'07',title:'看成分、問替換',tpy:'kàn chéngfèn, wèn tìhuàn',
+  goal:{zh:'看懂包裝上的成分；點餐時能問可不可以不加或換掉某種食材。',py:'Kàn dǒng bāozhuāng shàng de chéngfèn; diǎncān shí néng wèn kě bù kěyǐ bù jiā huò huàn diào mǒu zhǒng shícái.',id:'Bisa memahami komposisi di kemasan; saat memesan bisa bertanya apakah bahan tertentu bisa tidak ditambahkan atau diganti.',vi:'Hiểu thành phần trên bao bì; khi gọi món có thể hỏi có thể không thêm hoặc đổi một nguyên liệu nào đó không.',th:'อ่านส่วนผสมบนบรรจุภัณฑ์เข้าใจ และตอนสั่งอาหารสามารถถามได้ว่าไม่ใส่หรือเปลี่ยนวัตถุดิบบางอย่างได้ไหม',en:'Read ingredient labels, and when ordering ask whether an ingredient can be left out or swapped.'},
+  vocab:[
+   {zh:'食材',py:'shícái',id:'bahan makanan',vi:'nguyên liệu',th:'วัตถุดิบ',en:'ingredient'},
+   {zh:'成分',py:'chéngfèn',id:'komposisi',vi:'thành phần',th:'ส่วนผสม',en:'ingredients (label)'},
+   {zh:'換成',py:'huànchéng',id:'diganti jadi',vi:'đổi thành',th:'เปลี่ยนเป็น',en:'replace with'}],
+  notice:{h:{zh:'看懂標示',py:'kàn dǒng biāoshì'},title:{zh:'泡麵包裝上的成分',py:'pàomiàn bāozhuāng shàng de chéngfèn'},items:[
+   {zh:'成分：麵條（小麥粉、棕櫚油、鹽）、豬肉調味包、蔬菜包。',py:'Chéngfèn: miàntiáo (xiǎomài fěn, zōnglǘ yóu, yán), zhūròu tiáowèi bāo, shūcài bāo.',id:'Komposisi: mi (tepung terigu, minyak sawit, garam), bumbu daging babi, sayuran kering.',vi:'Thành phần: mì (bột mì, dầu cọ, muối), gói gia vị thịt heo, gói rau.',th:'ส่วนผสม: เส้นบะหมี่ (แป้งสาลี น้ำมันปาล์ม เกลือ) ซองเครื่องปรุงหมู ซองผัก',en:'Ingredients: noodles (wheat flour, palm oil, salt), pork seasoning packet, vegetable packet.'},
+   {zh:'過敏原：含有小麥、大豆、蛋。',py:'Guòmǐnyuán: hányǒu xiǎomài, dàdòu, dàn.',id:'Alergen: mengandung gandum, kedelai, telur.',vi:'Chất gây dị ứng: có lúa mì, đậu nành, trứng.',th:'สารก่อภูมิแพ้: มีข้าวสาลี ถั่วเหลือง ไข่',en:'Allergens: contains wheat, soy, egg.'},
+   {zh:'素食者不宜食用。',py:'Sùshí zhě bù yí shíyòng.',id:'Tidak cocok untuk vegetarian.',vi:'Không phù hợp cho người ăn chay.',th:'ไม่เหมาะสำหรับผู้ทานมังสวิรัติ',en:'Not suitable for vegetarians.'}]},
+  dlgTitle:{zh:'情境對話：麵店點餐',py:'qíngjìng duìhuà: miàn diàn diǎncān'},
+  dialog:[
+   {r:'m',zh:'老闆，請問這碗湯麵有加豬肉嗎？',py:'Lǎobǎn, qǐngwèn zhè wǎn tāngmiàn yǒu jiā zhūròu ma?',id:'Permisi, apakah mi kuah ini pakai daging babi?',vi:'Chú ơi, cho hỏi tô mì nước này có thịt heo không?',th:'เถ้าแก่ บะหมี่น้ำชามนี้ใส่หมูไหม',en:'Excuse me, does this noodle soup have pork?'},
+   {r:'b',w:'老闆',zh:'有，湯頭是豬骨熬的，上面也有肉片。',py:'Yǒu, tāngtóu shì zhūgǔ áo de, shàngmiàn yě yǒu ròupiàn.',id:'Ada, kuahnya dari tulang babi, di atasnya juga ada irisan daging.',vi:'Có, nước dùng hầm từ xương heo, bên trên cũng có thịt lát.',th:'ใส่ น้ำซุปเคี่ยวจากกระดูกหมู ข้างบนก็มีหมูสไลซ์',en:"Yes, the broth is pork bone, and there's sliced pork on top."},
+   {r:'m',zh:'我不吃豬肉。可以換成雞肉，湯也換成別的嗎？',py:'Wǒ bù chī zhūròu. Kěyǐ huàn chéng jīròu, tāng yě huàn chéng bié de ma?',id:'Saya tidak makan babi. Bisa diganti ayam, kuahnya juga diganti yang lain?',vi:'Tôi không ăn thịt heo. Có thể đổi thành thịt gà, nước dùng cũng đổi loại khác không?',th:'ไม่ทานหมู เปลี่ยนเป็นไก่ แล้วน้ำซุปเปลี่ยนเป็นอย่างอื่นได้ไหม',en:"I don't eat pork. Can you use chicken and a different broth?"},
+   {r:'b',w:'老闆',zh:'湯沒辦法換。你可以點雞肉乾麵，裡面沒有豬肉。',py:'Tāng méi bànfǎ huàn. Nǐ kěyǐ diǎn jīròu gānmiàn, lǐmiàn méiyǒu zhūròu.',id:'Kuahnya tidak bisa diganti. Kamu bisa pesan mi kering ayam, tidak ada babinya.',vi:'Nước dùng không đổi được. Bạn có thể gọi mì khô gà, bên trong không có thịt heo.',th:'น้ำซุปเปลี่ยนไม่ได้ สั่งบะหมี่แห้งไก่ได้ ไม่มีหมู',en:"The broth can't be changed. You can order chicken dry noodles; they have no pork."},
+   {r:'m',zh:'那醬料和油也沒有豬肉嗎？',py:'Nà jiàngliào hé yóu yě méiyǒu zhūròu ma?',id:'Saus dan minyaknya juga tidak ada babinya?',vi:'Vậy nước sốt và dầu cũng không có thịt heo chứ?',th:'แล้วซอสกับน้ำมันก็ไม่มีหมูใช่ไหม',en:'And the sauce and oil have no pork either?'},
+   {r:'b',w:'老闆',zh:'對，用的是沙拉油。',py:'Duì, yòng de shì shālā yóu.',id:'Betul, pakai minyak sayur.',vi:'Đúng, dùng dầu thực vật.',th:'ใช่ ใช้น้ำมันพืช',en:'Right, we use vegetable oil.'},
+   {r:'m',zh:'好，那我要一碗雞肉乾麵。',py:'Hǎo, nà wǒ yào yī wǎn jīròu gānmiàn.',id:'Baik, saya pesan satu mi kering ayam.',vi:'Vâng, vậy cho tôi một tô mì khô gà.',th:'ได้ งั้นเอาบะหมี่แห้งไก่หนึ่งชาม',en:'OK, one chicken dry noodles then.'}],
+  patterns:[
+   {label:'詢問成分',lpy:'xúnwèn chéngfèn',zh:'請問這個有加＿＿嗎？',py:'Qǐngwèn zhège yǒu jiā __ ma?',id:'Apakah ini pakai __?',vi:'Cho hỏi món này có __ không?',th:'อันนี้ใส่ __ ไหม',en:'Does this have __ in it?'},
+   {label:'要求替換',lpy:'yāoqiú tìhuàn',zh:'可以不要加＿＿／換成＿＿嗎？',py:'Kěyǐ bù yào jiā __ / huàn chéng __ ma?',id:'Bisa tanpa __ / diganti __?',vi:'Có thể không thêm __ / đổi thành __ không?',th:'ไม่ใส่ __ / เปลี่ยนเป็น __ ได้ไหม',en:'Can you leave out __ / replace it with __?'}],
+  questions:[
+   {t:{zh:'看包裝的成分，這包泡麵適合不吃豬肉的人嗎？',py:'Kàn bāozhuāng de chéngfèn, zhè bāo pàomiàn shìhé bù chī zhūròu de rén ma?',id:'Dilihat dari komposisinya, apakah mi instan ini cocok untuk orang yang tidak makan babi?',vi:'Xem thành phần trên bao bì, gói mì này có phù hợp với người không ăn thịt heo không?',th:'ดูส่วนผสมแล้ว บะหมี่ซองนี้เหมาะกับคนไม่ทานหมูไหม',en:"Based on the label, is this instant noodle OK for someone who doesn't eat pork?"},
+    o:[['適合，只有小麥粉','shìhé, zhǐ yǒu xiǎomài fěn'],['不適合，有豬肉調味包','bù shìhé, yǒu zhūròu tiáowèi bāo'],['適合，有蔬菜包','shìhé, yǒu shūcài bāo'],['不知道，要問老闆','bù zhīdào, yào wèn lǎobǎn']],a:1,
+    e:{zh:'成分寫了「豬肉調味包」，所以不吃豬肉的人不適合。',py:'Chéngfèn xiě le "zhūròu tiáowèi bāo", suǒyǐ bù chī zhūròu de rén bù shìhé.'}},
+   {t:{zh:'老闆說湯沒辦法換，他建議什麼？',py:'Lǎobǎn shuō tāng méi bànfǎ huàn, tā jiànyì shénme?',id:'Pemilik bilang kuahnya tidak bisa diganti. Apa sarannya?',vi:'Chủ quán nói nước dùng không đổi được, ông ấy gợi ý gì?',th:'เถ้าแก่บอกว่าน้ำซุปเปลี่ยนไม่ได้ เขาแนะนำอะไร',en:"The owner says the broth can't be changed. What does he suggest?"},
+    o:[['點雞肉湯麵','diǎn jīròu tāngmiàn'],['把肉片拿掉','bǎ ròupiàn ná diào'],['點雞肉乾麵','diǎn jīròu gānmiàn'],['去別家店','qù bié jiā diàn']],a:2,
+    e:{zh:'老闆說「你可以點雞肉乾麵，裡面沒有豬肉」。只拿掉肉片不行，因為湯也是豬骨熬的。',py:'Lǎobǎn shuō "nǐ kěyǐ diǎn jīròu gānmiàn, lǐmiàn méiyǒu zhūròu". Zhǐ ná diào ròupiàn bù xíng, yīnwèi tāng yě shì zhūgǔ áo de.'}}],
+  writing:{
+   t:{zh:'用今天的句型，問店員能不能替換。',py:'Yòng jīntiān de jùxíng, wèn diànyuán néng bù néng tìhuàn.',id:'Tanyakan ke pegawai apakah bisa diganti, dengan pola hari ini.',vi:'Dùng mẫu câu hôm nay hỏi nhân viên có đổi được không.',th:'ใช้รูปประโยควันนี้ ถามพนักงานว่าเปลี่ยนได้ไหม',en:"Ask the staff about swapping, using today's patterns."},
+   scene:{zh:'情境：你想買早餐店的三明治，但你不吃蛋。',py:'Qíngjìng: nǐ xiǎng mǎi zǎocān diàn de sānmíngzhì, dàn nǐ bù chī dàn.',id:'Situasi: Kamu mau beli sandwich di toko sarapan, tapi kamu tidak makan telur.',vi:'Tình huống: Em muốn mua bánh mì kẹp ở tiệm ăn sáng, nhưng em không ăn trứng.',th:'สถานการณ์: คุณอยากซื้อแซนด์วิชที่ร้านอาหารเช้า แต่ไม่ทานไข่',en:"Situation: You want a sandwich at a breakfast shop, but you don't eat eggs."},
+   ref:{zh:'請問三明治有加蛋嗎？可以不要加蛋，換成起司嗎？',py:'Qǐngwèn sānmíngzhì yǒu jiā dàn ma? Kěyǐ bù yào jiā dàn, huàn chéng qǐsī ma?'}}
+ },
+ day08:{n:'08',title:'看醫生說明症狀',tpy:'kàn yīshēng shuōmíng zhèngzhuàng',
+  goal:{zh:'看醫生時，能說清楚哪裡不舒服、多久了、多嚴重，以及吃過什麼藥。',py:'Kàn yīshēng shí, néng shuō qīngchǔ nǎlǐ bù shūfú, duōjiǔ le, duō yánzhòng, yǐjí chī guò shénme yào.',id:'Saat ke dokter, bisa menjelaskan bagian yang sakit, sudah berapa lama, seberapa parah, dan obat apa yang sudah diminum.',vi:'Khi đi khám, có thể nói rõ chỗ nào khó chịu, bao lâu rồi, nặng thế nào và đã uống thuốc gì.',th:'เวลาไปหาหมอ สามารถบอกได้ชัดเจนว่าไม่สบายตรงไหน นานเท่าไร หนักแค่ไหน และกินยาอะไรไปแล้ว',en:"At the doctor, say clearly what feels wrong, for how long, how bad it is, and what medicine you've taken."},
+  vocab:[
+   {zh:'症狀',py:'zhèngzhuàng',id:'gejala',vi:'triệu chứng',th:'อาการ',en:'symptom'},
+   {zh:'持續',py:'chíxù',id:'berlangsung terus',vi:'kéo dài',th:'ต่อเนื่อง',en:'continue'},
+   {zh:'嚴重',py:'yánzhòng',id:'parah',vi:'nặng, nghiêm trọng',th:'รุนแรง',en:'serious'}],
+  dlgTitle:{zh:'情境對話：診所看診',py:'qíngjìng duìhuà: zhěnsuǒ kànzhěn'},
+  dialog:[
+   {r:'b',w:'醫生',zh:'你好，哪裡不舒服？',py:'Nǐ hǎo, nǎlǐ bù shūfú?',id:'Halo, apa keluhannya?',vi:'Chào em, em khó chịu ở đâu?',th:'สวัสดี ไม่สบายตรงไหน',en:"Hi, what's bothering you?"},
+   {r:'m',zh:'我喉嚨痛，也一直咳嗽。',py:'Wǒ hóulóng tòng, yě yīzhí késòu.',id:'Tenggorokan saya sakit, juga batuk terus.',vi:'Em bị đau họng, còn ho liên tục.',th:'เจ็บคอ แล้วก็ไอตลอด',en:'My throat hurts and I keep coughing.'},
+   {r:'b',w:'醫生',zh:'這些症狀持續多久了？',py:'Zhèxiē zhèngzhuàng chíxù duōjiǔ le?',id:'Gejalanya sudah berapa lama?',vi:'Các triệu chứng này kéo dài bao lâu rồi?',th:'อาการเป็นมานานเท่าไรแล้ว',en:'How long have you had these symptoms?'},
+   {r:'m',zh:'三天了。昨天晚上開始發燒，咳到睡不著。',py:'Sān tiān le. Zuótiān wǎnshàng kāishǐ fāshāo, ké dào shuì bù zháo.',id:'Sudah tiga hari. Sejak tadi malam mulai demam, batuk sampai tidak bisa tidur.',vi:'Ba ngày rồi. Từ tối qua bắt đầu sốt, ho đến mức không ngủ được.',th:'สามวันแล้ว เมื่อคืนเริ่มมีไข้ ไอจนนอนไม่หลับ',en:"Three days. Last night I got a fever and coughed so much I couldn't sleep."},
+   {r:'b',w:'醫生',zh:'有吃過什麼藥嗎？',py:'Yǒu chī guò shénme yào ma?',id:'Sudah minum obat apa?',vi:'Em đã uống thuốc gì chưa?',th:'กินยาอะไรไปหรือยัง',en:'Have you taken any medicine?'},
+   {r:'m',zh:'前天吃了一顆藥局買的感冒藥，沒有比較好。',py:'Qiántiān chī le yī kē yàojú mǎi de gǎnmào yào, méiyǒu bǐjiào hǎo.',id:'Kemarin lusa saya minum satu tablet obat flu dari apotek, tapi tidak membaik.',vi:'Hôm kia em uống một viên thuốc cảm mua ở hiệu thuốc, nhưng không đỡ.',th:'เมื่อวานซืนกินยาแก้หวัดที่ซื้อจากร้านขายยาไปหนึ่งเม็ด ไม่ดีขึ้น',en:"The day before yesterday I took one cold tablet from the pharmacy; it didn't help."}],
+  patterns:[
+   {label:'說明症狀',lpy:'shuōmíng zhèngzhuàng',zh:'我＿＿（哪裡）＿＿（怎麼不舒服），已經＿＿天了。',py:'Wǒ __ (nǎlǐ) __ (zěnme bù shūfú), yǐjīng __ tiān le.',id:'Saya __ (bagian) __ (keluhan), sudah __ hari.',vi:'Em bị __ (chỗ nào) __ (khó chịu thế nào), đã __ ngày rồi.',th:'__ (ตรงไหน) __ (อาการ) เป็นมา __ วันแล้ว',en:'My __ (where) __ (how), for __ days now.'},
+   {label:'說明吃過的藥',lpy:'shuōmíng chī guò de yào',zh:'我＿＿（時間）吃了＿＿，＿＿（有／沒有）比較好。',py:'Wǒ __ (shíjiān) chī le __, __ (yǒu / méiyǒu) bǐjiào hǎo.',id:'__ (waktu) saya minum __, (sudah/belum) membaik.',vi:'__ (thời gian) em đã uống __, (có/không) đỡ hơn.',th:'__ (เวลา) กิน __ ไปแล้ว (ดีขึ้น/ไม่ดีขึ้น)',en:'I took __ (when) __; it did / didn\'t help.'}],
+  questions:[
+   {t:{zh:'「我」的症狀持續多久了？',py:'"Wǒ" de zhèngzhuàng chíxù duōjiǔ le?',id:'Gejala "saya" sudah berapa lama?',vi:'Triệu chứng của "em" kéo dài bao lâu rồi?',th:'อาการของ "ฉัน" เป็นมานานเท่าไร',en:'How long have "my" symptoms lasted?'},
+    o:[['一天','yī tiān'],['兩天','liǎng tiān'],['三天','sān tiān'],['一個星期','yī ge xīngqí']],a:2,
+    e:{zh:'「我」說「三天了」。發燒是昨天晚上才開始的。',py:'"Wǒ" shuō "sān tiān le". Fāshāo shì zuótiān wǎnshàng cái kāishǐ de.'}},
+   {t:{zh:'哪一句最能讓醫生知道你吃過什麼藥？',py:'Nǎ yī jù zuì néng ràng yīshēng zhīdào nǐ chī guò shénme yào?',id:'Kalimat mana yang paling membantu dokter tahu obat apa yang sudah kamu minum?',vi:'Câu nào giúp bác sĩ biết rõ nhất em đã uống thuốc gì?',th:'ประโยคไหนทำให้หมอรู้ได้ดีที่สุดว่าคุณกินยาอะไรไปแล้ว',en:'Which sentence best tells the doctor what medicine you took?'},
+    o:[['我昨天早上吃了兩顆止痛藥，頭痛有比較好。','Wǒ zuótiān zǎoshàng chī le liǎng kē zhǐtòng yào, tóutòng yǒu bǐjiào hǎo.'],['我有吃藥。','Wǒ yǒu chī yào.'],['我吃很多藥。','Wǒ chī hěn duō yào.'],['我不知道。','Wǒ bù zhīdào.']],a:0,
+    e:{zh:'這句說了什麼時候、吃了什麼、吃多少，還有吃了以後的變化。看醫生時，最好也把藥盒或藥袋帶去。',py:'Zhè jù shuō le shénme shíhòu, chī le shénme, chī duōshǎo, hái yǒu chī le yǐhòu de biànhuà. Kàn yīshēng shí, zuì hǎo yě bǎ yàohé huò yàodài dài qù.'}}],
+  writing:{
+   t:{zh:'用今天的句型，跟醫生說明症狀。',py:'Yòng jīntiān de jùxíng, gēn yīshēng shuōmíng zhèngzhuàng.',id:'Jelaskan gejala ke dokter dengan pola hari ini.',vi:'Dùng mẫu câu hôm nay để nói triệu chứng với bác sĩ.',th:'ใช้รูปประโยควันนี้ อธิบายอาการให้หมอฟัง',en:"Describe your symptoms to the doctor using today's patterns."},
+   scene:{zh:'情境：你肚子痛、拉肚子兩天了，還沒有吃藥。',py:'Qíngjìng: nǐ dùzi tòng, lā dùzi liǎng tiān le, hái méiyǒu chī yào.',id:'Situasi: Perutmu sakit dan diare sudah dua hari, belum minum obat.',vi:'Tình huống: Em bị đau bụng, tiêu chảy hai ngày rồi, chưa uống thuốc.',th:'สถานการณ์: คุณปวดท้อง ท้องเสียมาสองวันแล้ว ยังไม่ได้กินยา',en:"Situation: You've had a stomachache and diarrhea for two days and haven't taken medicine."},
+   ref:{zh:'我肚子痛，也拉肚子，已經兩天了。我還沒有吃藥。',py:'Wǒ dùzi tòng, yě lā dùzi, yǐjīng liǎng tiān le. Wǒ hái méiyǒu chī yào.'}}
+ },
+ day09:{n:'09',title:'掛號與門診資訊',tpy:'guàhào yǔ ménzhěn zīxùn',
+  goal:{zh:'能依症狀問該掛哪一科，並看懂看診時段和號碼。',py:'Néng yī zhèngzhuàng wèn gāi guà nǎ yī kē, bìng kàn dǒng kànzhěn shíduàn hé hàomǎ.',id:'Bisa bertanya harus mendaftar ke poli apa sesuai gejala, dan memahami jam praktik serta nomor antrean.',vi:'Có thể hỏi nên đăng ký khoa nào theo triệu chứng, và hiểu khung giờ khám cùng số thứ tự.',th:'สามารถถามได้ว่าควรลงทะเบียนแผนกไหนตามอาการ และอ่านช่วงเวลาตรวจกับหมายเลขคิวเข้าใจ',en:'Ask which department to register with for your symptoms, and read clinic time slots and queue numbers.'},
+  vocab:[
+   {zh:'門診',py:'ménzhěn',id:'poliklinik',vi:'phòng khám ngoại trú',th:'แผนกผู้ป่วยนอก',en:'outpatient clinic'},
+   {zh:'時段',py:'shíduàn',id:'jam (sesi)',vi:'khung giờ',th:'ช่วงเวลา',en:'time slot'},
+   {zh:'候診',py:'hòuzhěn',id:'menunggu giliran diperiksa',vi:'chờ khám',th:'รอตรวจ',en:'wait to be seen'}],
+  notice:{h:{zh:'看懂門診資訊',py:'kàn dǒng ménzhěn zīxùn'},title:{zh:'掛號單',py:'guàhào dān'},items:[
+   {zh:'科別：耳鼻喉科　醫師：林醫師',py:'Kēbié: ěrbíhóu kē, yīshī: Lín yīshī',id:'Poli: THT, Dokter: dr. Lin',vi:'Khoa: Tai Mũi Họng, Bác sĩ: BS Lâm',th:'แผนก: หู คอ จมูก แพทย์: หมอหลิน',en:'Department: ENT. Doctor: Dr. Lin.'},
+   {zh:'時段：下午診 14:00–17:00',py:'Shíduàn: xiàwǔ zhěn 14:00–17:00',id:'Jam: sesi siang 14.00–17.00',vi:'Khung giờ: ca chiều 14:00–17:00',th:'ช่วงเวลา: รอบบ่าย 14:00–17:00',en:'Time slot: afternoon session 14:00–17:00.'},
+   {zh:'看診號碼：23 號　診間：3 診',py:'Kànzhěn hàomǎ: 23 hào, zhěnjiān: 3 zhěn',id:'Nomor antrean: 23, Ruang: 3',vi:'Số khám: 23, Phòng khám: số 3',th:'หมายเลขคิว: 23 ห้องตรวจ: 3',en:'Queue number: 23. Room: 3.'},
+   {zh:'過號請到櫃台報到。',py:'Guò hào qǐng dào guìtái bàodào.',id:'Jika nomor terlewat, lapor ke meja pendaftaran.',vi:'Nếu quá số, vui lòng báo lại ở quầy.',th:'ถ้าเลยคิว กรุณาติดต่อเคาน์เตอร์',en:'If your number has passed, check in at the counter.'}]},
+  dlgTitle:{zh:'情境對話：醫院櫃台',py:'qíngjìng duìhuà: yīyuàn guìtái'},
+  dialog:[
+   {r:'m',zh:'你好，我耳朵很痛，請問要掛哪一科？',py:'Nǐ hǎo, wǒ ěrduo hěn tòng, qǐngwèn yào guà nǎ yī kē?',id:'Halo, telinga saya sakit sekali, harus daftar ke poli apa?',vi:'Xin chào, tai em rất đau, cho hỏi nên đăng ký khoa nào?',th:'สวัสดีครับ/ค่ะ ปวดหูมาก ต้องลงทะเบียนแผนกไหน',en:'Hi, my ear hurts a lot. Which department should I register with?'},
+   {r:'b',w:'櫃台',zh:'耳朵痛掛耳鼻喉科。今天下午還有號碼。',py:'Ěrduo tòng guà ěrbíhóu kē. Jīntiān xiàwǔ hái yǒu hàomǎ.',id:'Sakit telinga ke poli THT. Siang ini masih ada nomor.',vi:'Đau tai thì đăng ký khoa Tai Mũi Họng. Chiều nay vẫn còn số.',th:'ปวดหูลงแผนกหู คอ จมูก บ่ายนี้ยังมีคิว',en:'Ear pain goes to ENT. There are still numbers this afternoon.'},
+   {r:'m',zh:'下午診是幾點到幾點？',py:'Xiàwǔ zhěn shì jǐ diǎn dào jǐ diǎn?',id:'Sesi siang jam berapa sampai jam berapa?',vi:'Ca chiều từ mấy giờ đến mấy giờ?',th:'รอบบ่ายกี่โมงถึงกี่โมง',en:'What are the afternoon hours?'},
+   {r:'b',w:'櫃台',zh:'兩點到五點。你是 23 號，在 3 診候診。',py:'Liǎng diǎn dào wǔ diǎn. Nǐ shì èrshísān hào, zài sān zhěn hòuzhěn.',id:'Jam dua sampai jam lima. Kamu nomor 23, tunggu di ruang 3.',vi:'Từ hai giờ đến năm giờ. Em số 23, chờ khám ở phòng 3.',th:'บ่ายสองถึงห้าโมง คุณคิวที่ 23 รอตรวจที่ห้อง 3',en:"Two to five. You're number 23; wait at Room 3."},
+   {r:'m',zh:'如果我沒聽到叫號怎麼辦？',py:'Rúguǒ wǒ méi tīng dào jiào hào zěnme bàn?',id:'Kalau saya tidak dengar nomor dipanggil bagaimana?',vi:'Nếu em không nghe gọi số thì sao?',th:'ถ้าไม่ได้ยินเรียกคิวต้องทำอย่างไร',en:'What if I miss my number being called?'},
+   {r:'b',w:'櫃台',zh:'過號的話，再到櫃台報到就可以。',py:'Guò hào de huà, zài dào guìtái bàodào jiù kěyǐ.',id:'Kalau terlewat, lapor lagi ke meja pendaftaran saja.',vi:'Nếu quá số, em quay lại quầy báo là được.',th:'ถ้าเลยคิว มาติดต่อเคาน์เตอร์อีกครั้งได้เลย',en:'If you miss it, just check in at the counter again.'}],
+  patterns:[
+   {label:'問科別',lpy:'wèn kēbié',zh:'我＿＿，請問要掛哪一科？',py:'Wǒ __, qǐngwèn yào guà nǎ yī kē?',id:'Saya __, harus daftar ke poli apa?',vi:'Em bị __, nên đăng ký khoa nào?',th:'__ ต้องลงแผนกไหน',en:'I have __. Which department should I register with?'},
+   {label:'問時段',lpy:'wèn shíduàn',zh:'＿＿診是幾點到幾點？',py:'__ zhěn shì jǐ diǎn dào jǐ diǎn?',id:'Sesi __ jam berapa sampai jam berapa?',vi:'Ca __ từ mấy giờ đến mấy giờ?',th:'รอบ__ กี่โมงถึงกี่โมง',en:'What are the __ session hours?'}],
+  questions:[
+   {t:{zh:'看掛號單，你要在哪裡等？',py:'Kàn guàhào dān, nǐ yào zài nǎlǐ děng?',id:'Lihat kartu pendaftaran, di mana kamu harus menunggu?',vi:'Xem phiếu đăng ký, em phải chờ ở đâu?',th:'ดูใบลงทะเบียน คุณต้องรอที่ไหน',en:'According to the slip, where do you wait?'},
+    o:[['櫃台','guìtái'],['23 診','23 zhěn'],['3 診','3 zhěn'],['藥局','yàojú']],a:2,
+    e:{zh:'單子上寫「診間：3 診」。23 是你的看診號碼，不是診間。',py:'Dānzi shàng xiě "zhěnjiān: 3 zhěn". 23 shì nǐ de kànzhěn hàomǎ, bù shì zhěnjiān.'}},
+   {t:{zh:'你牙齒很痛，想問要掛哪一科。最適合說哪一句？',py:'Nǐ yáchǐ hěn tòng, xiǎng wèn yào guà nǎ yī kē. Zuì shìhé shuō nǎ yī jù?',id:'Gigimu sakit sekali, mau tanya harus daftar ke poli apa. Kalimat mana yang paling tepat?',vi:'Em bị đau răng, muốn hỏi nên đăng ký khoa nào. Nói câu nào phù hợp nhất?',th:'คุณปวดฟันมาก อยากถามว่าต้องลงแผนกไหน ควรพูดประโยคไหนดีที่สุด',en:'Your tooth hurts a lot and you want to ask which department. What is best to say?'},
+    o:[['我要看醫生。','Wǒ yào kàn yīshēng.'],['我牙齒很痛，請問要掛哪一科？','Wǒ yáchǐ hěn tòng, qǐngwèn yào guà nǎ yī kē?'],['請問現在幾號？','Qǐngwèn xiànzài jǐ hào?'],['我要掛耳鼻喉科。','Wǒ yào guà ěrbíhóu kē.']],a:1,
+    e:{zh:'先說症狀，櫃台才能告訴你掛哪一科（牙痛通常是牙科）。',py:'Xiān shuō zhèngzhuàng, guìtái cái néng gàosù nǐ guà nǎ yī kē (yá tòng tōngcháng shì yákē).'}}],
+  writing:{
+   t:{zh:'用今天的句型，在櫃台問科別和時段。',py:'Yòng jīntiān de jùxíng, zài guìtái wèn kēbié hé shíduàn.',id:'Tanyakan poli dan jam praktik di meja pendaftaran dengan pola hari ini.',vi:'Dùng mẫu câu hôm nay hỏi khoa và khung giờ ở quầy.',th:'ใช้รูปประโยควันนี้ ถามแผนกและช่วงเวลาที่เคาน์เตอร์',en:"At the counter, ask about the department and hours using today's patterns."},
+   scene:{zh:'情境：你的手扭到了，很腫，想今天晚上去看。',py:'Qíngjìng: nǐ de shǒu niǔ dào le, hěn zhǒng, xiǎng jīntiān wǎnshàng qù kàn.',id:'Situasi: Tanganmu terkilir dan bengkak, ingin periksa malam ini.',vi:'Tình huống: Tay em bị trật, sưng nhiều, muốn đi khám tối nay.',th:'สถานการณ์: ข้อมือคุณพลิก บวมมาก อยากไปตรวจคืนนี้',en:"Situation: You sprained your hand; it's swollen, and you want to be seen tonight."},
+   ref:{zh:'你好，我的手扭到了，很腫，請問要掛哪一科？晚上診是幾點到幾點？',py:'Nǐ hǎo, wǒ de shǒu niǔ dào le, hěn zhǒng, qǐngwèn yào guà nǎ yī kē? Wǎnshàng zhěn shì jǐ diǎn dào jǐ diǎn?'}}
+ },
+ day10:{n:'10',title:'看懂藥袋',tpy:'kàn dǒng yàodài',
+  goal:{zh:'看懂藥袋上怎麼吃藥，並能問藥師副作用和能不能跟別的藥一起吃。',py:'Kàn dǒng yàodài shàng zěnme chī yào, bìng néng wèn yàoshī fùzuòyòng hé néng bù néng gēn bié de yào yīqǐ chī.',id:'Bisa memahami cara minum obat di kantong obat, dan bertanya ke apoteker tentang efek samping serta apakah boleh diminum bersama obat lain.',vi:'Hiểu cách uống thuốc ghi trên túi thuốc, và có thể hỏi dược sĩ về tác dụng phụ và có uống chung với thuốc khác được không.',th:'อ่านวิธีกินยาบนซองยาเข้าใจ และถามเภสัชกรเรื่องผลข้างเคียงกับการกินร่วมกับยาอื่นได้',en:'Read how to take medicine from the pill bag, and ask the pharmacist about side effects and taking it with other medicine.'},
+  vocab:[
+   {zh:'副作用',py:'fùzuòyòng',id:'efek samping',vi:'tác dụng phụ',th:'ผลข้างเคียง',en:'side effect'},
+   {zh:'注意事項',py:'zhùyì shìxiàng',id:'hal yang perlu diperhatikan',vi:'lưu ý',th:'ข้อควรระวัง',en:'precautions'},
+   {zh:'服用',py:'fúyòng',id:'minum (obat)',vi:'uống (thuốc)',th:'รับประทาน (ยา)',en:'take (medicine)'}],
+  notice:{h:{zh:'看懂藥袋',py:'kàn dǒng yàodài'},title:{zh:'藥袋上的說明',py:'yàodài shàng de shuōmíng'},items:[
+   {zh:'用法：一天三次，飯後服用，每次一顆。',py:'Yòngfǎ: yī tiān sān cì, fàn hòu fúyòng, měi cì yī kē.',id:'Cara pakai: tiga kali sehari, sesudah makan, satu tablet.',vi:'Cách dùng: ngày ba lần, uống sau ăn, mỗi lần một viên.',th:'วิธีใช้: วันละสามครั้ง หลังอาหาร ครั้งละหนึ่งเม็ด',en:'Directions: three times a day after meals, one tablet each time.'},
+   {zh:'可能的副作用：想睡覺、口乾。',py:'Kěnéng de fùzuòyòng: xiǎng shuìjiào, kǒu gān.',id:'Kemungkinan efek samping: mengantuk, mulut kering.',vi:'Tác dụng phụ có thể có: buồn ngủ, khô miệng.',th:'ผลข้างเคียงที่อาจเกิด: ง่วงนอน ปากแห้ง',en:'Possible side effects: drowsiness, dry mouth.'},
+   {zh:'注意事項：服藥後不要開車或操作機器。',py:'Zhùyì shìxiàng: fú yào hòu bù yào kāichē huò cāozuò jīqì.',id:'Perhatian: setelah minum obat jangan menyetir atau mengoperasikan mesin.',vi:'Lưu ý: sau khi uống thuốc không lái xe hoặc vận hành máy móc.',th:'ข้อควรระวัง: หลังกินยาห้ามขับรถหรือใช้เครื่องจักร',en:'Precautions: do not drive or operate machinery after taking.'}]},
+  dlgTitle:{zh:'情境對話：在藥局領藥',py:'qíngjìng duìhuà: zài yàojú lǐng yào'},
+  dialog:[
+   {r:'b',w:'藥師',zh:'這是你的藥，一天三次，飯後吃。',py:'Zhè shì nǐ de yào, yī tiān sān cì, fàn hòu chī.',id:'Ini obatmu, tiga kali sehari, sesudah makan.',vi:'Đây là thuốc của em, ngày ba lần, uống sau ăn.',th:'นี่ยาของคุณ วันละสามครั้ง หลังอาหาร',en:"Here's your medicine: three times a day, after meals."},
+   {r:'m',zh:'請問吃了會有副作用嗎？',py:'Qǐngwèn chī le huì yǒu fùzuòyòng ma?',id:'Apakah ada efek sampingnya?',vi:'Cho hỏi uống vào có tác dụng phụ không?',th:'กินแล้วมีผลข้างเคียงไหม',en:'Are there any side effects?'},
+   {r:'b',w:'藥師',zh:'可能會想睡覺。吃完藥不要騎機車。',py:'Kěnéng huì xiǎng shuìjiào. Chī wán yào bù yào qí jīchē.',id:'Mungkin mengantuk. Setelah minum obat jangan naik motor.',vi:'Có thể buồn ngủ. Uống thuốc xong đừng chạy xe máy.',th:'อาจง่วงนอน กินยาแล้วอย่าขี่มอเตอร์ไซค์',en:"It may make you sleepy. Don't ride a scooter after taking it."},
+   {r:'m',zh:'我還有在吃胃藥，可以一起吃嗎？',py:'Wǒ hái yǒu zài chī wèi yào, kěyǐ yīqǐ chī ma?',id:'Saya juga sedang minum obat maag, boleh diminum bersama?',vi:'Em còn đang uống thuốc dạ dày, uống chung được không?',th:'ตอนนี้กินยาโรคกระเพาะอยู่ด้วย กินพร้อมกันได้ไหม',en:"I'm also taking stomach medicine. Can I take them together?"},
+   {r:'b',w:'藥師',zh:'可以，但是要隔一個小時。',py:'Kěyǐ, dànshì yào gé yī ge xiǎoshí.',id:'Boleh, tapi beri jarak satu jam.',vi:'Được, nhưng phải cách nhau một tiếng.',th:'ได้ แต่ต้องเว้นห่างกันหนึ่งชั่วโมง',en:'Yes, but take them one hour apart.'},
+   {r:'m',zh:'好，隔一個小時。謝謝。',py:'Hǎo, gé yī ge xiǎoshí. Xièxie.',id:'Baik, jarak satu jam. Terima kasih.',vi:'Dạ, cách một tiếng. Cảm ơn.',th:'ได้ เว้นหนึ่งชั่วโมง ขอบคุณครับ/ค่ะ',en:'OK, one hour apart. Thanks.'}],
+  patterns:[
+   {label:'問副作用',lpy:'wèn fùzuòyòng',zh:'請問吃了會有副作用嗎？',py:'Qǐngwèn chī le huì yǒu fùzuòyòng ma?',id:'Apakah ada efek samping?',vi:'Uống vào có tác dụng phụ không?',th:'กินแล้วมีผลข้างเคียงไหม',en:'Are there side effects?'},
+   {label:'問能不能一起吃',lpy:'wèn néng bù néng yīqǐ chī',zh:'我還有在吃＿＿，可以一起吃嗎？',py:'Wǒ hái yǒu zài chī __, kěyǐ yīqǐ chī ma?',id:'Saya juga sedang minum __, boleh bersamaan?',vi:'Em còn đang uống __, uống chung được không?',th:'ตอนนี้กิน __ อยู่ด้วย กินพร้อมกันได้ไหม',en:"I'm also taking __. Can I take them together?"}],
+  questions:[
+   {t:{zh:'依照藥袋，這個藥什麼時候吃？',py:'Yīzhào yàodài, zhège yào shénme shíhòu chī?',id:'Menurut kantong obat, kapan obat ini diminum?',vi:'Theo túi thuốc, thuốc này uống khi nào?',th:'ตามซองยา ยานี้กินเมื่อไร',en:'According to the bag, when do you take this medicine?'},
+    o:[['飯前，一天一次','fàn qián, yī tiān yī cì'],['飯後，一天三次','fàn hòu, yī tiān sān cì'],['睡前，一天兩次','shuì qián, yī tiān liǎng cì'],['想吃的時候','xiǎng chī de shíhòu']],a:1,
+    e:{zh:'藥袋寫「一天三次，飯後服用」。「服用」就是吃藥的意思。',py:'Yàodài xiě "yī tiān sān cì, fàn hòu fúyòng". "Fúyòng" jiù shì chī yào de yìsi.'}},
+   {t:{zh:'吃了這個藥以後，下面哪一件事最不應該做？',py:'Chī le zhège yào yǐhòu, xiàmiàn nǎ yī jiàn shì zuì bù yīnggāi zuò?',id:'Setelah minum obat ini, hal mana yang paling tidak boleh dilakukan?',vi:'Sau khi uống thuốc này, việc nào không nên làm nhất?',th:'หลังกินยานี้ ข้อไหนไม่ควรทำที่สุด',en:'After taking this medicine, which should you NOT do?'},
+    o:[['多喝水','duō hē shuǐ'],['早點睡覺','zǎo diǎn shuìjiào'],['吃飯','chīfàn'],['騎機車去上班','qí jīchē qù shàngbān']],a:3,
+    e:{zh:'這個藥可能讓人想睡覺，藥袋寫「不要開車或操作機器」，藥師也說不要騎機車。實際吃藥時，請照自己藥袋上的說明。',py:'Zhège yào kěnéng ràng rén xiǎng shuìjiào, yàodài xiě "bù yào kāichē huò cāozuò jīqì", yàoshī yě shuō bù yào qí jīchē. Shíjì chī yào shí, qǐng zhào zìjǐ yàodài shàng de shuōmíng.'}}],
+  writing:{
+   t:{zh:'用今天的句型，問藥師問題。',py:'Yòng jīntiān de jùxíng, wèn yàoshī wèntí.',id:'Tanyakan ke apoteker dengan pola hari ini.',vi:'Dùng mẫu câu hôm nay để hỏi dược sĩ.',th:'ใช้รูปประโยควันนี้ ถามเภสัชกร',en:"Ask the pharmacist using today's patterns."},
+   scene:{zh:'情境：你拿到感冒藥，你還有在吃過敏藥，想知道能不能一起吃。',py:'Qíngjìng: nǐ ná dào gǎnmào yào, nǐ hái yǒu zài chī guòmǐn yào, xiǎng zhīdào néng bù néng yīqǐ chī.',id:'Situasi: Kamu dapat obat flu, kamu juga sedang minum obat alergi, ingin tahu apakah boleh diminum bersama.',vi:'Tình huống: Em nhận thuốc cảm, em còn đang uống thuốc dị ứng, muốn biết có uống chung được không.',th:'สถานการณ์: คุณได้ยาแก้หวัดมา และกำลังกินยาแก้แพ้อยู่ อยากรู้ว่ากินพร้อมกันได้ไหม',en:"Situation: You got cold medicine and you're also taking allergy medicine; you want to know if you can take them together."},
+   ref:{zh:'請問這個感冒藥會有副作用嗎？我還有在吃過敏藥，可以一起吃嗎？',py:'Qǐngwèn zhège gǎnmào yào huì yǒu fùzuòyòng ma? Wǒ hái yǒu zài chī guòmǐn yào, kěyǐ yīqǐ chī ma?'}}
+ },
+ day11:{n:'11',title:'公車路線與轉乘',tpy:'gōngchē lùxiàn yǔ zhuǎnchéng',
+  goal:{zh:'看懂公車站牌的路線和末班車時間，並能問司機或路人在哪裡轉乘。',py:'Kàn dǒng gōngchē zhànpái de lùxiàn hé mòbānchē shíjiān, bìng néng wèn sījī huò lùrén zài nǎlǐ zhuǎnchéng.',id:'Bisa membaca rute dan jam bus terakhir di papan halte, dan bertanya ke sopir atau orang di jalan di mana harus transit.',vi:'Hiểu tuyến xe và giờ chuyến cuối trên biển trạm xe buýt, và có thể hỏi tài xế hoặc người đi đường nên chuyển xe ở đâu.',th:'อ่านเส้นทางและเวลารถเที่ยวสุดท้ายที่ป้ายรถเมล์เข้าใจ และถามคนขับหรือคนแถวนั้นได้ว่าต้องต่อรถที่ไหน',en:'Read the route and last-bus time at a bus stop, and ask the driver or a passer-by where to transfer.'},
+  vocab:[
+   {zh:'路線',py:'lùxiàn',id:'rute',vi:'tuyến đường',th:'เส้นทาง',en:'route'},
+   {zh:'末班車',py:'mòbānchē',id:'bus terakhir',vi:'chuyến cuối',th:'รถเที่ยวสุดท้าย',en:'last bus'},
+   {zh:'轉乘',py:'zhuǎnchéng',id:'transit (ganti kendaraan)',vi:'chuyển xe',th:'ต่อรถ',en:'transfer'}],
+  notice:{h:{zh:'看懂站牌',py:'kàn dǒng zhànpái'},title:{zh:'公車站牌：8 路',py:'gōngchē zhànpái: bā lù'},items:[
+   {zh:'路線：火車站 → 市場 → 醫院 → 科技園區',py:'Lùxiàn: huǒchē zhàn → shìchǎng → yīyuàn → kējì yuánqū',id:'Rute: Stasiun kereta → Pasar → Rumah sakit → Kawasan teknologi',vi:'Tuyến: Ga tàu → Chợ → Bệnh viện → Khu công nghệ',th:'เส้นทาง: สถานีรถไฟ → ตลาด → โรงพยาบาล → นิคมเทคโนโลยี',en:'Route: Train station → Market → Hospital → Science park'},
+   {zh:'首班車 06:00　末班車 22:30',py:'Shǒubānchē 06:00, mòbānchē 22:30',id:'Bus pertama 06.00, bus terakhir 22.30',vi:'Chuyến đầu 06:00, chuyến cuối 22:30',th:'เที่ยวแรก 06:00 เที่ยวสุดท้าย 22:30',en:'First bus 06:00, last bus 22:30'},
+   {zh:'到夜市請在「市場」站轉乘 15 路。',py:'Dào yèshì qǐng zài "shìchǎng" zhàn zhuǎnchéng shíwǔ lù.',id:'Ke pasar malam, transit ke bus 15 di halte "Pasar".',vi:'Đi chợ đêm, hãy chuyển sang tuyến 15 ở trạm "Chợ".',th:'ไปตลาดกลางคืน ให้ต่อรถสาย 15 ที่ป้าย "ตลาด"',en:'For the night market, transfer to Bus 15 at "Market".'}]},
+  dlgTitle:{zh:'情境對話：下班後搭公車',py:'qíngjìng duìhuà: xiàbān hòu dā gōngchē'},
+  dialog:[
+   {r:'m',zh:'司機先生，請問這班車有到夜市嗎？',py:'Sījī xiānshēng, qǐngwèn zhè bān chē yǒu dào yèshì ma?',id:'Pak sopir, apakah bus ini ke pasar malam?',vi:'Bác tài ơi, cho hỏi chuyến xe này có đến chợ đêm không?',th:'คุณคนขับ รถคันนี้ไปตลาดกลางคืนไหม',en:'Excuse me, does this bus go to the night market?'},
+   {r:'b',w:'司機',zh:'沒有直接到。你要在市場站下車，轉乘 15 路。',py:'Méiyǒu zhíjiē dào. Nǐ yào zài shìchǎng zhàn xià chē, zhuǎnchéng shíwǔ lù.',id:'Tidak langsung. Kamu turun di halte Pasar, lalu transit ke bus 15.',vi:'Không đi thẳng. Em xuống ở trạm Chợ rồi chuyển sang tuyến 15.',th:'ไม่ไปตรง ต้องลงที่ป้ายตลาด แล้วต่อสาย 15',en:'Not directly. Get off at Market and transfer to Bus 15.'},
+   {r:'m',zh:'15 路的末班車是幾點？',py:'Shíwǔ lù de mòbānchē shì jǐ diǎn?',id:'Bus 15 terakhir jam berapa?',vi:'Chuyến cuối tuyến 15 là mấy giờ?',th:'สาย 15 เที่ยวสุดท้ายกี่โมง',en:'What time is the last Bus 15?'},
+   {r:'b',w:'司機',zh:'大概十點，你要快一點。',py:'Dàgài shí diǎn, nǐ yào kuài yīdiǎn.',id:'Sekitar jam sepuluh, kamu harus cepat.',vi:'Khoảng mười giờ, em phải nhanh lên.',th:'ประมาณสี่ทุ่ม ต้องรีบหน่อยนะ',en:'Around ten, so hurry.'},
+   {r:'m',zh:'好，市場站下車，轉 15 路。謝謝！',py:'Hǎo, shìchǎng zhàn xià chē, zhuǎn shíwǔ lù. Xièxie!',id:'Baik, turun di Pasar, transit ke bus 15. Terima kasih!',vi:'Dạ, xuống trạm Chợ, chuyển tuyến 15. Cảm ơn!',th:'ได้ ลงป้ายตลาด ต่อสาย 15 ขอบคุณครับ/ค่ะ',en:'OK, get off at Market, change to the 15. Thanks!'}],
+  patterns:[
+   {label:'問路線',lpy:'wèn lùxiàn',zh:'請問這班車有到＿＿嗎？',py:'Qǐngwèn zhè bān chē yǒu dào __ ma?',id:'Apakah bus ini ke __?',vi:'Chuyến này có đến __ không?',th:'รถคันนี้ไป __ ไหม',en:'Does this bus go to __?'},
+   {label:'問轉乘',lpy:'wèn zhuǎnchéng',zh:'我要去＿＿，要在哪裡轉乘？',py:'Wǒ yào qù __, yào zài nǎlǐ zhuǎnchéng?',id:'Saya mau ke __, transit di mana?',vi:'Tôi muốn đi __, phải chuyển xe ở đâu?',th:'จะไป __ ต้องต่อรถที่ไหน',en:"I'm going to __. Where do I transfer?"}],
+  questions:[
+   {t:{zh:'看站牌，8 路的末班車是幾點？',py:'Kàn zhànpái, bā lù de mòbānchē shì jǐ diǎn?',id:'Lihat papan halte, bus 8 terakhir jam berapa?',vi:'Xem biển trạm, chuyến cuối tuyến 8 là mấy giờ?',th:'ดูป้ายแล้ว สาย 8 เที่ยวสุดท้ายกี่โมง',en:'According to the sign, when is the last Bus 8?'},
+    o:[['06:00','liù diǎn'],['十點','shí diǎn'],['22:30',"èrshí'èr diǎn sānshí fēn"],['22:00',"èrshí'èr diǎn"]],a:2,
+    e:{zh:'站牌寫「末班車 22:30」。司機說的「十點」是 15 路的末班車。',py:'Zhànpái xiě "mòbānchē 22:30". Sījī shuō de "shí diǎn" shì shíwǔ lù de mòbānchē.'}},
+   {t:{zh:'你要去醫院，但不知道要在哪裡換車。最適合問哪一句？',py:'Nǐ yào qù yīyuàn, dàn bù zhīdào yào zài nǎlǐ huàn chē. Zuì shìhé wèn nǎ yī jù?',id:'Kamu mau ke rumah sakit, tapi tidak tahu harus ganti bus di mana. Pertanyaan mana yang paling tepat?',vi:'Em muốn đến bệnh viện nhưng không biết phải đổi xe ở đâu. Hỏi câu nào phù hợp nhất?',th:'คุณจะไปโรงพยาบาล แต่ไม่รู้ว่าต้องเปลี่ยนรถที่ไหน ควรถามประโยคไหนดีที่สุด',en:"You're going to the hospital but don't know where to change buses. What's best to ask?"},
+    o:[['醫院在哪裡？','Yīyuàn zài nǎlǐ?'],['我要去醫院，要在哪裡轉乘？','Wǒ yào qù yīyuàn, yào zài nǎlǐ zhuǎnchéng?'],['這班車幾點來？','Zhè bān chē jǐ diǎn lái?'],['我可以坐這裡嗎？','Wǒ kěyǐ zuò zhèlǐ ma?']],a:1,
+    e:{zh:'先說要去哪裡，再問在哪裡轉乘，對方就能直接告訴你在哪一站換車。',py:'Xiān shuō yào qù nǎlǐ, zài wèn zài nǎlǐ zhuǎnchéng, duìfāng jiù néng zhíjiē gàosù nǐ zài nǎ yī zhàn huàn chē.'}}],
+  writing:{
+   t:{zh:'用今天的句型，問司機怎麼轉乘。',py:'Yòng jīntiān de jùxíng, wèn sījī zěnme zhuǎnchéng.',id:'Tanyakan ke sopir cara transit dengan pola hari ini.',vi:'Dùng mẫu câu hôm nay hỏi tài xế cách chuyển xe.',th:'ใช้รูปประโยควันนี้ ถามคนขับว่าต่อรถอย่างไร',en:"Ask the driver how to transfer, using today's patterns."},
+   scene:{zh:'情境：你想去火車站，但這班車好像沒有到。',py:'Qíngjìng: nǐ xiǎng qù huǒchē zhàn, dàn zhè bān chē hǎoxiàng méiyǒu dào.',id:'Situasi: Kamu mau ke stasiun kereta, tapi bus ini sepertinya tidak ke sana.',vi:'Tình huống: Em muốn đến ga tàu, nhưng chuyến này hình như không đến.',th:'สถานการณ์: คุณอยากไปสถานีรถไฟ แต่รถคันนี้ดูเหมือนไม่ไป',en:"Situation: You want to go to the train station, but this bus doesn't seem to go there."},
+   ref:{zh:'請問這班車有到火車站嗎？如果沒有，要在哪裡轉乘？',py:'Qǐngwèn zhè bān chē yǒu dào huǒchē zhàn ma? Rúguǒ méiyǒu, yào zài nǎlǐ zhuǎnchéng?'}}
+ },
+ day12:{n:'12',title:'聽懂路線說明',tpy:'tīng dǒng lùxiàn shuōmíng',
+  goal:{zh:'聽懂用地標說明的路線，並能完整說一次確認。',py:'Tīng dǒng yòng dìbiāo shuōmíng de lùxiàn, bìng néng wánzhěng shuō yī cì quèrèn.',id:'Bisa memahami petunjuk arah dengan patokan, lalu mengulanginya lengkap untuk memastikan.',vi:'Hiểu được chỉ đường dựa vào địa điểm dễ nhận biết, và nhắc lại đầy đủ để xác nhận.',th:'ฟังเส้นทางที่อธิบายด้วยจุดสังเกตเข้าใจ และพูดทวนให้ครบเพื่อยืนยัน',en:'Understand directions given with landmarks, and repeat them fully to confirm.'},
+  vocab:[
+   {zh:'地標',py:'dìbiāo',id:'patokan',vi:'địa điểm mốc',th:'จุดสังเกต',en:'landmark'},
+   {zh:'對面',py:'duìmiàn',id:'seberang',vi:'đối diện',th:'ฝั่งตรงข้าม',en:'opposite'},
+   {zh:'經過',py:'jīngguò',id:'melewati',vi:'đi qua',th:'ผ่าน',en:'pass by'}],
+  dlgTitle:{zh:'情境對話：問路去郵局',py:'qíngjìng duìhuà: wèn lù qù yóujú'},
+  dialog:[
+   {r:'m',zh:'不好意思，請問郵局怎麼走？',py:'Bù hǎoyìsi, qǐngwèn yóujú zěnme zǒu?',id:'Permisi, ke kantor pos lewat mana?',vi:'Xin lỗi, cho hỏi đi bưu điện thế nào?',th:'ขอโทษครับ/ค่ะ ไปไปรษณีย์ไปทางไหน',en:'Excuse me, how do I get to the post office?'},
+   {r:'b',w:'路人',zh:'你先直走，經過一家便利商店，在紅綠燈右轉。',py:'Nǐ xiān zhí zǒu, jīngguò yī jiā biànlì shāngdiàn, zài hónglǜdēng yòu zhuǎn.',id:'Jalan lurus dulu, lewati sebuah minimarket, lalu belok kanan di lampu merah.',vi:'Em đi thẳng trước, đi qua một cửa hàng tiện lợi, đến đèn giao thông thì rẽ phải.',th:'เดินตรงไปก่อน ผ่านร้านสะดวกซื้อ แล้วเลี้ยวขวาที่ไฟแดง',en:'Go straight, pass a convenience store, and turn right at the traffic light.'},
+   {r:'b',w:'路人',zh:'右轉以後走一下，郵局就在公園對面。',py:'Yòu zhuǎn yǐhòu zǒu yīxià, yóujú jiù zài gōngyuán duìmiàn.',id:'Setelah belok kanan jalan sebentar, kantor pos ada di seberang taman.',vi:'Rẽ phải rồi đi một chút, bưu điện ở ngay đối diện công viên.',th:'เลี้ยวขวาแล้วเดินอีกนิด ไปรษณีย์อยู่ตรงข้ามสวนสาธารณะ',en:'After turning right, walk a bit; the post office is opposite the park.'},
+   {r:'m',zh:'我確認一下：直走，經過便利商店，紅綠燈右轉，郵局在公園對面，對嗎？',py:'Wǒ quèrèn yīxià: zhí zǒu, jīngguò biànlì shāngdiàn, hónglǜdēng yòu zhuǎn, yóujú zài gōngyuán duìmiàn, duì ma?',id:'Saya pastikan: lurus, lewati minimarket, belok kanan di lampu merah, kantor pos di seberang taman, betul?',vi:'Em xác nhận lại: đi thẳng, qua cửa hàng tiện lợi, rẽ phải ở đèn giao thông, bưu điện đối diện công viên, đúng không ạ?',th:'ขอทวนนะ: เดินตรง ผ่านร้านสะดวกซื้อ เลี้ยวขวาที่ไฟแดง ไปรษณีย์อยู่ตรงข้ามสวน ใช่ไหม',en:'Let me confirm: straight, past the convenience store, right at the light, post office opposite the park, right?'},
+   {r:'b',w:'路人',zh:'對，走路大概五分鐘。',py:'Duì, zǒulù dàgài wǔ fēnzhōng.',id:'Betul, jalan kaki sekitar lima menit.',vi:'Đúng, đi bộ khoảng năm phút.',th:'ใช่ เดินประมาณห้านาที',en:'Yes, about five minutes on foot.'},
+   {r:'m',zh:'謝謝您！',py:'Xièxie nín!',id:'Terima kasih!',vi:'Cảm ơn ạ!',th:'ขอบคุณครับ/ค่ะ',en:'Thank you!'}],
+  patterns:[
+   {label:'用地標說路',lpy:'yòng dìbiāo shuō lù',zh:'經過＿＿，在＿＿右轉／左轉，＿＿在＿＿對面。',py:'Jīngguò __, zài __ yòu zhuǎn / zuǒ zhuǎn, __ zài __ duìmiàn.',id:'Lewati __, belok kanan/kiri di __, __ ada di seberang __.',vi:'Đi qua __, rẽ phải/trái ở __, __ đối diện __.',th:'ผ่าน __ เลี้ยวขวา/ซ้ายที่ __ __ อยู่ตรงข้าม __',en:'Pass __, turn right/left at __; __ is opposite __.'},
+   {label:'複述確認',lpy:'fùshù quèrèn',zh:'我確認一下：＿＿，＿＿，＿＿，對嗎？',py:'Wǒ quèrèn yīxià: __, __, __, duì ma?',id:'Saya pastikan: __, __, __, betul?',vi:'Em xác nhận lại: __, __, __, đúng không?',th:'ขอทวนนะ: __ __ __ ใช่ไหม',en:'Let me confirm: __, __, __, right?'}],
+  questions:[
+   {t:{zh:'郵局在哪裡？',py:'Yóujú zài nǎlǐ?',id:'Di mana kantor pos?',vi:'Bưu điện ở đâu?',th:'ไปรษณีย์อยู่ที่ไหน',en:'Where is the post office?'},
+    o:[['便利商店旁邊','biànlì shāngdiàn pángbiān'],['紅綠燈左邊','hónglǜdēng zuǒbiān'],['公園對面','gōngyuán duìmiàn'],['公園裡面','gōngyuán lǐmiàn']],a:2,
+    e:{zh:'路人說「郵局就在公園對面」。「對面」是在街的另一邊，不是在公園裡面。',py:'Lùrén shuō "yóujú jiù zài gōngyuán duìmiàn". "Duìmiàn" shì zài jiē de lìng yī biān, bù shì zài gōngyuán lǐmiàn.'}},
+   {t:{zh:'路人說：「過了學校，在第二個路口左轉。」哪一句複述正確？',py:'Lùrén shuō: "Guò le xuéxiào, zài dì èr ge lùkǒu zuǒ zhuǎn." Nǎ yī jù fùshù zhèngquè?',id:'Orang itu berkata: "Setelah melewati sekolah, belok kiri di persimpangan kedua." Pengulangan mana yang benar?',vi:'Người đi đường nói: "Qua trường học, rẽ trái ở ngã tư thứ hai." Câu nhắc lại nào đúng?',th:'คนแถวนั้นบอกว่า "ผ่านโรงเรียนแล้ว เลี้ยวซ้ายที่แยกที่สอง" ประโยคทวนไหนถูก',en:'A passer-by says: "After the school, turn left at the second intersection." Which repeat is correct?'},
+    o:[['過了學校，第二個路口左轉，對嗎？','Guò le xuéxiào, dì èr ge lùkǒu zuǒ zhuǎn, duì ma?'],['過了學校，第一個路口左轉，對嗎？','Guò le xuéxiào, dì yī ge lùkǒu zuǒ zhuǎn, duì ma?'],['過了學校，第二個路口右轉，對嗎？','Guò le xuéxiào, dì èr ge lùkǒu yòu zhuǎn, duì ma?'],['在學校左轉，對嗎？','Zài xuéxiào zuǒ zhuǎn, duì ma?']],a:0,
+    e:{zh:'要聽清楚三個重點：地標（學校）、第幾個路口（第二個）、方向（左轉）。',py:'Yào tīng qīngchǔ sān ge zhòngdiǎn: dìbiāo (xuéxiào), dì jǐ ge lùkǒu (dì èr ge), fāngxiàng (zuǒ zhuǎn).'}}],
+  writing:{
+   t:{zh:'用今天的句型，複述路線。',py:'Yòng jīntiān de jùxíng, fùshù lùxiàn.',id:'Ulangi petunjuk arah dengan pola hari ini.',vi:'Dùng mẫu câu hôm nay nhắc lại đường đi.',th:'ใช้รูปประโยควันนี้ ทวนเส้นทาง',en:"Repeat the directions using today's patterns."},
+   scene:{zh:'情境：店員說「出門左轉，經過銀行，診所在藥局對面」。',py:'Qíngjìng: diànyuán shuō "chū mén zuǒ zhuǎn, jīngguò yínháng, zhěnsuǒ zài yàojú duìmiàn".',id:'Situasi: Pegawai berkata "Keluar belok kiri, lewati bank, klinik ada di seberang apotek."',vi:'Tình huống: Nhân viên nói "Ra cửa rẽ trái, đi qua ngân hàng, phòng khám đối diện nhà thuốc."',th:'สถานการณ์: พนักงานบอกว่า "ออกประตูเลี้ยวซ้าย ผ่านธนาคาร คลินิกอยู่ตรงข้ามร้านขายยา"',en:'Situation: A clerk says "Turn left out the door, pass the bank; the clinic is opposite the pharmacy."'},
+   ref:{zh:'我確認一下：出門左轉，經過銀行，診所在藥局對面，對嗎？',py:'Wǒ quèrèn yīxià: chū mén zuǒ zhuǎn, jīngguò yínháng, zhěnsuǒ zài yàojú duìmiàn, duì ma?'}}
+ },
+ day13:{n:'13',title:'遲到時怎麼通知',tpy:'chídào shí zěnme tōngzhī',
+  goal:{zh:'快遲到時，能傳訊息說明原因、預計幾點到，並請同事先幫忙。',py:'Kuài chídào shí, néng chuán xùnxí shuōmíng yuányīn, yùjì jǐ diǎn dào, bìng qǐng tóngshì xiān bāngmáng.',id:'Saat hampir terlambat, bisa mengirim pesan berisi alasan, perkiraan jam tiba, dan minta rekan kerja membantu dulu.',vi:'Khi sắp trễ, có thể nhắn tin nói lý do, dự kiến mấy giờ đến, và nhờ đồng nghiệp giúp trước.',th:'เมื่อจะไปสาย สามารถส่งข้อความบอกเหตุผล เวลาที่คาดว่าจะถึง และขอให้เพื่อนร่วมงานช่วยก่อน',en:"When you're running late, message the reason, your expected arrival time, and ask a coworker to cover first."},
+  vocab:[
+   {zh:'預計',py:'yùjì',id:'perkiraan',vi:'dự kiến',th:'คาดว่า',en:'expect'},
+   {zh:'抵達',py:'dǐdá',id:'tiba',vi:'đến nơi',th:'ถึง',en:'arrive'},
+   {zh:'臨時',py:'línshí',id:'mendadak',vi:'đột xuất',th:'กะทันหัน',en:'last-minute'}],
+  notice:{h:{zh:'看懂遲到訊息',py:'kàn dǒng chídào xùnxí'},title:{zh:'我傳到工作群組的訊息',py:'wǒ chuán dào gōngzuò qúnzǔ de xùnxí'},items:[
+   {zh:'主管、大家好，不好意思，公車臨時改道，我會晚一點到。',py:'Zhǔguǎn, dàjiā hǎo, bù hǎoyìsi, gōngchē línshí gǎidào, wǒ huì wǎn yīdiǎn dào.',id:'Halo semua, maaf, busnya mendadak ganti rute, saya akan datang agak terlambat.',vi:'Chào quản lý và mọi người, xin lỗi, xe buýt đột xuất đổi tuyến, em sẽ đến trễ một chút.',th:'สวัสดีหัวหน้าและทุกคน ขอโทษนะครับ/คะ รถเมล์เปลี่ยนเส้นทางกะทันหัน จะไปถึงช้าหน่อย',en:"Hi everyone, sorry, my bus was suddenly rerouted, so I'll be a little late."},
+   {zh:'預計 10:20 抵達。',py:'Yùjì shí diǎn èrshí fēn dǐdá.',id:'Perkiraan tiba pukul 10.20.',vi:'Dự kiến đến lúc 10:20.',th:'คาดว่าจะถึง 10:20',en:'I expect to arrive at 10:20.'},
+   {zh:'小華，可以麻煩你先幫我開冷氣、擺桌椅嗎？謝謝！',py:'Xiǎohuá, kěyǐ máfan nǐ xiān bāng wǒ kāi lěngqì, bǎi zhuōyǐ ma? Xièxie!',id:'Xiaohua, boleh minta tolong nyalakan AC dan atur meja kursi dulu? Terima kasih!',vi:'Tiểu Hoa, nhờ bạn bật máy lạnh và xếp bàn ghế giúp mình trước được không? Cảm ơn!',th:'เสี่ยวหัว รบกวนช่วยเปิดแอร์กับจัดโต๊ะเก้าอี้ก่อนได้ไหม ขอบคุณ!',en:'Xiao-Hua, could you turn on the AC and set up the tables first? Thanks!'}]},
+  dlgTitle:{zh:'情境對話：主管打電話來',py:'qíngjìng duìhuà: zhǔguǎn dǎ diànhuà lái'},
+  dialog:[
+   {r:'b',zh:'我看到你的訊息了。你現在在哪裡？',py:'Wǒ kàn dào nǐ de xùnxí le. Nǐ xiànzài zài nǎlǐ?',id:'Saya sudah lihat pesanmu. Kamu sekarang di mana?',vi:'Tôi thấy tin nhắn của em rồi. Em đang ở đâu?',th:'เห็นข้อความแล้ว ตอนนี้อยู่ที่ไหน',en:'I saw your message. Where are you now?'},
+   {r:'m',zh:'我在火車站，正在等下一班公車。',py:'Wǒ zài huǒchē zhàn, zhèngzài děng xià yī bān gōngchē.',id:'Saya di stasiun kereta, sedang menunggu bus berikutnya.',vi:'Em đang ở ga tàu, đang chờ chuyến xe buýt tiếp theo.',th:'อยู่ที่สถานีรถไฟ กำลังรอรถเมล์คันถัดไป',en:"I'm at the train station, waiting for the next bus."},
+   {r:'b',zh:'十點二十來得及嗎？',py:'Shí diǎn èrshí láidejí ma?',id:'Jam 10.20 sempat?',vi:'10 giờ 20 có kịp không?',th:'สิบโมงยี่สิบทันไหม',en:'Can you make it by 10:20?'},
+   {r:'m',zh:'應該可以。如果再晚，我會馬上跟您說。',py:'Yīnggāi kěyǐ. Rúguǒ zài wǎn, wǒ huì mǎshàng gēn nín shuō.',id:'Seharusnya bisa. Kalau lebih terlambat lagi, saya segera kabari.',vi:'Chắc là được ạ. Nếu trễ hơn nữa, em sẽ báo ngay.',th:'น่าจะทัน ถ้าช้ากว่านี้จะรีบบอกทันที',en:"I think so. If I'm any later, I'll tell you right away."},
+   {r:'b',zh:'好，路上小心。',py:'Hǎo, lù shàng xiǎoxīn.',id:'Baik, hati-hati di jalan.',vi:'Được, đi đường cẩn thận.',th:'ได้ เดินทางปลอดภัยนะ',en:'OK, be careful on the way.'}],
+  patterns:[
+   {label:'遲到訊息三件事',lpy:'chídào xùnxí sān jiàn shì',zh:'不好意思，＿＿（原因），預計＿＿抵達。可以麻煩＿＿先＿＿嗎？',py:'Bù hǎoyìsi, __ (yuányīn), yùjì __ dǐdá. Kěyǐ máfan __ xiān __ ma?',id:'Maaf, __ (alasan), perkiraan tiba __. Boleh minta tolong __ __ dulu?',vi:'Xin lỗi, __ (lý do), dự kiến đến __. Nhờ __ __ trước được không?',th:'ขอโทษ __ (เหตุผล) คาดว่าจะถึง __ รบกวน __ ช่วย __ ก่อนได้ไหม',en:'Sorry, __ (reason). I expect to arrive at __. Could __ please __ first?'}],
+  questions:[
+   {t:{zh:'「我」請小華先做什麼？',py:'"Wǒ" qǐng Xiǎohuá xiān zuò shénme?',id:'Apa yang "saya" minta Xiaohua lakukan dulu?',vi:'"Em" nhờ Tiểu Hoa làm gì trước?',th:'"ฉัน" ขอให้เสี่ยวหัวทำอะไรก่อน',en:'What did "I" ask Xiao-Hua to do first?'},
+    o:[['打電話給主管','dǎ diànhuà gěi zhǔguǎn'],['開冷氣、擺桌椅','kāi lěngqì, bǎi zhuōyǐ'],['去火車站接我','qù huǒchē zhàn jiē wǒ'],['幫我請假','bāng wǒ qǐngjià']],a:1,
+    e:{zh:'訊息第 3 點寫「先幫我開冷氣、擺桌椅」。請同事先處理工作，店裡就不會因為你遲到而來不及。',py:'Xùnxí dì sān diǎn xiě "xiān bāng wǒ kāi lěngqì, bǎi zhuōyǐ". Qǐng tóngshì xiān chǔlǐ gōngzuò, diàn lǐ jiù bù huì yīnwèi nǐ chídào ér láibùjí.'}},
+   {t:{zh:'哪一則遲到訊息最清楚？',py:'Nǎ yī zé chídào xùnxí zuì qīngchǔ?',id:'Pesan terlambat mana yang paling jelas?',vi:'Tin nhắn báo trễ nào rõ ràng nhất?',th:'ข้อความแจ้งมาสายไหนชัดเจนที่สุด',en:'Which late message is clearest?'},
+    o:[['我會遲到。','Wǒ huì chídào.'],['不好意思，火車誤點了。','Bù hǎoyìsi, huǒchē wùdiǎn le.'],['等一下就到。','Děng yīxià jiù dào.'],['不好意思，火車誤點了，預計九點四十抵達。可以麻煩阿明先幫我備料嗎？','Bù hǎoyìsi, huǒchē wùdiǎn le, yùjì jiǔ diǎn sìshí dǐdá. Kěyǐ máfan Āmíng xiān bāng wǒ bèiliào ma?']],a:3,
+    e:{zh:'這則有原因（火車誤點）、預計時間（九點四十）和請同事幫忙的事。只說原因，主管還是不知道你幾點到。',py:'Zhè zé yǒu yuányīn (huǒchē wùdiǎn), yùjì shíjiān (jiǔ diǎn sìshí) hé qǐng tóngshì bāngmáng de shì. Zhǐ shuō yuányīn, zhǔguǎn háishì bù zhīdào nǐ jǐ diǎn dào.'}}],
+  writing:{
+   t:{zh:'用今天的句型，寫一則遲到訊息。',py:'Yòng jīntiān de jùxíng, xiě yī zé chídào xùnxí.',id:'Tulis pesan terlambat dengan pola hari ini.',vi:'Dùng mẫu câu hôm nay để viết tin nhắn báo trễ.',th:'ใช้รูปประโยควันนี้ เขียนข้อความแจ้งมาสาย',en:"Write a late message using today's pattern."},
+   scene:{zh:'情境：下大雨，機車騎不快，你預計晚十五分鐘到。你想請阿美先幫你開店門。',py:'Qíngjìng: xià dà yǔ, jīchē qí bù kuài, nǐ yùjì wǎn shíwǔ fēnzhōng dào. Nǐ xiǎng qǐng Āměi xiān bāng nǐ kāi diàn mén.',id:'Situasi: Hujan deras, motor tidak bisa cepat, kamu perkirakan terlambat 15 menit. Kamu ingin minta Amei membukakan pintu toko dulu.',vi:'Tình huống: Mưa to, xe máy không chạy nhanh được, em dự kiến đến trễ 15 phút. Em muốn nhờ A Mỹ mở cửa tiệm trước.',th:'สถานการณ์: ฝนตกหนัก ขี่มอเตอร์ไซค์เร็วไม่ได้ คาดว่าจะสาย 15 นาที อยากให้อาเหม่ยช่วยเปิดร้านก่อน',en:"Situation: It's pouring and you can't ride fast; you'll be about 15 minutes late. You want A-Mei to open the shop first."},
+   ref:{zh:'不好意思，下大雨，機車騎不快，預計晚十五分鐘抵達。阿美，可以麻煩你先幫我開店門嗎？',py:'Bù hǎoyìsi, xià dà yǔ, jīchē qí bù kuài, yùjì wǎn shíwǔ fēnzhōng dǐdá. Āměi, kěyǐ máfan nǐ xiān bāng wǒ kāi diàn mén ma?'}}
+ },
+ day14:{n:'14',title:'交通異動怎麼辦',tpy:'jiāotōng yìdòng zěnme bàn',
+  goal:{zh:'看懂停駛或改道的公告，決定改搭什麼，並通知需要知道的人。',py:'Kàn dǒng tíngshǐ huò gǎidào de gōnggào, juédìng gǎi dā shénme, bìng tōngzhī xūyào zhīdào de rén.',id:'Bisa memahami pengumuman bus berhenti beroperasi atau ganti rute, memutuskan naik apa, lalu memberi tahu orang yang perlu tahu.',vi:'Hiểu thông báo ngừng chạy hoặc đổi tuyến, quyết định đi bằng gì thay thế và báo cho người cần biết.',th:'อ่านประกาศหยุดเดินรถหรือเปลี่ยนเส้นทางเข้าใจ ตัดสินใจว่าจะเปลี่ยนไปนั่งอะไร และแจ้งคนที่ต้องรู้',en:'Read a suspension or detour notice, decide how to travel instead, and tell the people who need to know.'},
+  vocab:[
+   {zh:'改道',py:'gǎidào',id:'ganti rute',vi:'đổi tuyến',th:'เปลี่ยนเส้นทาง',en:'detour'},
+   {zh:'替代',py:'tìdài',id:'alternatif',vi:'thay thế',th:'ทดแทน',en:'alternative'},
+   {zh:'公告',py:'gōnggào',id:'pengumuman',vi:'thông báo',th:'ประกาศ',en:'notice'}],
+  notice:{h:{zh:'看懂公告',py:'kàn dǒng gōnggào'},title:{zh:'公車站的公告',py:'gōngchē zhàn de gōnggào'},items:[
+   {zh:'因道路施工，8 路公車 12/20–12/22 改道行駛。',py:"Yīn dàolù shīgōng, bā lù gōngchē shí'èr yuè èrshí rì dào èrshí'èr rì gǎidào xíngshǐ.",id:'Karena perbaikan jalan, bus 8 ganti rute 20–22 Desember.',vi:'Do thi công đường, xe buýt tuyến 8 đổi tuyến từ 20–22/12.',th:'เนื่องจากซ่อมถนน รถเมล์สาย 8 เปลี่ยนเส้นทาง 20–22 ธ.ค.',en:'Due to roadworks, Bus 8 is detoured Dec 20–22.'},
+   {zh:'「市場」站暫停服務，請到「中山路口」站上下車。',py:'"Shìchǎng" zhàn zàntíng fúwù, qǐng dào "Zhōngshān lùkǒu" zhàn shàngxià chē.',id:'Halte "Pasar" sementara tidak beroperasi, silakan naik/turun di halte "Persimpangan Zhongshan".',vi:'Trạm "Chợ" tạm ngừng phục vụ, vui lòng lên xuống ở trạm "Ngã tư Trung Sơn".',th:'ป้าย "ตลาด" หยุดให้บริการชั่วคราว กรุณาขึ้นลงที่ป้าย "แยกจงซาน"',en:'The "Market" stop is closed; use the "Zhongshan Intersection" stop.'},
+   {zh:'替代方案：可搭 15 路或捷運。',py:"Tìdài fāng'àn: kě dā shíwǔ lù huò jiéyùn.",id:'Alternatif: bisa naik bus 15 atau MRT.',vi:'Phương án thay thế: có thể đi tuyến 15 hoặc tàu điện ngầm.',th:'ทางเลือก: นั่งสาย 15 หรือรถไฟฟ้าได้',en:'Alternative: take Bus 15 or the MRT.'}]},
+  dlgTitle:{zh:'情境對話：跟室友討論',py:'qíngjìng duìhuà: gēn shìyǒu tǎolùn'},
+  dialog:[
+   {r:'b',w:'室友',zh:'你看到公告了嗎？明天市場站不停。',py:'Nǐ kàn dào gōnggào le ma? Míngtiān shìchǎng zhàn bù tíng.',id:'Kamu sudah lihat pengumumannya? Besok halte Pasar tidak berhenti.',vi:'Bạn thấy thông báo chưa? Mai trạm Chợ không dừng.',th:'เห็นประกาศหรือยัง พรุ่งนี้ป้ายตลาดไม่จอด',en:'Did you see the notice? The Market stop is closed tomorrow.'},
+   {r:'m',zh:'看到了。那我改搭捷運，比較不會塞車。',py:'Kàn dào le. Nà wǒ gǎi dā jiéyùn, bǐjiào bù huì sāichē.',id:'Sudah. Kalau begitu saya naik MRT saja, tidak terlalu macet.',vi:'Thấy rồi. Vậy mình đổi sang đi tàu điện ngầm, đỡ kẹt xe hơn.',th:'เห็นแล้ว งั้นเปลี่ยนไปนั่งรถไฟฟ้า รถไม่ค่อยติด',en:"Yes. Then I'll take the MRT instead; less traffic."},
+   {r:'b',w:'室友',zh:'搭捷運要多花二十分鐘喔。',py:'Dā jiéyùn yào duō huā èrshí fēnzhōng o.',id:'Naik MRT butuh 20 menit lebih lama, lho.',vi:'Đi tàu điện ngầm mất thêm 20 phút đấy.',th:'นั่งรถไฟฟ้าใช้เวลาเพิ่มอีกยี่สิบนาทีนะ',en:'The MRT takes 20 minutes longer, you know.'},
+   {r:'m',zh:'那我要早一點出門。我先傳訊息跟主管說一聲。',py:'Nà wǒ yào zǎo yīdiǎn chū mén. Wǒ xiān chuán xùnxí gēn zhǔguǎn shuō yī shēng.',id:'Berarti saya harus berangkat lebih awal. Saya kirim pesan ke supervisor dulu.',vi:'Vậy mình phải ra khỏi nhà sớm hơn. Mình nhắn cho quản lý một tiếng trước.',th:'งั้นต้องออกจากบ้านเร็วขึ้น จะส่งข้อความบอกหัวหน้าก่อน',en:"Then I need to leave earlier. I'll message my supervisor first."},
+   {r:'m',zh:'（傳給主管）主管，明天公車改道，我會改搭捷運，應該可以準時到。',py:'(Chuán gěi zhǔguǎn) Zhǔguǎn, míngtiān gōngchē gǎidào, wǒ huì gǎi dā jiéyùn, yīnggāi kěyǐ zhǔnshí dào.',id:'(Ke supervisor) Pak, besok bus ganti rute, saya akan naik MRT, seharusnya bisa tepat waktu.',vi:'(Gửi quản lý) Quản lý ơi, mai xe buýt đổi tuyến, em sẽ đi tàu điện ngầm, chắc vẫn đến đúng giờ.',th:'(ส่งถึงหัวหน้า) หัวหน้าครับ/คะ พรุ่งนี้รถเมล์เปลี่ยนเส้นทาง จะเปลี่ยนไปนั่งรถไฟฟ้า น่าจะถึงตรงเวลา',en:"(To the supervisor) Boss, the bus is detoured tomorrow; I'll take the MRT and should be on time."}],
+  patterns:[
+   {label:'說明替代方案',lpy:"shuōmíng tìdài fāng'àn",zh:'＿＿改道／停駛，我會改搭＿＿。',py:'__ gǎidào / tíngshǐ, wǒ huì gǎi dā __.',id:'__ ganti rute/berhenti, saya akan naik __.',vi:'__ đổi tuyến/ngừng chạy, em sẽ đi __.',th:'__ เปลี่ยนเส้นทาง/หยุดวิ่ง จะเปลี่ยนไปนั่ง __',en:"__ is detoured/suspended, so I'll take __ instead."},
+   {label:'通知結果',lpy:'tōngzhī jiéguǒ',zh:'應該可以準時到／可能會晚＿＿分鐘。',py:'Yīnggāi kěyǐ zhǔnshí dào / kěnéng huì wǎn __ fēnzhōng.',id:'Seharusnya tepat waktu / mungkin terlambat __ menit.',vi:'Chắc sẽ đến đúng giờ / có thể trễ __ phút.',th:'น่าจะถึงตรงเวลา / อาจสาย __ นาที',en:'I should be on time / may be __ minutes late.'}],
+  questions:[
+   {t:{zh:'看公告，市場站暫停服務時，要到哪裡上車？',py:'Kàn gōnggào, shìchǎng zhàn zàntíng fúwù shí, yào dào nǎlǐ shàng chē?',id:'Menurut pengumuman, saat halte Pasar tutup, naik di mana?',vi:'Theo thông báo, khi trạm Chợ tạm ngừng, phải lên xe ở đâu?',th:'ตามประกาศ ตอนป้ายตลาดหยุดให้บริการ ต้องไปขึ้นรถที่ไหน',en:'According to the notice, where do you board while Market is closed?'},
+    o:[['火車站','huǒchē zhàn'],['中山路口站','Zhōngshān lùkǒu zhàn'],['捷運站','jiéyùn zhàn'],['市場站','shìchǎng zhàn']],a:1,
+    e:{zh:'公告第 2 點說「請到『中山路口』站上下車」。',py:'Gōnggào dì èr diǎn shuō "qǐng dào Zhōngshān lùkǒu zhàn shàngxià chē".'}},
+   {t:{zh:'你決定改搭捷運，會晚十分鐘到。最適合傳哪一句給主管？',py:'Nǐ juédìng gǎi dā jiéyùn, huì wǎn shí fēnzhōng dào. Zuì shìhé chuán nǎ yī jù gěi zhǔguǎn?',id:'Kamu memutuskan naik MRT dan akan terlambat 10 menit. Pesan mana yang paling tepat untuk supervisor?',vi:'Em quyết định đi tàu điện ngầm, sẽ trễ 10 phút. Nhắn câu nào cho quản lý là phù hợp nhất?',th:'คุณตัดสินใจนั่งรถไฟฟ้า จะสายสิบนาที ควรส่งประโยคไหนให้หัวหน้า',en:"You've decided to take the MRT and will be 10 minutes late. What's best to send your supervisor?"},
+    o:[['公車改道了。','Gōngchē gǎidào le.'],['主管，公車改道，我改搭捷運，可能會晚十分鐘。','Zhǔguǎn, gōngchē gǎidào, wǒ gǎi dā jiéyùn, kěnéng huì wǎn shí fēnzhōng.'],['我明天不去了。','Wǒ míngtiān bù qù le.'],['捷運很慢。','Jiéyùn hěn màn.']],a:1,
+    e:{zh:'這句說了發生什麼事、你的替代方案，和可能晚多久。主管看完就知道怎麼安排。',py:"Zhè jù shuō le fāshēng shénme shì, nǐ de tìdài fāng'àn, hé kěnéng wǎn duōjiǔ. Zhǔguǎn kàn wán jiù zhīdào zěnme ānpái."}}],
+  writing:{
+   t:{zh:'用今天的句型，通知主管你的替代方案。',py:"Yòng jīntiān de jùxíng, tōngzhī zhǔguǎn nǐ de tìdài fāng'àn.",id:'Beri tahu supervisor rencana alternatifmu dengan pola hari ini.',vi:'Dùng mẫu câu hôm nay báo quản lý phương án thay thế của em.',th:'ใช้รูปประโยควันนี้ แจ้งหัวหน้าเรื่องทางเลือกของคุณ',en:"Tell your supervisor your alternative plan using today's patterns."},
+   scene:{zh:'情境：明天你常搭的火車停駛，你決定改搭客運，可能會晚二十分鐘。',py:'Qíngjìng: míngtiān nǐ cháng dā de huǒchē tíngshǐ, nǐ juédìng gǎi dā kèyùn, kěnéng huì wǎn èrshí fēnzhōng.',id:'Situasi: Besok kereta yang biasa kamu naiki tidak beroperasi; kamu memutuskan naik bus antarkota, mungkin terlambat 20 menit.',vi:'Tình huống: Mai chuyến tàu em hay đi ngừng chạy, em quyết định đi xe khách, có thể trễ 20 phút.',th:'สถานการณ์: พรุ่งนี้รถไฟที่คุณนั่งประจำหยุดวิ่ง คุณตัดสินใจนั่งรถทัวร์แทน อาจสายยี่สิบนาที',en:"Situation: Tomorrow your usual train is suspended; you'll take an intercity bus and may be 20 minutes late."},
+   ref:{zh:'主管，明天火車停駛，我會改搭客運，可能會晚二十分鐘。',py:'Zhǔguǎn, míngtiān huǒchē tíngshǐ, wǒ huì gǎi dā kèyùn, kěnéng huì wǎn èrshí fēnzhōng.'}}
+ },
+ day15:{n:'15',title:'搭火車去別的城市',tpy:'dā huǒchē qù bié de chéngshì',
+  goal:{zh:'能分辨火車車種和座位，並在售票口問清楚怎麼轉車。',py:'Néng fēnbiàn huǒchē chēzhǒng hé zuòwèi, bìng zài shòupiào kǒu wèn qīngchǔ zěnme zhuǎn chē.',id:'Bisa membedakan jenis kereta dan tempat duduk, dan bertanya di loket cara pindah kereta.',vi:'Phân biệt được loại tàu và loại chỗ ngồi, và hỏi rõ ở quầy vé cách chuyển tàu.',th:'แยกประเภทรถไฟและที่นั่งได้ และถามที่ช่องขายตั๋วได้ว่าต้องเปลี่ยนรถอย่างไร',en:'Tell train types and seat types apart, and ask at the ticket window how to change trains.'},
+  vocab:[
+   {zh:'區間車',py:'qūjiānchē',id:'kereta lokal',vi:'tàu chậm (tàu địa phương)',th:'รถไฟท้องถิ่น',en:'local train'},
+   {zh:'對號座',py:'duìhàozuò',id:'kursi bernomor',vi:'ghế có số',th:'ที่นั่งระบุหมายเลข',en:'reserved seat'},
+   {zh:'自由座',py:'zìyóuzuò',id:'kursi bebas',vi:'ghế tự do',th:'ที่นั่งไม่ระบุ',en:'non-reserved seat'}],
+  notice:{h:{zh:'看懂車票',py:'kàn dǒng chēpiào'},title:{zh:'我的火車票',py:'wǒ de huǒchē piào'},items:[
+   {zh:'車種：自強號　台中 → 高雄',py:'Chēzhǒng: Zìqiáng hào, Táizhōng → Gāoxióng',id:'Jenis kereta: Tze-Chiang (ekspres), Taichung → Kaohsiung',vi:'Loại tàu: Tự Cường (tàu nhanh), Đài Trung → Cao Hùng',th:'ประเภท: จื้อเฉียง (ด่วน) ไถจง → เกาสง',en:'Train: Tze-Chiang Express, Taichung → Kaohsiung'},
+   {zh:'出發 09:12　抵達 11:05',py:'Chūfā 09:12, dǐdá 11:05',id:'Berangkat 09.12, tiba 11.05',vi:'Khởi hành 09:12, đến 11:05',th:'ออก 09:12 ถึง 11:05',en:'Departs 09:12, arrives 11:05'},
+   {zh:'第 6 車　18 號（對號座）',py:'Dì liù chē, shíbā hào (duìhàozuò)',id:'Gerbong 6, kursi 18 (kursi bernomor)',vi:'Toa 6, ghế số 18 (ghế có số)',th:'ตู้ที่ 6 ที่นั่ง 18 (ระบุที่นั่ง)',en:'Car 6, seat 18 (reserved)'}]},
+  dlgTitle:{zh:'情境對話：火車站售票口',py:'qíngjìng duìhuà: huǒchē zhàn shòupiào kǒu'},
+  dialog:[
+   {r:'m',zh:'你好，我要去屏東，請問要怎麼搭？',py:'Nǐ hǎo, wǒ yào qù Píngdōng, qǐngwèn yào zěnme dā?',id:'Halo, saya mau ke Pingtung, naik apa?',vi:'Xin chào, tôi muốn đi Bình Đông, cho hỏi đi thế nào?',th:'สวัสดีครับ/ค่ะ จะไปผิงตง ต้องนั่งอย่างไร',en:'Hi, I want to go to Pingtung. How do I get there?'},
+   {r:'b',w:'售票員',zh:'你可以先坐自強號到高雄，再轉區間車到屏東。',py:'Nǐ kěyǐ xiān zuò Zìqiáng hào dào Gāoxióng, zài zhuǎn qūjiānchē dào Píngdōng.',id:'Kamu bisa naik Tze-Chiang ke Kaohsiung dulu, lalu pindah ke kereta lokal ke Pingtung.',vi:'Bạn có thể đi tàu Tự Cường đến Cao Hùng trước, rồi chuyển tàu chậm đến Bình Đông.',th:'นั่งจื้อเฉียงไปเกาสงก่อน แล้วต่อรถไฟท้องถิ่นไปผิงตง',en:'Take the Tze-Chiang to Kaohsiung, then change to a local train to Pingtung.'},
+   {r:'m',zh:'自強號還有對號座嗎？',py:'Zìqiáng hào hái yǒu duìhàozuò ma?',id:'Masih ada kursi bernomor untuk Tze-Chiang?',vi:'Tàu Tự Cường còn ghế có số không?',th:'จื้อเฉียงยังมีที่นั่งระบุหมายเลขไหม',en:'Are there still reserved seats on the Tze-Chiang?'},
+   {r:'b',w:'售票員',zh:'九點十二分那班還有。區間車不用劃位，上車找空位坐就可以。',py:"Jiǔ diǎn shí'èr fēn nà bān hái yǒu. Qūjiānchē bù yòng huà wèi, shàng chē zhǎo kòng wèi zuò jiù kěyǐ.",id:'Yang jam 09.12 masih ada. Kereta lokal tidak perlu pesan kursi, naik saja dan cari kursi kosong.',vi:'Chuyến 9 giờ 12 vẫn còn. Tàu chậm không cần đặt chỗ, lên tàu tìm chỗ trống ngồi là được.',th:'เที่ยว 9:12 ยังมี รถไฟท้องถิ่นไม่ต้องจองที่นั่ง ขึ้นรถแล้วหาที่ว่างนั่งได้เลย',en:"The 9:12 still has seats. Local trains don't need seat reservations; just find an empty seat."},
+   {r:'m',zh:'好，我要一張九點十二分到高雄的對號座。',py:"Hǎo, wǒ yào yī zhāng jiǔ diǎn shí'èr fēn dào Gāoxióng de duìhàozuò.",id:'Baik, saya mau satu tiket kursi bernomor ke Kaohsiung jam 09.12.',vi:'Vâng, cho tôi một vé ghế có số chuyến 9 giờ 12 đi Cao Hùng.',th:'ได้ ขอตั๋วระบุที่นั่งไปเกาสงเที่ยว 9:12 หนึ่งใบ',en:'OK, one reserved seat to Kaohsiung on the 9:12, please.'}],
+  patterns:[
+   {label:'問怎麼轉車',lpy:'wèn zěnme zhuǎn chē',zh:'我要去＿＿，請問要在哪裡轉車？',py:'Wǒ yào qù __, qǐngwèn yào zài nǎlǐ zhuǎn chē?',id:'Saya mau ke __, pindah kereta di mana?',vi:'Tôi muốn đi __, phải chuyển tàu ở đâu?',th:'จะไป __ ต้องเปลี่ยนรถที่ไหน',en:"I'm going to __. Where do I change trains?"},
+   {label:'買票',lpy:'mǎi piào',zh:'我要一張＿＿（時間）到＿＿的＿＿（座位）。',py:'Wǒ yào yī zhāng __ (shíjiān) dào __ de __ (zuòwèi).',id:'Saya mau satu tiket __ (jam) ke __, __ (jenis kursi).',vi:'Cho tôi một vé __ (giờ) đi __, __ (loại ghế).',th:'ขอตั๋ว __ (เวลา) ไป __ แบบ __ (ที่นั่ง) หนึ่งใบ',en:'One __ (seat type) ticket to __ at __ (time), please.'}],
+  questions:[
+   {t:{zh:'看車票，你要坐哪裡？',py:'Kàn chēpiào, nǐ yào zuò nǎlǐ?',id:'Lihat tiket, kamu duduk di mana?',vi:'Xem vé, em ngồi ở đâu?',th:'ดูตั๋วแล้ว คุณต้องนั่งตรงไหน',en:'According to the ticket, where do you sit?'},
+    o:[['第 18 車 6 號','dì shíbā chē liù hào'],['第 6 車 18 號','dì liù chē shíbā hào'],['隨便找空位','suíbiàn zhǎo kòng wèi'],['第 6 車任何位子','dì liù chē rènhé wèizi']],a:1,
+    e:{zh:'車票寫「第 6 車 18 號（對號座）」。對號座要坐自己票上的位子；自由座和區間車才是找空位坐。',py:'Chēpiào xiě "dì liù chē shíbā hào (duìhàozuò)". Duìhàozuò yào zuò zìjǐ piào shàng de wèizi; zìyóuzuò hé qūjiānchē cái shì zhǎo kòng wèi zuò.'}},
+   {t:{zh:'到高雄以後，要怎麼去屏東？',py:'Dào Gāoxióng yǐhòu, yào zěnme qù Píngdōng?',id:'Setelah sampai Kaohsiung, bagaimana ke Pingtung?',vi:'Đến Cao Hùng rồi, đi Bình Đông thế nào?',th:'ถึงเกาสงแล้ว ไปผิงตงอย่างไร',en:'After reaching Kaohsiung, how do you get to Pingtung?'},
+    o:[['走路過去','zǒulù guòqù'],['再坐一次自強號回台中','zài zuò yī cì Zìqiáng hào huí Táizhōng'],['在高雄等明天的車','zài Gāoxióng děng míngtiān de chē'],['轉搭區間車','zhuǎn dā qūjiānchē']],a:3,
+    e:{zh:'售票員說「再轉區間車到屏東」。「轉」就是換另一班車。',py:'Shòupiàoyuán shuō "zài zhuǎn qūjiānchē dào Píngdōng". "Zhuǎn" jiù shì huàn lìng yī bān chē.'}}],
+  writing:{
+   t:{zh:'用今天的句型，在售票口買票。',py:'Yòng jīntiān de jùxíng, zài shòupiào kǒu mǎi piào.',id:'Beli tiket di loket dengan pola hari ini.',vi:'Dùng mẫu câu hôm nay mua vé ở quầy.',th:'ใช้รูปประโยควันนี้ ซื้อตั๋วที่ช่องขายตั๋ว',en:"Buy a ticket at the window using today's patterns."},
+   scene:{zh:'情境：你想坐下午兩點的區間車去新竹，你不確定要不要轉車。',py:'Qíngjìng: nǐ xiǎng zuò xiàwǔ liǎng diǎn de qūjiānchē qù Xīnzhú, nǐ bù quèdìng yào bù yào zhuǎn chē.',id:'Situasi: Kamu mau naik kereta lokal jam dua siang ke Hsinchu, tidak yakin perlu pindah kereta atau tidak.',vi:'Tình huống: Em muốn đi tàu chậm lúc hai giờ chiều đến Tân Trúc, không chắc có phải chuyển tàu không.',th:'สถานการณ์: คุณอยากนั่งรถไฟท้องถิ่นบ่ายสองโมงไปซินจู๋ ไม่แน่ใจว่าต้องเปลี่ยนรถไหม',en:"Situation: You want the 2 p.m. local train to Hsinchu and aren't sure if you need to change."},
+   ref:{zh:'你好，我要去新竹，請問要轉車嗎？我要一張下午兩點的區間車票。',py:'Nǐ hǎo, wǒ yào qù Xīnzhú, qǐngwèn yào zhuǎn chē ma? Wǒ yào yī zhāng xiàwǔ liǎng diǎn de qūjiānchē piào.'}}
+ }
+
+};
+const TT={
+ day01:{id:'Memastikan urutan dan detail kerja',vi:'Xác nhận thứ tự và chi tiết công việc',th:'ยืนยันลำดับและรายละเอียดงาน',en:'Confirming task order and details'},
+ day02:{id:'Melaporkan progres dan masalah',vi:'Báo cáo tiến độ và vấn đề',th:'รายงานความคืบหน้าและปัญหา',en:'Reporting progress and problems'},
+ day03:{id:'Tukar shift dan menggantikan shift',vi:'Đổi ca và làm thay ca',th:'สลับกะและทำกะแทน',en:'Swapping and covering shifts'},
+ day04:{id:'Izin dan serah terima',vi:'Xin nghỉ và bàn giao',th:'ลางานและส่งต่องาน',en:'Asking for leave and handing over'},
+ day05:{id:'Aturan keselamatan dan melaporkan kecelakaan',vi:'Quy định an toàn và báo cáo tai nạn',th:'กฎความปลอดภัยและการรายงานอุบัติเหตุ',en:'Safety rules and reporting accidents'},
+ day06:{id:'Saat pesanan salah',vi:'Khi món ăn bị làm sai',th:'เมื่ออาหารผิด พูดอย่างไร',en:'When your order is wrong'},
+ day07:{id:'Membaca komposisi dan meminta ganti bahan',vi:'Đọc thành phần, hỏi đổi nguyên liệu',th:'อ่านส่วนผสม ขอเปลี่ยนวัตถุดิบ',en:'Reading ingredients, asking for swaps'},
+ day08:{id:'Menjelaskan gejala ke dokter',vi:'Nói triệu chứng khi đi khám',th:'บอกอาการเมื่อไปหาหมอ',en:'Describing symptoms to a doctor'},
+ day09:{id:'Mendaftar dan info poliklinik',vi:'Đăng ký khám và thông tin phòng khám',th:'ลงทะเบียนและข้อมูลการตรวจ',en:'Registering and clinic information'},
+ day10:{id:'Memahami kantong obat',vi:'Đọc hiểu túi thuốc',th:'อ่านซองยาให้เข้าใจ',en:'Reading the medicine bag'},
+ day11:{id:'Rute bus dan transit',vi:'Tuyến xe buýt và chuyển xe',th:'เส้นทางรถเมล์และการต่อรถ',en:'Bus routes and transfers'},
+ day12:{id:'Memahami petunjuk arah',vi:'Hiểu chỉ đường',th:'ฟังคำบอกทางให้เข้าใจ',en:'Understanding directions'},
+ day13:{id:'Memberi tahu saat terlambat',vi:'Báo khi bị trễ',th:'แจ้งเมื่อจะไปสาย',en:"Letting people know you're late"},
+ day14:{id:'Saat ada perubahan transportasi',vi:'Khi giao thông thay đổi',th:'เมื่อการเดินทางเปลี่ยนแปลง',en:'When transport changes'},
+ day15:{id:'Naik kereta ke kota lain',vi:'Đi tàu đến thành phố khác',th:'นั่งรถไฟไปเมืองอื่น',en:'Taking the train to another city'}};
+const LANGS=['id','vi','th','en'];
+const ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const tr=o=>(o.py?`<span class="py">${o.py}</span>`:'')+LANGS.map(l=>o[l]?`<span class="tr ${l}">${o[l]}</span>`:'').join('');
+const say=(t,l)=>`<button class="say" data-say="${t}" aria-label="播放：${l||t}">${ic}</button>`;
+const MI='#3a2516',MO='#f08a3e';
+const PROP={
+ clipboard:'<rect x="-12" y="-15" width="24" height="30" rx="3" fill="#fff8e6" stroke="#3a2516" stroke-width="2.5"/><rect x="-6" y="-19" width="12" height="7" rx="2" fill="#ffd84a" stroke="#3a2516" stroke-width="2"/><path d="M-6 -4l3 3 5-6M-6 7l3 3 5-6" fill="none" stroke="#3a2516" stroke-width="2" stroke-linecap="round"/>',
+ clock:'<circle r="14" fill="#fff" stroke="#3a2516" stroke-width="2.5"/><path d="M0 -8V0l6 4" fill="none" stroke="#3a2516" stroke-width="2.5" stroke-linecap="round"/>',
+ phone:'<rect x="-9" y="-16" width="18" height="32" rx="4" fill="#fff" stroke="#3a2516" stroke-width="2.5"/><path d="M-4 -6h8M-4 0h8M-4 6h5" stroke="#ee774f" stroke-width="2" stroke-linecap="round"/>',
+ letter:'<rect x="-15" y="-10" width="30" height="20" rx="2" fill="#fff" stroke="#3a2516" stroke-width="2.5"/><path d="M-15 -10l15 11 15-11" fill="none" stroke="#3a2516" stroke-width="2.5" stroke-linejoin="round"/>',
+ firstaid:'<rect x="-15" y="-11" width="30" height="22" rx="4" fill="#fff" stroke="#3a2516" stroke-width="2.5"/><path d="M0 -6v12M-6 0h12" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/>',
+ drink:'<path d="M-10 -10h20l-3 24h-14z" fill="#e9f5dc" stroke="#3a2516" stroke-width="2.5" stroke-linejoin="round"/><path d="M3 -10l5 -10" stroke="#3a2516" stroke-width="2.5" stroke-linecap="round"/><path d="M-9 -2h18" stroke="#7fae4f" stroke-width="2"/>',
+ magnifier:'<circle cx="-2" cy="-4" r="10" fill="#e9f3ff" stroke="#3a2516" stroke-width="3"/><path d="M5 4l8 9" stroke="#3a2516" stroke-width="4" stroke-linecap="round"/>',
+ thermo:'<rect x="-4" y="-17" width="8" height="26" rx="4" fill="#fff" stroke="#3a2516" stroke-width="2.5"/><circle cy="12" r="6" fill="#e5484d" stroke="#3a2516" stroke-width="2.5"/><path d="M0 -6v14" stroke="#e5484d" stroke-width="3"/>',
+ ticket:'<rect x="-15" y="-11" width="30" height="22" rx="3" fill="#fff" stroke="#3a2516" stroke-width="2.5"/><text y="6" text-anchor="middle" font-family="Noto Sans,sans-serif" font-weight="700" font-size="14" fill="#3a2516">23</text>',
+ pillbag:'<rect x="-12" y="-15" width="24" height="30" rx="3" fill="#fff" stroke="#3a2516" stroke-width="2.5"/><rect x="-7" y="-2" width="14" height="6" rx="3" fill="#ee774f"/><circle cx="-3" cy="9" r="2.5" fill="#7fae4f"/><circle cx="4" cy="9" r="2.5" fill="#7fae4f"/><path d="M-6 -9h12" stroke="#3a2516" stroke-width="2"/>',
+ bubble:'<path d="M-15 -12h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-16l-8 7v-7h-6a4 4 0 0 1-4-4v-14a4 4 0 0 1 4-4z" fill="#fff" stroke="#3a2516" stroke-width="2.5" stroke-linejoin="round"/><circle cx="-7" cy="-1" r="2" fill="#3a2516"/><circle cx="0" cy="-1" r="2" fill="#3a2516"/><circle cx="7" cy="-1" r="2" fill="#3a2516"/>',
+ heart:'<path d="M0 12C-14 2-14-10-6-10c3 0 5 2 6 5 1-3 3-5 6-5 8 0 8 12-6 22z" fill="#f59ab0" stroke="#3a2516" stroke-width="2.5" stroke-linejoin="round"/>',
+ bus:'<rect x="-15" y="-14" width="30" height="25" rx="5" fill="#ffd84a" stroke="#3a2516" stroke-width="2.5"/><rect x="-11" y="-10" width="22" height="9" rx="2" fill="#e9f3ff" stroke="#3a2516" stroke-width="2"/><circle cx="-8" cy="12" r="3.5" fill="#3a2516"/><circle cx="8" cy="12" r="3.5" fill="#3a2516"/>',
+ map:'<path d="M-15 -10l10-4 10 4 10-4v24l-10 4-10-4-10 4z" fill="#e9f5dc" stroke="#3a2516" stroke-width="2.5" stroke-linejoin="round"/><path d="M-5 -14v24M5 -10v24" stroke="#3a2516" stroke-width="1.5"/><path d="M-11 6q7-12 16-4" stroke="#ee774f" stroke-width="2.5" fill="none" stroke-dasharray="3 3"/>',
+ cone:'<path d="M-4 -15h8l8 25h-24z" fill="#ee774f" stroke="#3a2516" stroke-width="2.5" stroke-linejoin="round"/><path d="M-6 -5h12M-9 3h18" stroke="#fff" stroke-width="3"/><rect x="-15" y="10" width="30" height="5" rx="2" fill="#3a2516"/>',
+ train:'<rect x="-13" y="-15" width="26" height="25" rx="6" fill="#fff" stroke="#3a2516" stroke-width="2.5"/><rect x="-9" y="-11" width="18" height="8" rx="2" fill="#9fd0ff" stroke="#3a2516" stroke-width="2"/><circle cx="-6" cy="4" r="2.5" fill="#ee774f"/><circle cx="6" cy="4" r="2.5" fill="#ee774f"/><path d="M-8 10l-5 6M8 10l5 6" stroke="#3a2516" stroke-width="2.5" stroke-linecap="round"/>',
+ pencil:'<path d="M-12 12l3-10 16-16 7 7-16 16z" fill="#ffd84a" stroke="#3a2516" stroke-width="2.5" stroke-linejoin="round"/><path d="M-12 12l3-10 7 7z" fill="#f6e7c8" stroke="#3a2516" stroke-width="2" stroke-linejoin="round"/>'};
+const POSE={day01:'clipboard',day02:'clock',day03:'phone',day04:'letter',day05:'firstaid',day06:'drink',day07:'magnifier',day08:'thermo',day09:'ticket',day10:'pillbag',day11:'bus',day12:'map',day13:'clock',day14:'cone',day15:'train'};
+const arm=d=>`<path d="${d}" fill="none" stroke="${MI}" stroke-width="15" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${MO}" stroke-width="9" stroke-linecap="round"/>`;
+function mascot(pose,o={}){
+ const pr=PROP[pose]||'',wave=pose==='wave';
+ const eye=o.mood==='happy'?`<circle cx="72" cy="80" r="21" fill="#fff" stroke="${MI}" stroke-width="3"/><path d="M60 85q12-15 24 0" fill="none" stroke="${MI}" stroke-width="4.5" stroke-linecap="round"/>`
+  :`<circle cx="72" cy="80" r="21" fill="#fff" stroke="${MI}" stroke-width="3"/><circle cx="72" cy="82" r="11" fill="#4a2a17"/><circle cx="67" cy="77" r="3.5" fill="#fff"/>`;
+ const mouth=o.mood==='oops'?`<path d="M64 112q10-5 20 0" fill="none" stroke="${MI}" stroke-width="2.5" stroke-linecap="round"/><path d="M106 48q7 10 0 15q-7-5 0-15z" fill="#9fd0ff" stroke="${MI}" stroke-width="1.8"/>`
+  :`<path d="M60 110q14 8 28-2" fill="none" stroke="${MI}" stroke-width="2.5" stroke-linecap="round"/><path d="M66 112v6h6v-5M77 112v6h6v-7" fill="#fff" stroke="${MI}" stroke-width="2" stroke-linejoin="round"/>`;
+ const blush=o.mood==='happy'?'<ellipse cx="44" cy="100" rx="7" ry="4" fill="#f59ab0" opacity=".7"/><ellipse cx="100" cy="100" rx="7" ry="4" fill="#f59ab0" opacity=".7"/>':'';
+ return `<svg viewBox="0 0 150 150" class="${o.cls||''}" role="img" aria-label="樂斯屬吉祥物">${o.disc===false?'':'<circle cx="75" cy="77" r="72" fill="#fdf6ec" stroke="#fff" stroke-width="3"/>'}
+ <path d="M28 146C18 108 24 52 66 42c42-9 58 32 54 70-2 18-6 34-8 34z" fill="${MO}" stroke="${MI}" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M70 38q-4-18-24-22q4 20 24 22z" fill="#8fbf5a" stroke="${MI}" stroke-width="2.5" stroke-linejoin="round"/><path d="M68 35q-8-8-16-14" stroke="${MI}" stroke-width="1.6" fill="none"/>
+ <ellipse cx="80" cy="34" rx="8" ry="10" fill="#a8693d" stroke="${MI}" stroke-width="2.5"/><path d="M76 30q4-3 8 0" stroke="${MI}" stroke-width="1.6" fill="none"/>
+ <path d="M36 66q-16-2-22-14q14-4 22 14z" fill="#b9d77a" stroke="${MI}" stroke-width="2.5" stroke-linejoin="round"/>
+ ${eye}${blush}${mouth}
+ ${arm('M34 112q-12 8-8 22')}
+ ${wave?'':`<g transform="translate(130 58)">${pr}</g>`}
+ ${arm(wave?'M112 102q16-10 18-36':'M112 104q14-12 16-34')}
+ ${wave?'<path d="M138 50q8 6 6 16M144 40q12 10 9 26" fill="none" stroke="#ee774f" stroke-width="3" stroke-linecap="round"/>':''}
+ <path d="M128 18l4-8M140 26l7-4M20 32l-6-6" stroke="#ee774f" stroke-width="3" stroke-linecap="round"/>
+ </svg>`;
+}
+const RAND=['bubble','heart','pencil','clipboard','phone','clock'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let PEEKS=new Set();
+const h2=(zh,py,id,t)=>{const p=PEEKS.has(id);return `<h2 class="sec${p?' hasp':''}">${zh}<span class="py">${py}</span>${t?LANGS.map(l=>t[l]?`<span class="tr ${l} h2t">${t[l]}</span>`:'').join(''):''}${p?`<span class="peek">${mascot(pick(RAND),{mood:pick(['happy','','']),disc:false})}</span>`:''}</h2>`};
+let slow=true,D=null,DK='',ANS=[];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+function speak(t,done){
+ try{
+  const s=window.speechSynthesis;if(!s)return;
+  s.cancel();const u=new SpeechSynthesisUtterance(t);
+  u.lang='zh-TW';u.rate=slow?0.75:1;
+  const vs=s.getVoices(),v=vs.find(x=>/zh[-_]TW/i.test(x.lang))||vs.find(x=>/^zh/i.test(x.lang));
+  if(v)u.voice=v;if(done)u.onend=done;s.speak(u);
+ }catch(e){}
+}
+
+function list(){
+ const hd=document.getElementById('hd');hd.className='hd home';
+ const E=Object.entries(DAYS);
+ hd.innerHTML=`<div><h1 style="margin-top:6px">中文微學習</h1><span class="py">Zhōngwén wēi xuéxí</span>
+  <p class="intro">每天 5–10 分鐘，學一句實習和生活中用得到的中文。<span class="py">Měitiān wǔ dào shí fēnzhōng, xué yī jù shíxí hé shēnghuó zhōng yòng de dào de Zhōngwén.</span>${tr({id:'Setiap hari 5–10 menit, belajar bahasa Mandarin yang berguna untuk magang dan kehidupan sehari-hari.',vi:'Mỗi ngày 5–10 phút, học tiếng Trung dùng được khi thực tập và trong cuộc sống.',th:'วันละ 5–10 นาที เรียนภาษาจีนที่ใช้ได้จริงในการฝึกงานและชีวิตประจำวัน',en:'5–10 minutes a day: Chinese you can use at your internship and in daily life.'})}</p></div>
+  <img class="badge" src="badge.webp" alt="樂斯屬吉祥物">`;
+ const G=[['實習工作','shíxí gōngzuò',1,5,{id:'Pekerjaan magang',vi:'Công việc thực tập',th:'งานฝึกงาน',en:'Internship work'}],['飲食與醫療','yǐnshí yǔ yīliáo',6,10,{id:'Makanan dan kesehatan',vi:'Ăn uống và y tế',th:'อาหารและการแพทย์',en:'Food and health'}],['交通','jiāotōng',11,15,{id:'Transportasi',vi:'Giao thông',th:'การเดินทาง',en:'Transportation'}],['綜合複習','zònghé fùxí',16,16,{id:'Ulasan',vi:'Ôn tập tổng hợp',th:'ทบทวนรวม',en:'Review'}]];
+ PEEKS=new Set([pick(['g0','g1'])]);
+ document.getElementById('main').innerHTML=G.map(([zh,py,a,b,t],gi)=>{const ds=E.filter(([k,d])=>+d.n>=a&&+d.n<=b);return ds.length?h2(zh,py,'g'+gi,t)+'<div class="list">'+ds.map(([k,d])=>`<div class="card"><a href="#${k}"><span class="no">Day<b>${d.n}</b></span><span><span class="tt">${d.title}</span>${tr({py:d.tpy,...(TT[k]||{})})}</span></a><button class="share" data-share="${k}" aria-label="Day ${d.n} 的 LINE 訊息"><svg viewBox="-22 -22 44 44" aria-hidden="true">${PROP[POSE[k]]||''}</svg><small>LINE</small></button></div>`).join('')+'</div>':''}).join('');
+ document.title='中文微學習';window.scrollTo(0,0);
+}
+
+function render(k){
+ D=DAYS[k];DK=k;if(!D)return list();
+ ANS=D.questions.map(()=>null);
+ document.title=`Day ${D.n} ${D.title}｜中文微學習`;
+ const ids=['v','n','d','p','q'].filter(x=>x!=='n'||D.notice);
+ PEEKS=new Set([...ids].sort(()=>Math.random()-.5).slice(0,2));
+ const hd=document.getElementById('hd');hd.className='hd';
+ hd.innerHTML=`<div><span class="logo"><img src="logo.png" alt="樂斯屬 Let's ECHO"></span><br><a class="back" href="#">← 全部天數 quánbù tiānshù</a><br><span class="day">Day ${D.n}</span><h1>${D.title}</h1>${tr({py:D.tpy,...(TT[k]||{})})}
+  <div class="goal"><b>今天的目標</b> <small class="lp">jīntiān de mùbiāo</small>　${D.goal.zh}${tr(D.goal)}</div></div>${mascot(POSE[k],{cls:'mas'})}`;
+ let m='';
+ m+=h2('今天的重點詞彙','jīntiān de zhòngdiǎn cíhuì','v')+`<div class="vocab">${D.vocab.map(v=>`<div><b>${v.zh}</b>${tr(v)}${say(v.zh)}</div>`).join('')}</div>`;
+ if(D.notice)m+=h2(D.notice.h.zh,D.notice.h.py,'n')+`<div class="notice"><h3>${D.notice.title.zh}<span class="py">${D.notice.title.py}</span></h3><ol>${D.notice.items.map(r=>`<li>${r.zh} ${say(r.zh)}${tr(r)}</li>`).join('')}</ol></div>`;
+ m+=h2(D.dlgTitle.zh,D.dlgTitle.py,'d')+`<div class="chat">${D.dialog.map((d,i)=>{const w=d.w||(d.r==='b'?'主管':'我');return `<div class="ln ${d.r}" id="ln${i}"><span class="av" aria-hidden="true">${w[0]}</span><div class="bw"><span class="nm">${w} <span class="lp">${NPY[w]||''}</span></span><div class="bub">${d.zh}${tr(d)}</div></div>${say(d.zh)}</div>`}).join('')}</div><button class="playall" id="playall">▶ 播放整段對話<span>bōfàng zhěng duàn duìhuà</span></button>`;
+ m+=h2('今天的句型','jīntiān de jùxíng','p')+`<div class="pats">${D.patterns.map(p=>`<div class="pat"><small>${p.label}　${p.lpy}</small><b>${p.zh}</b>${tr(p)}</div>`).join('')}</div>`;
+ m+=h2('練習','liànxí','q')+D.questions.map((q,i)=>`<div class="q" data-q="${i}"><span class="qh">第 ${i+1} 題 <small class="lp">dì ${i+1} tí</small></span><div class="qt">${q.t.zh}${tr(q.t)}</div>${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o[0]}<span class="py">${o[1]}</span></button>`).join('')}<div class="fb"></div></div>`).join('');
+ if(D.writing){const w=D.writing;m+=`<div class="q"><span class="qh">第 ${D.questions.length+1} 題・寫寫看 <small class="lp">dì ${D.questions.length+1} tí, xiě xiě kàn</small></span><div class="qt">${w.t.zh}${tr(w.t)}</div><div>${w.scene.zh}${tr(w.scene)}</div><textarea aria-label="寫下你的句子"></textarea><button class="btn2" id="ref">看參考答案<span>kàn cānkǎo dá'àn</span></button><div class="ref" id="reffb">${w.ref.zh} ${say(w.ref.zh,'參考答案')}<span class="py">${w.ref.py}</span>寫完也可以大聲說一次。<span class="py">Xiě wán yě kěyǐ dàshēng shuō yī cì.</span></div></div>`}
+ m+=`<section class="end"><div><h2>今天完成了！</h2><span class="py">Jīntiān wánchéng le!</span>
+  <p>最後，填寫今天的回饋，表單裡請選「Day ${D.n}」。<span class="py">Zuìhòu, tiánxiě jīntiān de huíkuì, biǎodān lǐ qǐng xuǎn "Day ${D.n}".</span>${tr({id:`Terakhir, isi umpan balik hari ini. Di formulir, pilih "Day ${D.n}".`,vi:`Cuối cùng, hãy điền phản hồi hôm nay. Trong biểu mẫu, chọn "Day ${D.n}".`,th:`สุดท้าย กรอกแบบสอบถามวันนี้ ในแบบฟอร์มให้เลือก "Day ${D.n}"`,en:`Finally, fill in today's feedback. In the form, choose "Day ${D.n}".`})}</p></div>
+  ${mascot('wave',{mood:'happy',cls:'mas'})}
+  <a class="go" id="go" href="${FORM}" target="_blank" rel="noopener">打開回饋表單<span>dǎkāi huíkuì biǎodān</span></a></section>`;
+ document.getElementById('main').innerHTML=m;
+ window.scrollTo(0,0);
+}
+
+function route(){const k=(location.hash||'').slice(1).toLowerCase();k&&DAYS[k]?render(k):list()}
+
+{const s=store.get('mw-lang',null);if(Array.isArray(s)){document.body.className='';s.forEach(c=>document.body.classList.add(c))}}
+document.querySelectorAll('.chip[data-t]').forEach(c=>c.setAttribute('aria-pressed',document.body.classList.contains(c.dataset.t)));
+
+const BASE0=(/^https?:$/.test(location.protocol)&&!/claude/i.test(location.hostname))?location.origin+location.pathname:'https://claude.ai/artifact/WF9NfDnm3gkqEBSiNQGkzH';
+const MT={start:{zh:'👉 點連結開始學習：',py:'Diǎn liánjié kāishǐ xuéxí:',id:'Klik tautan untuk mulai belajar:',vi:'Bấm vào liên kết để bắt đầu học:',th:'กดลิงก์เพื่อเริ่มเรียน:',en:'Tap the link to start:'},
+ dl:{zh:'⏰ 今天 23:59 前完成喔！',py:'Jīntiān èrshísān diǎn wǔshíjiǔ fēn qián wánchéng o!',id:'Selesaikan sebelum pukul 23.59 hari ini!',vi:'Hoàn thành trước 23:59 hôm nay nhé!',th:'ทำให้เสร็จก่อน 23:59 วันนี้นะ!',en:'Finish by 23:59 today!'}};
+let SK='';
+const NPY={'主管':'zhǔguǎn','我':'wǒ','店員':'diànyuán','老闆':'lǎobǎn','醫生':'yīshēng','櫃台':'guìtái','藥師':'yàoshī','司機':'sījī','路人':'lùrén','室友':'shìyǒu','售票員':'shòupiàoyuán'};
+const dayUrl=k=>`${BASE0}#${k}`;
+function lines(o,ls){return [o.zh,o.py,...ls.map(l=>o[l]).filter(Boolean)]}
+function buildMsg(){
+ const d=DAYS[SK],ls=store.get('mw-mls',[]),dl=store.get('mw-mdl',true),url=dayUrl(SK);
+ const fb={zh:`✍️ 學完記得填回饋表單，選「Day ${d.n}」。`,py:`Xué wán jìdé tián huíkuì biǎodān, xuǎn "Day ${d.n}".`,id:`Setelah belajar, isi formulir umpan balik dan pilih "Day ${d.n}".`,vi:`Học xong nhớ điền biểu mẫu phản hồi, chọn "Day ${d.n}".`,th:`เรียนจบแล้วอย่าลืมกรอกแบบฟอร์ม เลือก "Day ${d.n}"`,en:`After the lesson, fill in the feedback form and choose "Day ${d.n}".`};
+ const out=[`【中文微學習 Day ${d.n}】${d.title}`,`Zhōngwén wēi xuéxí Day ${d.n}: ${d.tpy}`,...ls.map(l=>(TT[SK]||{})[l]).filter(Boolean),'',
+  ...lines({...d.goal,zh:'今天的目標：'+d.goal.zh,py:'Jīntiān de mùbiāo: '+d.goal.py},ls),'',
+  ...lines(MT.start,ls),url,''];
+ if(dl)out.push(...lines(MT.dl,ls),'');
+ out.push(...lines(fb,ls));
+ document.getElementById('mtext').value=out.join('\n');
+ document.getElementById('mstat').textContent='';
+}
+function openShare(k){
+ SK=k;const d=DAYS[k],ls=store.get('mw-mls',[]);
+ document.getElementById('mtitle').textContent=`Day ${d.n}　${d.title}｜LINE 訊息`;
+ document.querySelectorAll('#mls [data-ml]').forEach(b=>b.setAttribute('aria-pressed',ls.includes(b.dataset.ml)));
+ document.getElementById('mdl').setAttribute('aria-pressed',store.get('mw-mdl',true));
+ document.getElementById('murl').textContent=dayUrl(k);
+ buildMsg();
+ const m=document.getElementById('modal');m.hidden=false;document.getElementById('mcopy').focus();
+}
+function closeShare(){document.getElementById('modal').hidden=true;const b=document.querySelector(`[data-share="${SK}"]`);if(b)b.focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('modal').hidden)closeShare()});
+document.addEventListener('click',e=>{
+ if(e.target.id==='modal'){closeShare();return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.share){openShare(b.dataset.share);return}
+ if(b.dataset.ml){const ls=store.get('mw-mls',[]),l=b.dataset.ml,n=ls.includes(l)?ls.filter(x=>x!==l):[...ls,l];store.set('mw-mls',n);b.setAttribute('aria-pressed',n.includes(l));buildMsg();return}
+ if(b.id==='mdl'){const v=!store.get('mw-mdl',true);store.set('mw-mdl',v);b.setAttribute('aria-pressed',v);buildMsg();return}
+ if(b.id==='mclose'){closeShare();return}
+ if(b.id==='mcopyurl'){const st=document.getElementById('mstat'),u=dayUrl(SK);try{navigator.clipboard.writeText(u).then(()=>{st.textContent='已複製網址！'},()=>{st.textContent='請長按網址自行複製'})}catch(err){st.textContent='請長按網址自行複製'}return}
+ if(b.id==='mcopy'){const t=document.getElementById('mtext'),st=document.getElementById('mstat');const ok=()=>{st.textContent='已複製！'};
+  const fall=()=>{try{t.focus();t.select();document.execCommand('copy');ok()}catch(err){st.textContent='請長按文字自行複製'}};
+  try{navigator.clipboard.writeText(t.value).then(ok,fall)}catch(err){fall()}return}
+ if(b.dataset.say){speak(b.dataset.say);return}
+ if(b.dataset.t){document.body.classList.toggle(b.dataset.t);b.setAttribute('aria-pressed',document.body.classList.contains(b.dataset.t));store.set('mw-lang',[...document.body.classList]);return}
+ if(b.id==='slow'){slow=!slow;b.setAttribute('aria-pressed',slow);return}
+ if(b.id==='ref'){document.getElementById('reffb').classList.add('show');return}
+ if(b.id==='playall'){let i=0;const step=()=>{document.querySelectorAll('.ln').forEach(x=>x.classList.remove('on'));if(i>=D.dialog.length)return;document.getElementById('ln'+i).classList.add('on');speak(D.dialog[i].zh,()=>{i++;setTimeout(step,350)})};step();return}
+ if(b.classList.contains('opt')){
+  const box=b.closest('.q'),qi=+box.dataset.q,q=D.questions[qi],j=+b.dataset.j,ok=j===q.a;
+  if(ANS[qi]!=null)return;ANS[qi]=j;
+  box.querySelectorAll('.opt').forEach(o=>o.disabled=true);
+  b.classList.add(ok?'ok':'no');
+  if(!ok)box.querySelector(`.opt[data-j="${q.a}"]`).classList.add('ok');
+  const fb=box.querySelector('.fb');
+  fb.innerHTML=mascot(ok?'heart':'bubble',{mood:ok?'happy':'oops',disc:false})+'<div>'+(ok?'<b style="color:var(--ok)">答對了！</b><span class="py">Dá duì le!</span>':'<b style="color:var(--bad)">沒關係，再看一次：</b><span class="py">Méi guānxi, zài kàn yī cì:</span>')+q.e.zh+`<span class="py">${q.e.py}</span></div>`;
+  fb.classList.add('show');
+ }
+});
+window.addEventListener('hashchange',route);
+try{speechSynthesis.getVoices()}catch(e){}
+route();
+}
+</script>
+</body>
+</html>

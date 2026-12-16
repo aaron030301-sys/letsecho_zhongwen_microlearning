@@ -132,6 +132,13 @@ h2.sec.hasp{padding-inline-end:76px}
 .fb svg{width:64px;height:auto}
 textarea{width:100%;min-height:96px;font-family:inherit;font-size:16px;line-height:32px;padding:0 12px;border-radius:12px;border:2px solid var(--line);color:var(--ink);margin-top:10px;background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-attachment:local}
 .btn2{min-height:44px;padding:4px 16px;border-radius:var(--sk);border:2px solid var(--ink);background:transparent;margin-top:8px}
+.wbtns{display:flex;flex-wrap:wrap;gap:8px}
+.btn2.wdone{background:var(--or);border-color:var(--ink);color:#2b1a0e;font-weight:700}
+.btn2.wdone span{color:#5a3418}
+.btn2:disabled{opacity:.75;cursor:default}
+textarea[readonly]{border-color:var(--ok);background-color:var(--okS)}
+.wmsg:empty{display:none}.wmsg{margin-top:10px;padding:10px 12px;border-radius:12px;font-weight:700;display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;animation:pop .35s ease-out}
+.wmsg svg{width:56px;height:auto}.wmsg.ok{background:var(--okS);color:var(--ok)}.wmsg.err{background:var(--badS);color:var(--bad);display:block}
 .btn2 span{font:13px "Noto Sans",sans-serif;color:var(--mute);margin-inline-start:6px}
 .ref{display:none;margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--note)}
 .ref.show{display:block;animation:pop .35s ease-out}
@@ -787,7 +794,7 @@ function render(k){
  m+=h2(D.dlgTitle.zh,D.dlgTitle.py,'d')+`<div class="chat">${D.dialog.map((d,i)=>{const w=d.w||(d.r==='b'?'主管':'我');return `<div class="ln ${d.r}" id="ln${i}"><span class="av" aria-hidden="true">${w[0]}</span><div class="bw"><span class="nm">${w} <span class="lp">${NPY[w]||''}</span></span><div class="bub">${d.zh}${tr(d)}</div></div>${say(d.zh)}</div>`}).join('')}</div><button class="playall" id="playall">▶ 播放整段對話<span>bōfàng zhěng duàn duìhuà</span></button>`;
  m+=h2('今天的句型','jīntiān de jùxíng','p')+`<div class="pats">${D.patterns.map(p=>`<div class="pat"><small>${p.label}　${p.lpy}</small><b>${p.zh}</b>${tr(p)}</div>`).join('')}</div>`;
  m+=h2('練習','liànxí','q')+D.questions.map((q,i)=>`<div class="q" data-q="${i}"><span class="qh">第 ${i+1} 題 <small class="lp">dì ${i+1} tí</small></span><div class="qt">${q.t.zh}${tr(q.t)}</div>${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o[0]}<span class="py">${o[1]}</span></button>`).join('')}<div class="fb"></div></div>`).join('');
- if(D.writing){const w=D.writing;m+=`<div class="q"><span class="qh">第 ${D.questions.length+1} 題・寫寫看 <small class="lp">dì ${D.questions.length+1} tí, xiě xiě kàn</small></span><div class="qt">${w.t.zh}${tr(w.t)}</div><div>${w.scene.zh}${tr(w.scene)}</div><textarea aria-label="寫下你的句子"></textarea><button class="btn2" id="ref">看參考答案<span>kàn cānkǎo dá'àn</span></button><div class="ref" id="reffb">${w.ref.zh} ${say(w.ref.zh,'參考答案')}<span class="py">${w.ref.py}</span>寫完也可以大聲說一次。<span class="py">Xiě wán yě kěyǐ dàshēng shuō yī cì.</span></div></div>`}
+ if(D.writing){const w=D.writing;m+=`<div class="q"><span class="qh">第 ${D.questions.length+1} 題・寫寫看 <small class="lp">dì ${D.questions.length+1} tí, xiě xiě kàn</small></span><div class="qt">${w.t.zh}${tr(w.t)}</div><div>${w.scene.zh}${tr(w.scene)}</div><textarea aria-label="寫下你的句子" id="wta"></textarea><div class="wbtns"><button class="btn2 wdone" id="wdone">完成<span>wánchéng</span></button><button class="btn2" id="wedit" hidden>再改一下<span>zài gǎi yīxià</span></button><button class="btn2" id="ref">看參考答案<span>kàn cānkǎo dá'àn</span></button></div><div class="wmsg" id="wmsg" role="status"></div><div class="ref" id="reffb">${w.ref.zh} ${say(w.ref.zh,'參考答案')}<span class="py">${w.ref.py}</span>寫完也可以大聲說一次。<span class="py">Xiě wán yě kěyǐ dàshēng shuō yī cì.</span></div></div>`}
  m+=`<section class="end"><div><h2>今天完成了！</h2><span class="py">Jīntiān wánchéng le!</span>
   ${CAN_POST?`<p>最後，填名字、選今天的難度，再按送出。你的答案會一起送出。<span class="py">Zuìhòu, tián míngzi, xuǎn jīntiān de nándù, zài àn sòngchū. Nǐ de dá'àn huì yīqǐ sòngchū.</span>${tr({id:'Terakhir, isi nama, pilih tingkat kesulitan hari ini, lalu kirim. Jawabanmu ikut terkirim.',vi:'Cuối cùng, điền tên, chọn mức độ khó hôm nay rồi bấm gửi. Câu trả lời của bạn sẽ được gửi cùng.',th:'สุดท้าย กรอกชื่อ เลือกระดับความยากของวันนี้ แล้วกดส่ง คำตอบของคุณจะถูกส่งไปด้วย',en:"Finally, enter your name, choose today's difficulty and submit. Your answers are sent too."})}</p>`
   :`<p>最後，打開回饋表單，填名字、選難度，再按送出。你的答案會自動帶入。<span class="py">Zuìhòu, dǎkāi huíkuì biǎodān, tián míngzi, xuǎn nándù, zài àn sòngchū. Nǐ de dá'àn huì zìdòng dàirù.</span>${tr({id:'Terakhir, buka formulir umpan balik, isi nama, pilih tingkat kesulitan, lalu kirim. Jawabanmu akan terisi otomatis.',vi:'Cuối cùng, mở biểu mẫu phản hồi, điền tên, chọn mức độ khó rồi bấm gửi. Câu trả lời của bạn sẽ được điền tự động.',th:'สุดท้าย เปิดแบบฟอร์ม กรอกชื่อ เลือกระดับความยาก แล้วกดส่ง คำตอบของคุณจะถูกกรอกให้อัตโนมัติ',en:'Finally, open the feedback form, enter your name, choose the difficulty and submit. Your answers are filled in automatically.'})}</p>`}</div>
@@ -896,6 +903,12 @@ document.addEventListener('click',e=>{
  if(b.dataset.lang!==undefined&&b.getAttribute('role')==='radio'){setLang(b.dataset.lang);saveLang();return}
  if(b.id==='slow'){slow=!slow;b.setAttribute('aria-pressed',slow);return}
  if(b.id==='ref'){document.getElementById('reffb').classList.add('show');return}
+ if(b.id==='wdone'){const t=document.getElementById('wta'),m=document.getElementById('wmsg');
+  if(!t.value.trim()){m.className='wmsg err';m.innerHTML='先寫一句，再按完成。<span class="py">Xiān xiě yī jù, zài àn wánchéng.</span>';t.focus();return}
+  t.readOnly=true;b.disabled=true;b.innerHTML='已完成 ✓<span>yǐ wánchéng</span>';document.getElementById('wedit').hidden=false;document.getElementById('ref').hidden=true;
+  document.getElementById('reffb').classList.add('show');
+  m.className='wmsg ok';m.innerHTML=mascot('pencil',{mood:'happy',disc:false})+`<div>寫好了！跟參考答案比比看。${CAN_POST?'你的句子會和回饋一起送出。':''}<span class="py">Xiě hǎo le! Gēn cānkǎo dá'àn bǐ bǐ kàn.${CAN_POST?' Nǐ de jùzi huì hé huíkuì yīqǐ sòngchū.':''}</span></div>`;return}
+ if(b.id==='wedit'){const t=document.getElementById('wta'),d=document.getElementById('wdone');t.readOnly=false;t.focus();d.disabled=false;d.innerHTML='完成<span>wánchéng</span>';b.hidden=true;document.getElementById('wmsg').className='wmsg';document.getElementById('wmsg').innerHTML='';return}
  if(b.id==='playall'){let i=0;const step=()=>{document.querySelectorAll('.ln').forEach(x=>x.classList.remove('on'));if(i>=D.dialog.length)return;document.getElementById('ln'+i).classList.add('on');speak(D.dialog[i].zh,()=>{i++;setTimeout(step,350)})};step();return}
  if(b.classList.contains('opt')){
   const box=b.closest('.q'),qi=+box.dataset.q,q=D.questions[qi],j=+b.dataset.j,ok=j===q.a;

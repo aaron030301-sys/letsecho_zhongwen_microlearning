@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>中文微學習</title>
-<meta name="claude:search" content="A mobile-first daily Chinese micro-lesson site for workplace and daily-life Chinese, one lesson per day reached by a day link. Each lesson has key words, a chat-style dialogue with audio, sticky-note sentence patterns and self-check questions with mascot reactions, with toggles for pinyin, Indonesian, Vietnamese, Thai and English, and ends with a link to a daily feedback form. The home list lets a teacher open a ready-to-copy LINE message for each day in chosen languages. Warm hand-drawn look on cream paper with soft orange, the association logo and a one-eyed orange mascot.">
+<meta name="claude:search" content="A mobile-first daily Chinese micro-lesson site for workplace and daily-life Chinese, one lesson per day reached by a day link. Each lesson has key words, a chat-style dialogue with audio, sticky-note sentence patterns and self-check questions with mascot reactions, with toggles for pinyin, Indonesian, Vietnamese, Thai and English, and ends with a link to a daily feedback form. A separate admin view lets a teacher copy a ready-made LINE message for each day in chosen languages. Warm hand-drawn look on cream paper with soft orange, the association logo and a one-eyed orange mascot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500&family=Noto+Sans+Thai:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500&family=Noto+Sans+Thai:wght@400;500&display=swap"></noscript>
@@ -51,16 +51,24 @@ h1{font:700 36px/1.15 var(--hand);margin:8px 0 2px;color:var(--ink)}
 .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(6px);border-bottom:2px dashed var(--line)}
 .bar div{max-width:680px;margin:0 auto;padding:8px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .chip{min-height:40px;padding:0 14px;border-radius:var(--sk);border:2px solid var(--line);background:var(--paper);font-size:15px}
+.seg{display:contents}.sep{width:2px;height:28px;background:var(--line);margin:0 2px}
+.lbl{font-size:14px;color:var(--ink2);font-weight:700}.lbl small{font:12px "Noto Sans",sans-serif;color:var(--mute);font-weight:400}
+.chip[aria-checked=true]{background:var(--or);color:#2b1a0e;border-color:var(--or)}
 .chip small{font:12px "Noto Sans",sans-serif;opacity:.8}
 .chip[aria-pressed=true]{background:var(--or);color:#2b1a0e;border-color:var(--or)}
 </style>
 <nav class="bar" aria-label="顯示設定"><div>
  <button class="chip" data-t="s-py" aria-pressed="true">拼音 <small>pīnyīn</small></button>
- <button class="chip" data-t="s-id" aria-pressed="false">Indonesia</button>
- <button class="chip" data-t="s-vi" aria-pressed="false">Tiếng Việt</button>
- <button class="chip" data-t="s-th" aria-pressed="false">ไทย</button>
- <button class="chip" data-t="s-en" aria-pressed="false">English</button>
  <button class="chip" id="slow" aria-pressed="true">慢速語音 <small>mànsù yǔyīn</small></button>
+ <span class="sep" aria-hidden="true"></span>
+ <span class="lbl" id="trlbl">翻譯 <small>fānyì</small></span>
+ <span class="seg" role="radiogroup" aria-labelledby="trlbl">
+  <button class="chip" data-lang="" role="radio" aria-checked="true">無 <small>wú</small></button>
+  <button class="chip" data-lang="id" role="radio" aria-checked="false">Indonesia</button>
+  <button class="chip" data-lang="vi" role="radio" aria-checked="false">Tiếng Việt</button>
+  <button class="chip" data-lang="th" role="radio" aria-checked="false">ไทย</button>
+  <button class="chip" data-lang="en" role="radio" aria-checked="false">English</button>
+ </span>
 </div></nav>
 
 <style>
@@ -133,6 +141,18 @@ textarea{width:100%;min-height:96px;font-family:inherit;font-size:16px;line-heig
 .go{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;border-radius:var(--sk);background:var(--or);color:#2b1a0e;font:700 20px var(--hand);text-decoration:none;padding:8px;border:2px solid var(--ink)}
 .go span{font:14px "Noto Sans",sans-serif}
 .end svg{width:110px;height:auto}
+.fbf{grid-column:1/-1;display:grid;gap:8px;background:var(--paper);border-radius:18px;padding:14px;border:2px solid var(--line)}
+.fbf label,.lab2{font-weight:700}
+.fbf input{font-size:17px;font-family:inherit;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.dfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.dfs button{min-height:56px;padding:8px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:16px;font-weight:700;text-align:center}
+.dfs button .py,.dfs button .tr{font-weight:400;font-size:12px}
+.dfs button[aria-checked=true]{border-color:var(--or);background:var(--orS)}
+.fbf .go{margin-top:6px;width:100%;cursor:pointer}
+.fbf .go:disabled{opacity:.6;cursor:default}
+.fmsg:empty{display:none}.fmsg{padding:10px 12px;border-radius:12px;font-weight:700}
+.fmsg.ok{background:var(--okS);color:var(--ok)}.fmsg.err{background:var(--badS);color:var(--bad)}
+.fmsg a{color:inherit}
 </style>
 
 <style>
@@ -146,6 +166,7 @@ textarea{width:100%;min-height:96px;font-family:inherit;font-size:16px;line-heig
 .list .py{font-weight:400}
 .share{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);width:60px;min-height:60px;border:2px dashed var(--or);border-radius:16px;background:var(--orS);display:grid;justify-items:center;align-content:center;gap:1px;padding:4px 0}
 .share:hover{background:var(--or)}
+.ico{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);pointer-events:none}.ico svg{width:44px;height:44px;background:#fdf6ec;border-radius:50%;padding:3px;display:block}
 .share svg{width:38px;height:38px;background:#fdf6ec;border-radius:50%;padding:3px}
 .share small{font:700 10px "Noto Sans",sans-serif;color:var(--orD)}.share:hover small{color:#2b1a0e}
 .modal{position:fixed;inset:0;z-index:20;background:rgba(40,25,15,.45);display:grid;place-items:center;padding:16px}
@@ -179,6 +200,12 @@ textarea{width:100%;min-height:96px;font-family:inherit;font-size:16px;line-heig
 <script>
 {
 const FORM='https://forms.gle/FA44iBWfFmcVo9ZD8';
+const FORM_PRE='https://docs.google.com/forms/d/e/1FAIpQLSdj2o1VvAziC6mM2DHN13ud1LT622q4mqSzk2axiEbOsHM6Ig/viewform';
+const FE={name:'entry.1809180811',day:'entry.2047597442',diff:'entry.1721472158',q1:'entry.785189244',q2:'entry.489775240',w:'entry.1816243916'};
+const FORM_POST=FORM_PRE.replace(/viewform$/,'formResponse');
+const CAN_POST=/^https?:$/.test(location.protocol)&&!/claude/i.test(location.hostname);
+const DIFF=[['太簡單','tài jiǎndān','Too easy','ง่ายเกินไป','Quá dễ','Terlalu mudah'],['有點簡單','yǒu diǎn jiǎndān','A bit easy','ค่อนข้างง่าย','Hơi dễ','Agak mudah'],['剛剛好','gānggāng hǎo','Just right','พอดี','Vừa sức','Pas'],['有點難','yǒu diǎn nán','A bit hard','ค่อนข้างยาก','Hơi khó','Agak sulit'],['太難','tài nán','Too hard','ยากเกินไป','Quá khó','Terlalu sulit']];
+const diffVal=d=>`${d[0]} ${d[1]}｜${d[2]}｜${d[3]}｜${d[4]}｜${d[5]}`;
 const DAYS={
  day01:{n:'01',title:'確認工作順序與細節',tpy:'quèrèn gōngzuò shùnxù yǔ xìjié',
   goal:{zh:'主管一次交代好幾件事時，能確認順序，並問清楚數量和地點。',py:'Zhǔguǎn yī cì jiāodài hǎo jǐ jiàn shì shí, néng quèrèn shùnxù, bìng wèn qīngchǔ shùliàng hé dìdiǎn.',id:'Saat supervisor memberi beberapa tugas sekaligus, bisa memastikan urutannya dan menanyakan jumlah serta tempatnya.',vi:'Khi quản lý giao nhiều việc cùng lúc, có thể xác nhận thứ tự và hỏi rõ số lượng, địa điểm.',th:'เมื่อหัวหน้าสั่งงานหลายอย่างพร้อมกัน สามารถยืนยันลำดับและถามจำนวนกับสถานที่ให้ชัดเจนได้',en:'When your supervisor gives several tasks at once, confirm the order and ask about quantity and place.'},
@@ -729,7 +756,7 @@ function speak(t,done){
  }catch(e){}
 }
 
-function list(){
+function list(admin){
  const hd=document.getElementById('hd');hd.className='hd home';
  const E=Object.entries(DAYS);
  hd.innerHTML=`<div><h1 style="margin-top:6px">中文微學習</h1><span class="py">Zhōngwén wēi xuéxí</span>
@@ -737,8 +764,12 @@ function list(){
   <img class="badge" src="badge.webp" alt="樂斯屬吉祥物">`;
  const G=[['實習工作','shíxí gōngzuò',1,5,{id:'Pekerjaan magang',vi:'Công việc thực tập',th:'งานฝึกงาน',en:'Internship work'}],['飲食與醫療','yǐnshí yǔ yīliáo',6,10,{id:'Makanan dan kesehatan',vi:'Ăn uống và y tế',th:'อาหารและการแพทย์',en:'Food and health'}],['交通','jiāotōng',11,15,{id:'Transportasi',vi:'Giao thông',th:'การเดินทาง',en:'Transportation'}],['綜合複習','zònghé fùxí',16,16,{id:'Ulasan',vi:'Ôn tập tổng hợp',th:'ทบทวนรวม',en:'Review'}]];
  PEEKS=new Set([pick(['g0','g1'])]);
- document.getElementById('main').innerHTML=G.map(([zh,py,a,b,t],gi)=>{const ds=E.filter(([k,d])=>+d.n>=a&&+d.n<=b);return ds.length?h2(zh,py,'g'+gi,t)+'<div class="list">'+ds.map(([k,d])=>`<div class="card"><a href="#${k}"><span class="no">Day<b>${d.n}</b></span><span><span class="tt">${d.title}</span>${tr({py:d.tpy,...(TT[k]||{})})}</span></a><button class="share" data-share="${k}" aria-label="Day ${d.n} 的 LINE 訊息"><svg viewBox="-22 -22 44 44" aria-hidden="true">${PROP[POSE[k]]||''}</svg><small>LINE</small></button></div>`).join('')+'</div>':''}).join('');
- document.title='中文微學習';window.scrollTo(0,0);
+ document.getElementById('main').innerHTML=G.map(([zh,py,a,b,t],gi)=>{const ds=E.filter(([k,d])=>+d.n>=a&&+d.n<=b);return ds.length?h2(zh,py,'g'+gi,t)+'<div class="list">'+ds.map(([k,d])=>`<div class="card"><a href="#${k}"><span class="no">Day<b>${d.n}</b></span><span><span class="tt">${d.title}</span>${tr({py:d.tpy,...(TT[k]||{})})}</span></a>${admin?`<button class="share" data-share="${k}" aria-label="Day ${d.n} 的 LINE 訊息"><svg viewBox="-22 -22 44 44" aria-hidden="true">${PROP[POSE[k]]||''}</svg><small>LINE</small></button>`:`<span class="ico" aria-hidden="true"><svg viewBox="-22 -22 44 44">${PROP[POSE[k]]||''}</svg></span>`}</div>`).join('')+'</div>':''}).join('');
+ if(admin){
+  hd.innerHTML=`<div><span class="logo"><img src="logo.png" alt="樂斯屬 Let's ECHO"></span><h1 style="margin-top:12px">管理頁</h1><p class="intro">給老師使用：點每一天右邊的「LINE」，複製要傳給學生的訊息。學生首頁不會顯示這些按鈕。</p><a class="back" href="#">← 回到學生首頁</a></div><img class="badge" src="badge.webp" alt="">`;
+  document.title='管理頁｜中文微學習';
+ }else document.title='中文微學習';
+ window.scrollTo(0,0);
 }
 
 function render(k){
@@ -758,16 +789,64 @@ function render(k){
  m+=h2('練習','liànxí','q')+D.questions.map((q,i)=>`<div class="q" data-q="${i}"><span class="qh">第 ${i+1} 題 <small class="lp">dì ${i+1} tí</small></span><div class="qt">${q.t.zh}${tr(q.t)}</div>${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o[0]}<span class="py">${o[1]}</span></button>`).join('')}<div class="fb"></div></div>`).join('');
  if(D.writing){const w=D.writing;m+=`<div class="q"><span class="qh">第 ${D.questions.length+1} 題・寫寫看 <small class="lp">dì ${D.questions.length+1} tí, xiě xiě kàn</small></span><div class="qt">${w.t.zh}${tr(w.t)}</div><div>${w.scene.zh}${tr(w.scene)}</div><textarea aria-label="寫下你的句子"></textarea><button class="btn2" id="ref">看參考答案<span>kàn cānkǎo dá'àn</span></button><div class="ref" id="reffb">${w.ref.zh} ${say(w.ref.zh,'參考答案')}<span class="py">${w.ref.py}</span>寫完也可以大聲說一次。<span class="py">Xiě wán yě kěyǐ dàshēng shuō yī cì.</span></div></div>`}
  m+=`<section class="end"><div><h2>今天完成了！</h2><span class="py">Jīntiān wánchéng le!</span>
-  <p>最後，填寫今天的回饋，表單裡請選「Day ${D.n}」。<span class="py">Zuìhòu, tiánxiě jīntiān de huíkuì, biǎodān lǐ qǐng xuǎn "Day ${D.n}".</span>${tr({id:`Terakhir, isi umpan balik hari ini. Di formulir, pilih "Day ${D.n}".`,vi:`Cuối cùng, hãy điền phản hồi hôm nay. Trong biểu mẫu, chọn "Day ${D.n}".`,th:`สุดท้าย กรอกแบบสอบถามวันนี้ ในแบบฟอร์มให้เลือก "Day ${D.n}"`,en:`Finally, fill in today's feedback. In the form, choose "Day ${D.n}".`})}</p></div>
+  ${CAN_POST?`<p>最後，填名字、選今天的難度，再按送出。你的答案會一起送出。<span class="py">Zuìhòu, tián míngzi, xuǎn jīntiān de nándù, zài àn sòngchū. Nǐ de dá'àn huì yīqǐ sòngchū.</span>${tr({id:'Terakhir, isi nama, pilih tingkat kesulitan hari ini, lalu kirim. Jawabanmu ikut terkirim.',vi:'Cuối cùng, điền tên, chọn mức độ khó hôm nay rồi bấm gửi. Câu trả lời của bạn sẽ được gửi cùng.',th:'สุดท้าย กรอกชื่อ เลือกระดับความยากของวันนี้ แล้วกดส่ง คำตอบของคุณจะถูกส่งไปด้วย',en:"Finally, enter your name, choose today's difficulty and submit. Your answers are sent too."})}</p>`
+  :`<p>最後，打開回饋表單，填名字、選難度，再按送出。你的答案會自動帶入。<span class="py">Zuìhòu, dǎkāi huíkuì biǎodān, tián míngzi, xuǎn nándù, zài àn sòngchū. Nǐ de dá'àn huì zìdòng dàirù.</span>${tr({id:'Terakhir, buka formulir umpan balik, isi nama, pilih tingkat kesulitan, lalu kirim. Jawabanmu akan terisi otomatis.',vi:'Cuối cùng, mở biểu mẫu phản hồi, điền tên, chọn mức độ khó rồi bấm gửi. Câu trả lời của bạn sẽ được điền tự động.',th:'สุดท้าย เปิดแบบฟอร์ม กรอกชื่อ เลือกระดับความยาก แล้วกดส่ง คำตอบของคุณจะถูกกรอกให้อัตโนมัติ',en:'Finally, open the feedback form, enter your name, choose the difficulty and submit. Your answers are filled in automatically.'})}</p>`}</div>
   ${mascot('wave',{mood:'happy',cls:'mas'})}
-  <a class="go" id="go" href="${FORM}" target="_blank" rel="noopener">打開回饋表單<span>dǎkāi huíkuì biǎodān</span></a></section>`;
+  ${CAN_POST?`<form class="fbf" id="fbf" novalidate>
+   <label for="fname">你的名字 <span class="lp">nǐ de míngzi</span></label>${tr({id:'Nama kamu',vi:'Tên của bạn',th:'ชื่อของคุณ',en:'Your name'})}
+   <input id="fname" autocomplete="name" maxlength="40">
+   <div class="lab2">今天的內容難不難？ <span class="lp">Jīntiān de nèiróng nán bù nán?</span>${tr({id:'Apakah materi hari ini sulit?',vi:'Nội dung hôm nay có khó không?',th:'เนื้อหาวันนี้ยากไหม',en:"Was today's lesson difficult?"})}</div>
+   <div class="dfs" role="radiogroup">${DIFF.map((d,i)=>`<button type="button" role="radio" aria-checked="false" data-diff="${i}">${d[0]}<span class="py">${d[1]}</span>${tr({en:d[2],th:d[3],vi:d[4],id:d[5]})}</button>`).join('')}</div>
+   <button type="submit" class="go" id="fsend">送出<span>sòngchū</span></button>
+   <div class="fmsg" id="fmsg" role="status"></div>
+  </form>`:`<a class="go" id="go" href="${FORM}" target="_blank" rel="noopener">打開回饋表單<span>dǎkāi huíkuì biǎodān</span></a>`}</section>`;
  document.getElementById('main').innerHTML=m;
+ DIFFSEL=null;SENT=false;{const f=document.getElementById('fname');if(f)f.value=store.get('mw-name','')}
  window.scrollTo(0,0);
 }
 
-function route(){const k=(location.hash||'').slice(1).toLowerCase();k&&DAYS[k]?render(k):list()}
+let DIFFSEL=null,SENT=false;
+function fmsg(cls,zh,py,extra){const m=document.getElementById('fmsg');m.className='fmsg '+cls;m.innerHTML=`${zh}<span class="py">${py}</span>${extra||''}`}
+function fieldVals(){
+ const a=i=>{const j=ANS[i],q=D.questions[i];if(j==null||!q)return '未作答';return (j===q.a?'答對：':'答錯：')+q.o[j][0]};
+ const ta=document.querySelector('main textarea');return {q1:a(0),q2:a(1),w:ta?ta.value.trim().slice(0,800):''};
+}
+async function sendFb(){
+ if(SENT)return;
+ const name=document.getElementById('fname').value.trim();
+ if(!name){fmsg('err','請填寫你的名字。','Qǐng tiánxiě nǐ de míngzi.');document.getElementById('fname').focus();return}
+ if(DIFFSEL==null){fmsg('err','請選擇今天的難度。','Qǐng xuǎnzé jīntiān de nándù.');return}
+ store.set('mw-name',name);
+ const v=fieldVals(),body=new URLSearchParams();
+ body.set(FE.name,name);body.set(FE.day,'Day '+D.n);body.set(FE.diff,diffVal(DIFF[DIFFSEL]));body.set(FE.q1,v.q1);body.set(FE.q2,v.q2);if(v.w)body.set(FE.w,v.w);
+ const btn=document.getElementById('fsend');btn.disabled=true;fmsg('','送出中…','Sòngchū zhōng…');
+ try{
+  await fetch(FORM_POST,{method:'POST',mode:'no-cors',body});
+  SENT=true;btn.textContent='已送出 ✓';fmsg('ok','已送出，謝謝你！明天見。','Yǐ sòngchū, xièxie nǐ! Míngtiān jiàn.');
+ }catch(err){
+  btn.disabled=false;
+  fmsg('err','網路好像有問題，沒有送出。請再按一次，或改用表單：','Wǎnglù hǎoxiàng yǒu wèntí, méiyǒu sòngchū. Qǐng zài àn yī cì, huò gǎi yòng biǎodān:',` <a href="${formUrl()}" target="_blank" rel="noopener">打開回饋表單 dǎkāi huíkuì biǎodān</a>`);
+ }
+}
+document.addEventListener('submit',e=>{if(e.target.id==='fbf'){e.preventDefault();sendFb()}});
+function formUrl(){
+ if(!D)return FORM;
+ const a=i=>{const j=ANS[i],q=D.questions[i];if(j==null||!q)return '未作答';return (j===q.a?'答對：':'答錯：')+q.o[j][0]};
+ const ta=document.querySelector('main textarea');
+ const u=new URLSearchParams({usp:'pp_url'});
+ u.set(FE.day,'Day '+D.n);u.set(FE.q1,a(0));u.set(FE.q2,a(1));
+ const w=ta?ta.value.trim().slice(0,800):'';if(w)u.set(FE.w,w);
+ return FORM_PRE+'?'+u.toString();
+}
+function route(){const k=(location.hash||'').slice(1).toLowerCase();k==='admin'?list(true):k&&DAYS[k]?render(k):list(false)}
 
-{const s=store.get('mw-lang',null);if(Array.isArray(s)){document.body.className='';s.forEach(c=>document.body.classList.add(c))}}
+function setLang(l){['s-id','s-vi','s-th','s-en'].forEach(c=>document.body.classList.remove(c));if(l)document.body.classList.add('s-'+l);document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-checked',b.dataset.lang===l))}
+{const s=store.get('mw-lang2',null),old=store.get('mw-lang',null);
+ let py=true,l='';
+ if(s&&typeof s==='object'){py=s.py!==false;l=s.lang||''}
+ else if(Array.isArray(old)){py=old.includes('s-py');l=(['id','vi','th','en'].find(x=>old.includes('s-'+x)))||''}
+ document.body.classList.toggle('s-py',py);setLang(l)}
+const saveLang=()=>store.set('mw-lang2',{py:document.body.classList.contains('s-py'),lang:(document.querySelector('[data-lang][aria-checked=true]')||{dataset:{lang:''}}).dataset.lang});
 document.querySelectorAll('.chip[data-t]').forEach(c=>c.setAttribute('aria-pressed',document.body.classList.contains(c.dataset.t)));
 
 const BASE0=(/^https?:$/.test(location.protocol)&&!/claude/i.test(location.hostname))?location.origin+location.pathname:'https://claude.ai/artifact/WF9NfDnm3gkqEBSiNQGkzH';
@@ -779,7 +858,7 @@ const dayUrl=k=>`${BASE0}#${k}`;
 function lines(o,ls){return [o.zh,o.py,...ls.map(l=>o[l]).filter(Boolean)]}
 function buildMsg(){
  const d=DAYS[SK],ls=store.get('mw-mls',[]),dl=store.get('mw-mdl',true),url=dayUrl(SK);
- const fb={zh:`✍️ 學完記得填回饋表單，選「Day ${d.n}」。`,py:`Xué wán jìdé tián huíkuì biǎodān, xuǎn "Day ${d.n}".`,id:`Setelah belajar, isi formulir umpan balik dan pilih "Day ${d.n}".`,vi:`Học xong nhớ điền biểu mẫu phản hồi, chọn "Day ${d.n}".`,th:`เรียนจบแล้วอย่าลืมกรอกแบบฟอร์ม เลือก "Day ${d.n}"`,en:`After the lesson, fill in the feedback form and choose "Day ${d.n}".`};
+ const fb={zh:'✍️ 學完記得按頁面最下面的按鈕填回饋表單。',py:'Xué wán jìdé àn yèmiàn zuì xiàmiàn de ànniǔ tián huíkuì biǎodān.',id:'Setelah belajar, tekan tombol paling bawah untuk mengisi umpan balik.',vi:'Học xong nhớ bấm nút cuối trang để điền phản hồi.',th:'เรียนจบแล้วอย่าลืมกดปุ่มด้านล่างสุดเพื่อกรอกแบบสอบถาม',en:'After the lesson, tap the button at the bottom of the page to fill in the feedback form.'};
  const out=[`【中文微學習 Day ${d.n}】${d.title}`,`Zhōngwén wēi xuéxí Day ${d.n}: ${d.tpy}`,...ls.map(l=>(TT[SK]||{})[l]).filter(Boolean),'',
   ...lines({...d.goal,zh:'今天的目標：'+d.goal.zh,py:'Jīntiān de mùbiāo: '+d.goal.py},ls),'',
   ...lines(MT.start,ls),url,''];
@@ -800,8 +879,10 @@ function openShare(k){
 function closeShare(){document.getElementById('modal').hidden=true;const b=document.querySelector(`[data-share="${SK}"]`);if(b)b.focus()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('modal').hidden)closeShare()});
 document.addEventListener('click',e=>{
+ const g=e.target.closest('#go');if(g){g.href=formUrl();return}
  if(e.target.id==='modal'){closeShare();return}
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.diff!==undefined){if(SENT)return;DIFFSEL=+b.dataset.diff;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x===b));return}
  if(b.dataset.share){openShare(b.dataset.share);return}
  if(b.dataset.ml){const ls=store.get('mw-mls',[]),l=b.dataset.ml,n=ls.includes(l)?ls.filter(x=>x!==l):[...ls,l];store.set('mw-mls',n);b.setAttribute('aria-pressed',n.includes(l));buildMsg();return}
  if(b.id==='mdl'){const v=!store.get('mw-mdl',true);store.set('mw-mdl',v);b.setAttribute('aria-pressed',v);buildMsg();return}
@@ -811,7 +892,8 @@ document.addEventListener('click',e=>{
   const fall=()=>{try{t.focus();t.select();document.execCommand('copy');ok()}catch(err){st.textContent='請長按文字自行複製'}};
   try{navigator.clipboard.writeText(t.value).then(ok,fall)}catch(err){fall()}return}
  if(b.dataset.say){speak(b.dataset.say);return}
- if(b.dataset.t){document.body.classList.toggle(b.dataset.t);b.setAttribute('aria-pressed',document.body.classList.contains(b.dataset.t));store.set('mw-lang',[...document.body.classList]);return}
+ if(b.dataset.t){document.body.classList.toggle(b.dataset.t);b.setAttribute('aria-pressed',document.body.classList.contains(b.dataset.t));saveLang();return}
+ if(b.dataset.lang!==undefined&&b.getAttribute('role')==='radio'){setLang(b.dataset.lang);saveLang();return}
  if(b.id==='slow'){slow=!slow;b.setAttribute('aria-pressed',slow);return}
  if(b.id==='ref'){document.getElementById('reffb').classList.add('show');return}
  if(b.id==='playall'){let i=0;const step=()=>{document.querySelectorAll('.ln').forEach(x=>x.classList.remove('on'));if(i>=D.dialog.length)return;document.getElementById('ln'+i).classList.add('on');speak(D.dialog[i].zh,()=>{i++;setTimeout(step,350)})};step();return}

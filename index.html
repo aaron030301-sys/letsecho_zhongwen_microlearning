@@ -906,13 +906,32 @@ const h2=(zh,py,id,t)=>{const p=PEEKS.has(id);return `<h2 class="sec${p?' hasp':
 let slow=true,D=null,DK='',ANS=[];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
+let VOICE=null;
+function pickVoice(){
+ try{
+  const vs=speechSynthesis.getVoices();if(!vs.length)return null;
+  const score=v=>{const l=(v.lang||'').replace('_','-').toLowerCase(),n=v.name||'';let s=0;
+   if(l==='zh-tw')s+=100;else if(/^zh-(hant|hk)/.test(l)||/台灣|臺灣|Taiwan/i.test(n))s+=80;else if(/^zh|^cmn/.test(l))s+=50;else return -1;
+   if(/Natural|Neural|Online|Premium|Enhanced|高品質|增強/i.test(n))s+=30;
+   if(/HsiaoChen|HsiaoYu|YunJhe|Mei-?Jia|Google\s*國語|Google\s*普通话/i.test(n))s+=20;
+   if(/Siri/i.test(n))s+=15;
+   if(/compact|espeak/i.test(n))s-=40;
+   if(v.localService===false)s+=5;
+   return s};
+  return vs.map(v=>[score(v),v]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).map(x=>x[1])[0]||null;
+ }catch(e){return null}
+}
+try{VOICE=pickVoice();speechSynthesis.onvoiceschanged=()=>{VOICE=pickVoice()}}catch(e){}
 function speak(t,done){
  try{
   const s=window.speechSynthesis;if(!s)return;
-  s.cancel();const u=new SpeechSynthesisUtterance(t);
-  u.lang='zh-TW';u.rate=slow?0.75:1;
-  const vs=s.getVoices(),v=vs.find(x=>/zh[-_]TW/i.test(x.lang))||vs.find(x=>/^zh/i.test(x.lang));
-  if(v)u.voice=v;if(done)u.onend=done;s.speak(u);
+  if(!VOICE)VOICE=pickVoice();
+  s.cancel();
+  const text=String(t).replace(/[＿_]{2,}/g,'，').replace(/[「」『』（）()]/g,'').replace(/\s+/g,' ').trim();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=VOICE?VOICE.lang:'zh-TW';u.rate=slow?0.82:1;u.pitch=1;
+  if(VOICE)u.voice=VOICE;if(done)u.onend=done;
+  setTimeout(()=>s.speak(u),40);
  }catch(e){}
 }
 
@@ -1075,7 +1094,6 @@ document.addEventListener('click',e=>{
  }
 });
 window.addEventListener('hashchange',route);
-try{speechSynthesis.getVoices()}catch(e){}
 route();
 }
 </script>
